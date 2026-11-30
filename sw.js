@@ -25,7 +25,7 @@ const FILES = {
 "icons/icon-192.png": "fbba24f8de",
 "icons/icon-512.png": "debc915847",
 "icons/icon-maskable-512.png": "9f63cb53bf",
-"index.html": "92df792ec4",
+"index.html": "6dcad725cf",
 "listen.js": "429301effb",
 "manifest.webmanifest": "07b37c9c70",
 "math/NTRCA গণিত — সব সূত্র MCQ.html": "12d2c26d05",
@@ -42,7 +42,7 @@ const FILES = {
 "notes/english/Parts of Speech.html": "6d8818b537",
 "notes/english/Right Form of Verbs.html": "ae57bd7beb",
 "notes/english/Synonym ও Antonym.html": "8b9956ef68",
-"notes/english/Transformation of Sentences.html": "0e6bdb8f34",
+"notes/english/Transformation of Sentences.html": "e80e8a19a8",
 "notes/english/Voice ও Narration.html": "6c427d7770",
 "notes/gk/আন্তর্জাতিক সংস্থা, চুক্তি ও দিবস.html": "7f488d5ef4",
 "notes/gk/কম্পিউটার ও তথ্যপ্রযুক্তি.html": "4429f2cf7f",
@@ -111,7 +111,7 @@ const FILES = {
 "previous/ntrca-8/3 কলেজ পর্যায়.html": "263ff11945",
 "previous/ntrca-9/1 স্কুল পর্যায়.html": "077d114e9f",
 "previous/ntrca-9/3 কলেজ পর্যায়.html": "d71d0e3ddf",
-"search-index.js": "c4990170c4"
+"search-index.js": "c336b2581e"
 };
 /* </files> */
 
