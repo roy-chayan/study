@@ -25,7 +25,7 @@ const FILES = {
 "icons/icon-192.png": "fbba24f8de",
 "icons/icon-512.png": "debc915847",
 "icons/icon-maskable-512.png": "9f63cb53bf",
-"index.html": "6dcad725cf",
+"index.html": "013108bb1f",
 "listen.js": "429301effb",
 "manifest.webmanifest": "07b37c9c70",
 "math/NTRCA গণিত — সব সূত্র MCQ.html": "12d2c26d05",
@@ -53,7 +53,7 @@ const FILES = {
 "notes/gk/সাধারণ বিজ্ঞান.html": "5a053910b7",
 "notes/math/অনুপাত, ল.সা.গু-গ.সা.গু ও ঐকিক নিয়ম.html": "0b7cbf459c",
 "notes/math/গড়.html": "8fec60d782",
-"notes/math/জ্যামিতি ও বৃত্ত.html": "db2c0d358f",
+"notes/math/জ্যামিতি ও বৃত্ত.html": "00412f382c",
 "notes/math/ত্রিকোণমিতি.html": "b8bbe34feb",
 "notes/math/পরিমিতি.html": "9f9bd0a501",
 "notes/math/বীজগণিতের সূত্র ও উৎপাদক.html": "a728d92b24",
@@ -111,7 +111,7 @@ const FILES = {
 "previous/ntrca-8/3 কলেজ পর্যায়.html": "263ff11945",
 "previous/ntrca-9/1 স্কুল পর্যায়.html": "077d114e9f",
 "previous/ntrca-9/3 কলেজ পর্যায়.html": "d71d0e3ddf",
-"search-index.js": "c336b2581e"
+"search-index.js": "3d3eeba3d3"
 };
 /* </files> */
 
