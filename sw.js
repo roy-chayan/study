@@ -25,7 +25,7 @@ const FILES = {
 "icons/icon-192.png": "fbba24f8de",
 "icons/icon-512.png": "debc915847",
 "icons/icon-maskable-512.png": "9f63cb53bf",
-"index.html": "013108bb1f",
+"index.html": "28012e7f4b",
 "listen.js": "429301effb",
 "manifest.webmanifest": "07b37c9c70",
 "math/NTRCA গণিত — সব সূত্র MCQ.html": "12d2c26d05",
@@ -54,8 +54,8 @@ const FILES = {
 "notes/math/অনুপাত, ল.সা.গু-গ.সা.গু ও ঐকিক নিয়ম.html": "0b7cbf459c",
 "notes/math/গড়.html": "8fec60d782",
 "notes/math/জ্যামিতি ও বৃত্ত.html": "00412f382c",
-"notes/math/ত্রিকোণমিতি.html": "b8bbe34feb",
-"notes/math/পরিমিতি.html": "9f9bd0a501",
+"notes/math/ত্রিকোণমিতি.html": "4229538615",
+"notes/math/পরিমিতি.html": "d66cd8d725",
 "notes/math/বীজগণিতের সূত্র ও উৎপাদক.html": "a728d92b24",
 "notes/math/লগারিদম.html": "67391493ae",
 "notes/math/শতকরা, লাভ-ক্ষতি ও সুদ.html": "3f665a3218",
@@ -111,7 +111,7 @@ const FILES = {
 "previous/ntrca-8/3 কলেজ পর্যায়.html": "263ff11945",
 "previous/ntrca-9/1 স্কুল পর্যায়.html": "077d114e9f",
 "previous/ntrca-9/3 কলেজ পর্যায়.html": "d71d0e3ddf",
-"search-index.js": "3d3eeba3d3"
+"search-index.js": "9aba52befa"
 };
 /* </files> */
 
