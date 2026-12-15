@@ -191,6 +191,98 @@ h3{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.35;ma
 .practice .ex:not(.shown) .ex-o li.ok{color:inherit;font-weight:inherit}
 .hint{font-size:13.5px;color:var(--muted);margin-top:8px}
 .hint .nb{color:var(--gold);font-weight:600}
+
+/* ধাপ-style shared styles (copied from জ্যামিতি ও বৃত্ত) */
+.sh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:34px 0 4px}
+.sh-n{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--card);
+  background:var(--gold);border-radius:999px;padding:1px 10px;line-height:1.7}
+.sh-sub{color:var(--muted);font-size:15px;margin:0 0 12px;max-width:66ch}
+.box{margin-top:10px;background:var(--paper);border-radius:8px;padding:10px 14px}
+.work small{font-family:var(--body);font-size:12.5px;color:var(--muted);margin-left:8px}
+.cue{font-size:14px;color:var(--muted);margin:-4px 0 10px}
+.cue b{color:var(--gold)}
+.kl{margin:0;padding-left:1.2em;display:grid;gap:8px;font-size:15px}
+.note+.note{margin-top:6px}
+.pt.kt td:first-child{white-space:normal;color:var(--ink)}
+@media (max-width:420px){.pt.kt th,.pt.kt td{padding-inline:7px}.pt.kt{font-size:14.5px}}
+.shape{display:inline-block;font-family:var(--math);font-size:12px;font-weight:700;color:var(--gold);
+  border:1px solid var(--gold);border-radius:4px;padding:0 5px;line-height:1.45;vertical-align:1px}
+.trap{background:var(--bad-soft);border-color:transparent;box-shadow:none;margin-top:14px}
+.trap h3{color:var(--bad)}
+.trap-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.trap-row>div{background:var(--card);border-radius:8px;padding:10px 14px}
+.trap-row .note{margin-top:4px}
+.trap-row .bad{background:none}
+.trap-row .bad::before{content:"✗ ";color:var(--bad);font-weight:700}
+.trap-row b{color:var(--bad)}
+.fig{margin:0;padding:14px 12px 12px}
+.fig svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.fig figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:6px}
+.fig .ln,.fig .tr{stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.fig .tr{stroke:var(--muted)}
+.fig .ac{fill:var(--accent);fill-opacity:.25;stroke:var(--accent);stroke-width:1.2}
+.fig .ob{fill:var(--gold);fill-opacity:.25;stroke:var(--gold);stroke-width:1.2}
+.fig .dot{fill:var(--ink)}
+.fig text{font-family:var(--math);font-size:15px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.fig text.lb{font-size:14px;font-weight:500;font-style:italic;fill:var(--muted)}
+.fig .rd{fill:var(--bad);fill-opacity:.22;stroke:var(--bad);stroke-width:1.2}
+.fig .mu{fill:var(--line);stroke:var(--muted);stroke-width:1}
+.fig .s-ac,.fig .s-ob,.fig .s-rd{fill:none;stroke-width:4;stroke-linecap:round}
+.fig .s-ac{stroke:var(--accent)}
+.fig .s-ob{stroke:var(--gold)}
+.fig .s-rd{stroke:var(--bad)}
+.fig .dash{stroke-dasharray:6 5}
+.fig text.v{font-size:12.5px;font-weight:600;fill:var(--muted)}
+.fig text.tx{font-family:var(--body);font-size:12.5px;font-weight:500;fill:var(--muted)}
+.fig.sm{padding:2px 0 8px}
+.fig.sm svg{max-width:260px}
+div.card.fig{padding:20px}
+.pt .xt{margin:3px 0 0 6px}
+.fig .cl{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round}
+.fig .cc{fill:none;stroke:var(--gold);stroke-width:2}
+.fig .rt{fill:none;stroke:var(--ink);stroke-width:1.2}
+.fig .cd{fill:var(--gold);stroke:var(--ink);stroke-width:1.2}
+.fig text.cn{fill:var(--gold);font-size:15px}
+.cgrid{align-items:stretch}
+.cgrid .fig h3{margin:0 0 6px}
+.cgrid .fig svg{max-width:300px}
+.fig .gd{stroke:var(--muted);stroke-width:.8;stroke-opacity:.6}
+.fig .pole{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.fig .gr{stroke:var(--muted);stroke-width:2}
+.fig .wt{stroke:var(--accent);stroke-width:2;stroke-dasharray:8 5}
+.fig .bt{fill:var(--muted)}
+.fig .tf{fill:var(--accent);fill-opacity:.14}
+.fig .tf2{fill:var(--gold);fill-opacity:.16}
+.fig .ic{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.fig .ed{stroke:var(--muted);stroke-width:1.4}
+.fig text.gt{fill:var(--gold);font-weight:600}
+.fig text.nm{font-family:var(--body);font-size:13.5px;font-weight:600;fill:var(--ink)}
+.fig text.el{font-family:var(--body);font-size:11.5px;font-weight:500;fill:var(--accent)}
+.fig figcaption .xt{margin-left:6px}
+.fig .lg{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round}
+.fig .lr{fill:none;stroke:var(--bad);stroke-width:2.4;stroke-linecap:round}
+.fig text.ta{fill:var(--accent);font-weight:600}
+.fig text.to{fill:var(--gold);font-weight:600}
+.fig text.tb{fill:var(--bad);font-weight:600}
+.fig .ax{stroke:var(--ink);stroke-width:1.3}
+.fig .ah{fill:var(--ink)}
+.fig .cv,.fig .cv2{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fig .cv2{stroke:var(--gold)}
+.fig .cv.wide{stroke-width:5;stroke-opacity:.55}
+.fig .adot{fill:var(--accent)}
+.fig .gdot{fill:var(--gold)}
+.fig .rdot{fill:var(--bad)}
+.fig text.eq{font-size:13px;font-weight:600}
+.fig text.q{font-size:17px;fill:var(--bad)}
+.pair+.table-card,.mgrid+.table-card,.trap+.table-card,.table-card+.table-card{margin-top:14px}
+.fig text.halo{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.fig .hd{fill:var(--card);stroke:var(--ink);stroke-width:3.2;stroke-linejoin:round}
+.fig .hf{fill:var(--card)}
+.fig .hd2{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.fig .tfr{fill:var(--bad);fill-opacity:.2}
+.m .pw,h3 .pw,.fig svg .pw{font-size:1.35em;line-height:0}
+.sec:not(#practice) sup{font-size:.76em;line-height:0;position:relative;vertical-align:baseline;top:-.5em;white-space:nowrap}
+.m .rt{font-family:var(--body)}
 </style>
 <!-- offline --><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#F5F8F4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0E1411" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="পড়াশোনা"><script src="../../offline.js" defer></script><script src="../../listen.js" defer></script><!-- /offline -->
 </head>
@@ -221,69 +313,298 @@ h3{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.35;ma
     <header class="sec-head">
       <p class="eyebrow">অংশ ১</p>
       <h2>অনুপাত</h2>
-      <p class="sec-sub">অনুপাত মেলানো, k ধরে হিসাব, ভাগ আর মিশ্রণ।</p>
+      <p class="sec-sub">দুটি অনুপাত জোড়া, k ধরা, ভাগ করা আর মিশ্রণ। সবগুলোর মূল কথা একটাই: এক ভাগ কত।</p>
     </header>
     <div class="card hero">
       <p class="hero-f m">a : b = <span class="frac"><span>a</span><span>b</span></span></p>
-      <p class="hero-ex">অনুপাত মানে একই এককের দুটি রাশির তুলনা। অনুপাত দেওয়া থাকলে রাশি দুটিকে ak আর bk ধরো — বেশিরভাগ অঙ্ক এক লাইনে হয়ে যায়।</p>
-    </div><div class="fgrid" style="margin-top:14px"><div class="card f"><p class="f-tag">দুটি অনুপাত মেলাও</p><p class="f-eq m">মাঝের রাশিটি সমান করো</p><p class="f-note">a : b = 3 : 4, b : c = 6 : 5 → 9 : 12 আর 12 : 10 → a : c = 9 : 10 · a/b = b/c = 2/3 → a/c = 4/9</p><p class="ftags"><span class="xt">৭ম নিবন্ধন</span><span class="xt">১৬তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span><span class="xt">৫০তম বিসিএস</span></p></div><div class="card f"><p class="f-tag">তিন রাশির অনুপাত</p><p class="f-eq m">a : b : c</p><p class="f-note">a : b = 4 : 5, b : c = 6 : 7 → 24 : 30 : 35 · 5 : 7 আর 3 : 13 → 15 : 21 : 91</p><p class="ftags"><span class="xt">১৩তম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৬তম নিবন্ধন</span><span class="xt">৪৫তম বিসিএস</span></p></div><div class="card f"><p class="f-tag">ব্যস্ত ও দ্বিভাজিত</p><p class="f-eq m">x : y-এর ব্যস্ত = y : x</p><p class="f-note">25 : 81-এর দ্বিভাজিত = √25 : √81 = 5 : 9</p><p class="ftags"><span class="xt">৯ম নিবন্ধন</span><span class="xt">১০ম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">অনুপাতের একক</p><p class="f-eq m">নেই</p><p class="f-note">একই এককের রাশি ভাগ করলে একক কেটে যায়।</p><p class="ftags"><span class="xt">১২তম নিবন্ধন</span></p></div></div><div class="mgrid" style="margin-top:14px"><article class="card method"><h3>অনুপাত দিলে k ধরো</h3><ol class="steps"><li>রাশিগুলোকে অনুপাতের সংখ্যা × k লেখো; শর্ত থেকে k বের করো।</li></ol><p class="work m"><span>x/y = 2/3 → x = 2k, y = 3k → (6x + y)/(3x + 2y) = 15k/12k = 5/4</span><span>a = 2b = 3c = 6k → a, b, c = 6k, 3k, 2k → abc = 36k³ = 36 → c = 2</span><span>যোগফল 56, অনুপাত 3 : 1 → 4k = 56 → 42 আর 14 → গুণফল 588</span><span>যোগফল = 2 × বিয়োগফল → x + y = 2x − 2y → x = 3y → 3 : 1</span></p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span><span class="xt">১৩তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span><span class="xt">৪৬তম বিসিএস</span></p></article><article class="card method"><h3>অনুপাতে ভাগ</h3><ol class="steps"><li>মোট ভাগ = অনুপাতের সংখ্যাগুলোর যোগফল; এক ভাগ = মোট ÷ মোট ভাগ।</li></ol><p class="work m"><span>9800 টাকা 2 : 3 : 4 : 5 অনুপাতে → 14 ভাগ, এক ভাগ 700 → পার্থক্য (5 − 2) × 700 = 2100</span><span>আয় : ব্যয় = 5 : 3 → সঞ্চয় 2 ভাগ = 10000 → আয় 5 ভাগ = 25000</span></p><p class="ftags"><span class="xt">১১তম নিবন্ধন</span><span class="xt">১৭তম নিবন্ধন</span></p></article><article class="card method"><h3>মিশ্রণ</h3><ol class="steps"><li>যে উপাদান যোগ হয়নি, তার পরিমাণ স্থির থাকে — সেটি ধরে নতুন অনুপাত মেলাও।</li></ol><p class="work m"><span>60 লিটারে পানি : চিনি = 7 : 3 → পানি 42, চিনি 18</span><span>পানি 42 স্থির, নতুন অনুপাত 3 : 7 → চিনি 98 → আরও 80 লিটার</span><span>30 লিটারে এসিড : পানি = 7 : 3 → এসিড 21 স্থির → পানি 49 → আরও 40 লিটার</span><span>দুধ : পানি = 5 : 1, পার্থক্য 4 ভাগ = 8 লিটার → পানি 2 লিটার</span></p><p class="ftags"><span class="xt">১১তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span></p></article></div>
+      <p class="hero-ex">অনুপাত মানে ভাগ: একটা রাশি আরেকটার কত গুণ। <span class="nw">3 : 4</span> মানে একটা 3 ভাগ, অন্যটা 4 ভাগ। ৩৩টি নিবন্ধন প্রশ্নপত্রের ১৬টিতে এসেছে, সঙ্গে ৪৫, ৪৬ আর ৫০তম বিসিএস।</p>
+    </div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>অনুপাত চেনো</span></h3>
+    <p class="sh-sub">দুই পাশে একই সংখ্যা দিয়ে গুণ বা ভাগ করলে অনুপাত বদলায় না। সব ধাপে এটাই লাগে।</p>
+
+    <div class="pair"><div class="card"><h3>একই অনুপাত, অন্য চেহারা</h3><ol class="steps"><li><span class="nw">3 : 4</span> মানে ভগ্নাংশ 3/4।</li><li>ওপর-নিচ 3 দিয়ে গুণ করলে 9/12, মান একই।</li></ol><p class="work m box"><span>3 : 4 = 9 : 12 = 30 : 40</span></p><p class="tip"><b>মনে রাখো:</b> গুণ বা ভাগ চলে, যোগ বা বিয়োগ চলে না।</p></div><div class="card"><h3>অনুপাতের একক নেই</h3><p class="cue">অনুপাতের একক কোনটি?</p><ol class="steps"><li>দুটি রাশি একই এককের হতে হয়।</li><li>ভাগ করলে একক কেটে যায়: <span class="nw">6 মি. ÷ 8 মি. = 3/4</span>।</li></ol><p class="work m box"><span>কোনো একক নেই</span></p><p class="ftags"><span class="xt">১২তম নিবন্ধন</span></p></div></div>
+
+<div class="card table-card"><table class="pt kt"><thead><tr><th>নাম</th><th>কী করবে</th><th>উদাহরণ</th></tr></thead><tbody><tr><td>ব্যস্ত<span class="xt">৯ম নিবন্ধন</span></td><td>উল্টে দাও</td><td><span class="nw">x : y</span> <span class="nw">→</span> <span class="nw">y : x</span></td></tr><tr><td>দ্বিভাজিত<span class="xt">১০ম নিবন্ধন</span></td><td>বর্গমূল নাও</td><td><span class="nw">25 : 81</span> <span class="nw">→</span> <span class="nw">5 : 9</span></td></tr><tr><td>দ্বিগুণানুপাত</td><td>বর্গ করো</td><td><span class="nw">5 : 9</span> <span class="nw">→</span> <span class="nw">25 : 81</span></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">মনে রাখার উপায়: “ভাজিত” মানে ভেঙে ছোট, তাই মূল। “গুণ” মানে বড়, তাই বর্গ। 2 দিয়ে ভাগ বা গুণ নয়।</p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>a : c বের করো</span></h3>
+    <p class="sh-sub">দুই অনুপাতেই b আছে। <span class="nw">b-এর</span> মান এক না হলে a আর <span class="nw">c-এর</span> তুলনা হয় না।</p>
+
+    <div class="pair"><div class="card"><h3>কেন b সমান করতে হয়</h3><p class="cue"><span class="nw">A : B = 3 : 4</span> আর <span class="nw">B : C = 6 : 5</span> হলে <span class="nw">A : C</span> কত?</p><ol class="steps"><li>B এক জায়গায় 4, আরেক জায়গায় 6।</li><li>4 আর 6-এর ল.সা.গু 12, দুটোকেই 12 বানাও।</li><li>প্রথমটা 3 দিয়ে গুণ: <span class="nw">9 : 12</span>।</li><li>দ্বিতীয়টা 2 দিয়ে গুণ: <span class="nw">12 : 10</span>।</li></ol><p class="work m box"><span>A : C = 9 : 10</span></p><p class="ftags"><span class="xt">৭ম নিবন্ধন</span></p></div><div class="card"><h3>শর্টকাট: বাঁয়ে বাঁয়ে, ডানে ডানে</h3><ol class="steps"><li>বাঁ পাশের দুই সংখ্যা গুণ করো।</li><li>ডান পাশের দুই সংখ্যা গুণ করো।</li><li>ছোট করো।</li></ol><p class="work m box"><span>3 × 6 : 4 × 5</span><span>= 18 : 20 = 9 : 10</span></p><p class="note">কেন চলে: <span class="nw">a/b × b/c = a/c</span>, মাঝের b কেটে যায়।</p><p class="tip"><b>আগে দেখে নাও:</b> b প্রথমটায় ডানে আর দ্বিতীয়টায় বাঁয়ে থাকতে হবে। <span class="nw">b : a</span> দেওয়া থাকলে উল্টে নাও।</p></div></div>
+
+<div class="card table-card"><table class="pt kt"><thead><tr><th>প্রশ্ন</th><th>বাঁ × বাঁ : ডান × ডান</th><th>a : c</th></tr></thead><tbody><tr><td><span class="nw">2 : 3,</span> <span class="nw">6 : 7</span><span class="xt">১৬তম নিবন্ধন</span></td><td><span class="nw">2 × 6</span> <span class="nw">:</span> <span class="nw">3 × 7</span><br><span class="nw">= 12 : 21</span></td><td><b><span class="nw">4 : 7</span></b></td></tr><tr><td><span class="nw">4 : 5,</span> <span class="nw">7 : 8</span><span class="xt">১৮তম নিবন্ধন</span></td><td><span class="nw">4 × 7</span> <span class="nw">:</span> <span class="nw">5 × 8</span><br><span class="nw">= 28 : 40</span></td><td><b><span class="nw">7 : 10</span></b></td></tr><tr><td><span class="nw">2 : 3,</span> <span class="nw">2 : 3</span><span class="xt">৫০তম বিসিএস</span></td><td><span class="nw">2 × 2</span> <span class="nw">:</span> <span class="nw">3 × 3</span></td><td><b><span class="nw">4 : 9</span></b></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">শেষেরটায় প্রশ্ন ছিল <span class="nw">a/b = b/c = 2/3</span>। মানে দুটি অনুপাতই <span class="nw">2 : 3</span>।</p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>a : b : c: নামো, ওঠো, নামো</span></h3>
+    <p class="sh-sub">b-এর নিচে b বসিয়ে তিনটা দাগ টানো। প্রতি দাগের দুই মাথা গুণ করলেই উত্তর।</p>
+
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 300 186" style="max-width:300px" role="img" aria-label="ওপরের সারিতে a : b = 4 : 5, নিচের সারিতে b : c = 6 : 7, দুই b এক কলামে। 4 থেকে 6, 6 থেকে 5, 5 থেকে 7 তিনটা দাগ: নামো, ওঠো, নামো"><text class="lb" x="60" y="18">a</text><text class="lb" x="150" y="18">b</text><text class="lb" x="240" y="18">c</text><text x="60" y="58" style="font-size:24px">4</text><text x="105" y="57" style="font-size:20px">:</text><text x="150" y="58" style="font-size:24px">5</text><text x="150" y="162" style="font-size:24px">6</text><text x="195" y="161" style="font-size:20px">:</text><text x="240" y="162" style="font-size:24px">7</text><path class="cv" d="M73,73 L130,139"/><path class="adot" d="M138,148 L123.5,141.5 L133.5,132.5 Z"/><path class="cv2" d="M150,143 L150,88"/><path class="gdot" d="M150,76 L143.5,89 L156.5,89 Z"/><path class="cv" d="M163,73 L220,139"/><path class="adot" d="M228,148 L213.5,141.5 L223.5,132.5 Z"/><text class="nm" x="90" y="119">১</text><text class="nm" x="162" y="110">২</text><text class="nm" x="212" y="104">৩</text></svg><figcaption><span class="nw">a : b = 4 : 5</span>, <span class="nw">b : c = 6 : 7</span></figcaption></figure><div class="card"><h3>দাগ তিনটা পড়ো</h3><p class="cue"><span class="nw">a : b = 4 : 5</span>, <span class="nw">b : c = 6 : 7</span> হলে <span class="nw">a : b : c</span> = ?</p><ol class="steps"><li>নামো, a পাবে: <span class="nw">4 × 6 = 24</span>।</li><li>ওঠো, b পাবে: <span class="nw">6 × 5 = 30</span>।</li><li>নামো, c পাবে: <span class="nw">5 × 7 = 35</span>।</li></ol><p class="work m box"><span>24 : 30 : 35</span></p><p class="note">কেন চলে: a-কে 6 আর c-কে 5 দিয়ে গুণ করায় দুই জায়গাতেই b হলো 30। শুধু দাগ ১ আর ৩ নিলে <span class="nw">a : c</span>, মানে ধাপ ২।</p><p class="ftags"><span class="xt">১৩তম নিবন্ধন</span></p></div></div>
+
+<div class="card table-card"><table class="pt kt"><thead><tr><th>a : b আর b : c</th><th>তিন দাগের গুণ</th><th>a : b : c</th></tr></thead><tbody><tr><td><span class="nw">4 : 7,</span> <span class="nw">5 : 6</span><span class="xt">১৪তম নিবন্ধন</span></td><td><span class="nw">4×5,</span> <span class="nw">7×5,</span> <span class="nw">7×6</span></td><td><b><span class="nw">20 : 35 : 42</span></b></td></tr><tr><td><span class="nw">5 : 7,</span> <span class="nw">3 : 13</span><span class="xt">১৪তম নিবন্ধন</span></td><td><span class="nw">5×3,</span> <span class="nw">7×3,</span> <span class="nw">7×13</span></td><td><b><span class="nw">15 : 21 : 91</span></b></td></tr><tr><td><span class="nw">4 : 7,</span> <span class="nw">10 : 7</span><span class="xt">১৬তম নিবন্ধন</span></td><td><span class="nw">4×10,</span> <span class="nw">7×10,</span> <span class="nw">7×7</span></td><td><b><span class="nw">40 : 70 : 49</span></b></td></tr><tr><td><span class="nw">2 : 3,</span> <span class="nw">5 : 7</span><span class="xt">৪৫তম বিসিএস</span></td><td><span class="nw">2×5,</span> <span class="nw">3×5,</span> <span class="nw">3×7</span></td><td><b><span class="nw">10 : 15 : 21</span></b></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">দ্বিতীয় প্রশ্নে লেখা ছিল “<span class="nw">5 : 7</span> আর <span class="nw">3 : 13</span>-এর ধারাবাহিক অনুপাত”। মানে একই: প্রথমটা <span class="nw">a : b</span>, দ্বিতীয়টা <span class="nw">b : c</span>। উত্তরের তিনটি সংখ্যাই একই সংখ্যা দিয়ে ভাগ গেলে ছোট করে নাও।</p></div>
+
+    <div class="card" style="margin-top:14px"><h3>অপশন থেকে ধরার উপায়</h3><ol class="steps"><li>অপশনের প্রথম দুটি ছোট করো, <span class="nw">a : b</span> মিলতে হবে।</li><li>শেষ দুটি ছোট করো, <span class="nw">b : c</span> মিলতে হবে।</li></ol><p class="work m box"><span>24 : 30 = 4 : 5 ✓</span><span>30 : 35 = 6 : 7 ✓</span></p><p class="note">দুটোই মিললে সেটাই উত্তর, গুণ করাও লাগে না।</p></div>
+
+<div class="card trap"><h3>ফাঁদ: অনুপাত জুড়তে গিয়ে</h3><div class="trap-row"><div><p class="m bad">3 : 5</p><p class="note"><span class="nw">A : B = 3 : 4</span>, <span class="nw">B : C = 6 : 5</span>: প্রথম আর শেষ সংখ্যা তুলে <span class="nw">A : C</span> লেখা হয়েছে। একইভাবে <span class="nw">2 : 7</span> আর <span class="nw">4 : 8</span>-ও অপশনে ছিল।<span class="xt">৭ম নিবন্ধন</span><span class="xt">১৬তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span></p></div><div><p class="m bad">2 : 3</p><p class="note"><span class="nw">a/b = b/c = 2/3</span>: এটা শুধু <span class="nw">a : b</span>, <span class="nw">a : c</span> নয়।<span class="xt">৫০তম বিসিএস</span></p></div><div><p class="m bad">4 : 7 : 5</p><p class="note"><span class="nw">4 : 7</span> আর <span class="nw">5 : 6</span>: সংখ্যা পরপর বসানো হয়েছে। এখানে <span class="nw">b : c</span> হয়ে যায় <span class="nw">7 : 5</span>।<span class="xt">১৪তম নিবন্ধন</span></p></div><div><p class="m bad">49 : 70 : 40</p><p class="note">সংখ্যা ঠিক, ক্রম উল্টো। ক আগে, তাই 40 আগে বসবে।<span class="xt">১৬তম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৪</span> <span>k ধরো</span></h3>
+    <p class="sh-sub"><span class="nw">2 : 3</span> মানে রাশি দুটি 2 আর 3 না-ও হতে পারে, 4 আর 6-ও হতে পারে। তাই লেখো 2k আর 3k।</p>
+
+    <div class="mgrid"><article class="card method"><h3>ভগ্নাংশের মান চাইলে</h3><p class="cue"><span class="nw">x/y = 2/3</span> হলে <span class="nw">(6x + y)/(3x + 2y)</span> = কত?</p><ol class="steps"><li><span class="nw">x = 2k</span>, <span class="nw">y = 3k</span> বসালে ওপর-নিচ সব পদে k থাকে, তাই কেটে যায়।</li><li>কাজেই সরাসরি <span class="nw">x = 2</span>, <span class="nw">y = 3</span> বসাও।</li><li>ওপরে <span class="nw">12 + 3 = 15</span>, নিচে <span class="nw">6 + 6 = 12</span>।</li></ol><p class="work m box"><span>15/12 = 5/4</span></p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span></p></article><article class="card method"><h3>a = 2b = 3c থাকলে</h3><p class="cue"><span class="nw">a = 2b = 3c</span> আর <span class="nw">abc = 36</span> হলে c কত?</p><ol class="steps"><li>1, 2, 3-এর ল.সা.গু 6, তাই সবগুলোকে 6k ধরো।</li><li><span class="nw">a = 6k</span>, <span class="nw">b = 3k</span>, <span class="nw">c = 2k</span>।</li><li>গুণফল <span class="nw">36k<sup>3</sup> = 36</span>, তাই <span class="nw">k = 1</span>।</li></ol><p class="work m box"><span>c = 2</span></p><p class="note">যাচাই: <span class="nw">6 × 3 × 2 = 36</span> ✓</p><p class="ftags"><span class="xt">১৩তম নিবন্ধন</span></p></article><article class="card method"><h3>যোগফল দেওয়া থাকলে</h3><p class="cue">যোগফল 56, অনুপাত <span class="nw">3 : 1</span>। গুণফল কত?</p><ol class="steps"><li><span class="nw">3k + k = 56</span>, তাই <span class="nw">k = 14</span>।</li><li>সংখ্যা দুটি 42 আর 14।</li></ol><p class="work m box"><span>42 × 14 = 588</span></p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span></p></article><article class="card method"><h3>যোগফল আর বিয়োগফলের সম্পর্ক</h3><p class="cue">যোগফল বিয়োগফলের দ্বিগুণ। অনুপাত কত?</p><ol class="steps"><li><span class="nw">a + b = 2a − 2b</span>।</li><li><span class="nw">3b = a</span>।</li></ol><p class="work m box"><span>a : b = 3 : 1</span></p><p class="tip"><b>শর্টকাট:</b> অপশন বসাও। <span class="nw">3 : 1</span>-এ যোগফল 4, বিয়োগফল 2, দ্বিগুণ ✓</p><p class="ftags"><span class="xt">১৮তম নিবন্ধন</span></p></article></div>
+
+    <div class="card" style="margin-top:14px"><h3>অপশন বাদ দিয়ে</h3><p class="cue">100-এর বড় দুটি পূর্ণসংখ্যার যোগফল 300। অনুপাত কত হতে পারে?</p><ol class="steps"><li>ছোটটা 100-এর বেশি, তাই বড়টা 200-এর কম। মানে বড়টা ছোটটার দ্বিগুণও নয়।</li><li><span class="nw">1 : 9</span> আর <span class="nw">2 : 5</span>-এ দ্বিগুণের বেশি, তাই বাদ।</li><li><span class="nw">3 : 5</span> হলে এক ভাগ <span class="nw">300 ÷ 8 = 37.5</span>, সংখ্যা দুটি পূর্ণ হয় না। বাদ।</li><li><span class="nw">2 : 3</span> হলে এক ভাগ <span class="nw">300 ÷ 5 = 60</span>।</li></ol><p class="work m box"><span>120 আর 180, তাই 2 : 3</span></p><p class="ftags"><span class="xt">৪৬তম বিসিএস</span></p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৫</span> <span>এক ভাগ কত, সেটাই বের করো</span></h3>
+    <p class="sh-sub">প্রশ্নে যে টাকা বা লিটার দেওয়া, সেটা কত ভাগ? ওই ভাগ দিয়ে ভাগ করলেই এক ভাগ।</p>
+
+    <div class="mgrid"><article class="card method"><h3>মোট দেওয়া থাকলে</h3><p class="cue">9800 টাকা <span class="nw">2 : 3 : 4 : 5</span> অনুপাতে। বড় আর ছোট অংশের পার্থক্য কত?</p><ol class="steps"><li>মোট ভাগ <span class="nw">2 + 3 + 4 + 5 = 14</span>।</li><li>এক ভাগ <span class="nw">9800 ÷ 14 = 700</span>।</li><li>পার্থক্য <span class="nw">5 − 2 = 3</span> ভাগ।</li></ol><p class="work m box"><span>3 × 700 = 2100</span></p><p class="ftags"><span class="xt">১৭তম নিবন্ধন</span></p></article><article class="card method"><h3>সঞ্চয় দেওয়া থাকলে</h3><p class="cue"><span class="nw">আয় : ব্যয় = 5 : 3</span>, সঞ্চয় 10000। আয় কত?</p><ol class="steps"><li>সঞ্চয় হলো আয় আর ব্যয়ের পার্থক্য: <span class="nw">5 − 3 = 2</span> ভাগ।</li><li>2 ভাগ 10000, তাই এক ভাগ 5000।</li></ol><p class="work m box"><span>আয় = 5 × 5000 = 25000</span></p><p class="ftags"><span class="xt">১১তম নিবন্ধন</span></p></article><article class="card method"><h3>পার্থক্য দেওয়া থাকলে</h3><p class="cue"><span class="nw">দুধ : পানি = 5 : 1</span>, দুধ 8 লিটার বেশি। পানি কত?</p><ol class="steps"><li>বেশি <span class="nw">5 − 1 = 4</span> ভাগ।</li><li>4 ভাগ 8 লিটার, তাই এক ভাগ 2 লিটার।</li></ol><p class="work m box"><span>পানি = 2 লিটার</span></p><p class="ftags"><span class="xt">১৮তম নিবন্ধন</span></p></article><div class="card"><h3>এক নজরে</h3><ol class="steps"><li><b>মোট</b> দিলে অনুপাতের সংখ্যা যোগ করো।</li><li><b>পার্থক্য, সঞ্চয় বা “কত বেশি”</b> দিলে বিয়োগ করো।</li><li>এক ভাগ বের করো, তারপর যা চেয়েছে তার ভাগ দিয়ে গুণ।</li></ol></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৬</span> <span>মিশ্রণ: যা মেশাওনি, সেটা স্থির</span></h3>
+    <p class="sh-sub">চিনি মেশালে পানি একই থাকে। ওই স্থির জিনিসটা দিয়েই এক ভাগ বের করো।</p>
+
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 340 196" style="max-width:350px" role="img" aria-label="আগে 60 লিটারে পানি 7 ভাগ, চিনি 3 ভাগ। পরে পানি একই পরিমাণ, সেটাই এখন 3 ভাগ আর চিনি 7 ভাগ। কত চিনি মেশানো হলো, সেটা অজানা"><text class="nm" x="18" y="14" style="text-anchor:start">আগে: 60 লিটার</text><rect class="ac" x="18" y="28" width="91" height="38"/><rect class="ob" x="109" y="28" width="39" height="38"/><text class="nm" x="63" y="47">পানি 7</text><text class="nm" x="128.5" y="47">3</text><text class="nm" x="158" y="47" style="text-anchor:start">চিনি</text><path class="ln dash" d="M18,66 V120 M109,66 V120" style="stroke-width:1.4"/><text class="tx" x="63.5" y="93">একই</text><rect class="ac" x="18" y="120" width="91" height="38"/><rect class="ob" x="109" y="120" width="39" height="38"/><rect class="ob dash" x="148" y="120" width="173" height="38"/><text class="nm" x="63" y="139">পানি 3</text><text class="nm" x="234" y="139">চিনি 7</text><path class="cc" d="M148,110 V104 H321 V110"/><text class="q" x="234" y="91">?</text><text class="nm" x="18" y="180" style="text-anchor:start">পরে</text></svg><figcaption>পানি বদলায়নি। আগে যেটা 7 ভাগ ছিল, এখন সেটাই 3 ভাগ।</figcaption></figure><div class="card"><h3>ধাপে ধাপে</h3><p class="cue">60 লিটার মিশ্রণে <span class="nw">পানি : চিনি = 7 : 3</span>। আর কত চিনি মেশালে <span class="nw">3 : 7</span> হবে?</p><ol class="steps"><li>পানি <span class="nw">60 × 7/10 = 42</span>, চিনি 18।</li><li>পানি 42-ই থাকে। এখন সেটা 3 ভাগ, তাই এক ভাগ 14।</li><li>চিনি 7 ভাগ, মানে <span class="nw">7 × 14 = 98</span>।</li><li>আগে ছিল 18।</li></ol><p class="work m box"><span>98 − 18 = 80 লিটার</span></p><p class="ftags"><span class="xt">১১তম নিবন্ধন</span></p></div></div>
+
+    <div class="mgrid" style="margin-top:14px"><article class="card method"><h3>একই নিয়মে এসিড-পানি</h3><p class="cue">30 লিটারে <span class="nw">এসিড : পানি = 7 : 3</span>। কত পানি মেশালে <span class="nw">3 : 7</span>?</p><ol class="steps"><li>এসিড <span class="nw">30 × 7/10 = 21</span>, পানি 9।</li><li>এসিড স্থির: 3 ভাগ 21, এক ভাগ 7।</li><li>পানি হবে <span class="nw">7 × 7 = 49</span>।</li></ol><p class="work m box"><span>49 − 9 = 40 লিটার</span></p><p class="ftags"><span class="xt">১১তম নিবন্ধন</span></p></article><article class="card method"><h3>শর্টকাট: অনুপাত ঠিক উল্টে গেলে</h3><ol class="steps"><li><span class="nw">7 : 3</span> থেকে <span class="nw">3 : 7</span> হলে নতুন মোট হবে <span class="nw">পুরনো মোট × 7/3</span>।</li><li>নতুন মোট থেকে পুরনো মোট বাদ দাও।</li></ol><p class="work m box"><span>60 × 7/3 = 140</span><span>140 − 60 = 80</span><span>30 × 7/3 = 70</span><span>70 − 30 = 40</span></p><p class="note">কেন চলে: স্থির জিনিসটা 10 ভাগের 7 ছিল, এখন 10 ভাগের 3। তাই মোট 7/3 গুণ হতেই হবে।</p></article></div>
+
+<div class="card trap"><h3>ফাঁদ: ভাগ আর k-এর প্রশ্নে</h3><div class="trap-row"><div><p class="m bad">42</p><p class="note">যোগফল 56, <span class="nw">3 : 1</span>: বড় সংখ্যায় থামা হয়েছে। চেয়েছে গুণফল।<span class="xt">১০ম নিবন্ধন</span></p></div><div><p class="m bad">3,500</p><p class="note">9800 টাকার ভাগ: এটা সবচেয়ে বড় অংশ, <span class="nw">5 × 700</span>। চেয়েছে পার্থক্য।<span class="xt">১৭তম নিবন্ধন</span></p></div><div><p class="m bad">2 : 1</p><p class="note">“বিয়োগফলের দ্বিগুণ” পড়েই <span class="nw">2 : 1</span>। বসিয়ে দেখো: যোগফল 3, বিয়োগফল 1, তিন গুণ।<span class="xt">১৮তম নিবন্ধন</span></p></div><div><p class="m bad">3 : 5</p><p class="note">100-এর বড় দুই সংখ্যা: 112.5 আর 187.5 আসে, পূর্ণসংখ্যা নয়।<span class="xt">৪৬তম বিসিএস</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
   </section>
 
   <section class="sec" id="prop">
     <header class="sec-head">
       <p class="eyebrow">অংশ ২</p>
       <h2>সমানুপাত</h2>
-      <p class="sec-sub">৪র্থ, মধ্য আর ক্রমিক সমানুপাতী — তিনটি সূত্র।</p>
+      <p class="sec-sub">৪র্থ, মধ্য আর ক্রমিক সমানুপাতী। তিনটিই এক নিয়মে।</p>
     </header>
     <div class="card hero">
       <p class="hero-f m">a : b = c : d <span class="if">হলে</span> ad = bc</p>
-      <p class="hero-ex">প্রান্ত রাশি দুটির গুণফল = মধ্য রাশি দুটির গুণফল।</p>
-    </div><div class="fgrid" style="margin-top:14px"><div class="card f"><p class="f-tag">৪র্থ সমানুপাতী</p><p class="f-eq m">d = <span class="frac"><span>bc</span><span>a</span></span></p><p class="f-note">4, 8, 10 → 8 × 10/4 = 20 · 4, 6, 8 → 6 × 8/4 = 12</p><p class="ftags"><span class="xt">১২তম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">ক্রমিক সমানুপাতী</p><p class="f-eq m">a : b = b : c → b<sup>2</sup> = ac</p><p class="f-note">a, b, c, d ক্রমিক সমানুপাতী হলে ad = bc</p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৭তম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">মধ্য সমানুপাতী</p><p class="f-eq m">b = √(ac)</p><p class="f-note">4 ও 16 → 8 · 3 ও 12 → 6 · 1.5 ও 13.5 → √20.25 = 4.5</p><p class="ftags"><span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৫তম নিবন্ধন</span><span class="xt">১৭তম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">সোনালি অনুপাত</p><p class="f-eq m">1 : 0.618 = 1.618 : 1</p><p class="f-note">PQ : PR = PR : QR → x² + x − 1 = 0 → x = (√5 − 1)/2 ≈ 0.618</p><p class="ftags"><span class="xt">১৮তম নিবন্ধন</span></p></div></div>
+      <p class="hero-ex">সমানুপাত মানে দুটি অনুপাত সমান, যেমন <span class="nw">3 : 4 = 6 : 8</span>। ৩৩টি নিবন্ধন প্রশ্নপত্রের ৯টিতে এসেছে।</p>
+    </div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>বাইরের দুটো গুণ = ভেতরের দুটো গুণ</span></h3>
+    <p class="sh-sub">সমানুপাতের সব প্রশ্ন এই এক লাইনে হয়।</p>
+
+    <div class="pair"><div class="card"><h3>কেন হয়</h3><ol class="steps"><li><span class="nw">3 : 4 = 6 : 8</span>, মানে <span class="nw">3/4 = 6/8</span>।</li><li>আড়াআড়ি গুণ করো।</li></ol><p class="work m box"><span>3 × 8 = 4 × 6 = 24</span></p><p class="tip"><b>মনে রাখো:</b> এক লাইনে লিখলে দুই মাথার গুণ আর মাঝের দুটোর গুণ সমান।</p></div><div class="card"><h3>চার রাশি ক্রমিক হলে</h3><p class="cue"><span class="nw">a, b, c, d</span> ক্রমিক সমানুপাতী হলে কোনটি ঠিক?</p><ol class="steps"><li>ক্রমিক মানে <span class="nw">a/b = b/c = c/d</span>।</li><li>প্রথম আর শেষটা নাও: <span class="nw">a/b = c/d</span>।</li></ol><p class="work m box"><span>ad = bc</span></p><p class="note">সংখ্যা বসিয়ে দেখো: 1, 2, 4, 8। <span class="nw">1 × 8 = 2 × 4</span> ✓ কিন্তু <span class="nw">ab = 2</span>, <span class="nw">cd = 32</span> ✗</p><p class="ftags"><span class="xt">১৪তম নিবন্ধন</span></p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>৪র্থ সমানুপাতী</span></h3>
+    <p class="sh-sub">পরের দুটো গুণ করে প্রথমটা দিয়ে ভাগ। ভাগ সব সময় প্রথম সংখ্যা দিয়েই।</p>
+
+    <div class="pair"><div class="card"><h3>নিয়মে করা</h3><p class="cue">4, 8, 10-এর ৪র্থ সমানুপাতী কত?</p><ol class="steps"><li>সাজাও: <span class="nw">4 : 8 = 10 : x</span>।</li><li>বাইরে আর ভেতরে গুণ: <span class="nw">4x = 8 × 10</span>।</li></ol><p class="work m box"><span>x = 80 ÷ 4 = 20</span></p><p class="ftags"><span class="xt">১২তম নিবন্ধন</span></p></div><div class="card"><h3>শর্টকাট: কত গুণ হলো</h3><p class="cue">4, 6, 8-এর ৪র্থ সমানুপাতী কত?</p><ol class="steps"><li>প্রথম থেকে দ্বিতীয় কত গুণ? 4 থেকে 6, দেড় গুণ।</li><li>তৃতীয়টাকেও দেড় গুণ করো।</li></ol><p class="work m box"><span>8 × 1.5 = 12</span></p><p class="note">আগেরটাতেও তাই: 4 থেকে 8 দ্বিগুণ, তাই <span class="nw">10 × 2 = 20</span>।</p><p class="ftags"><span class="xt">১৪তম নিবন্ধন</span></p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>মধ্য সমানুপাতী</span></h3>
+    <p class="sh-sub">তিন রাশি ক্রমিক হলে মাঝেরটা দুবার বসে: <span class="nw">a : b = b : c</span>।</p>
+
+    <div class="pair"><div class="card"><h3>সূত্র</h3><p class="cue"><span class="nw">a, b, c</span> ক্রমিক সমানুপাতী হলে কোনটি ঠিক?</p><ol class="steps"><li><span class="nw">a : b = b : c</span>।</li><li>মাঝের দুটোই b, তাই গুণ করলে b<sup>2</sup>।</li></ol><p class="work m box"><span>b<sup>2</sup> = ac</span></p><p class="tip"><b>ভুলে গেলে</b> 1, 2, 4 বসাও: <span class="nw">2<sup>2</sup> = 1 × 4</span> ✓ <span class="nw">a<sup>2</sup> = bc</span> বা <span class="nw">c<sup>2</sup> = ab</span> মেলে না।</p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span><span class="xt">১৭তম নিবন্ধন</span></p></div><div class="card"><h3>শর্টকাট: গুণের মূল</h3><p class="cue">4 আর 16-এর মধ্য সমানুপাতী কত?</p><ol class="steps"><li>16 হলো 4-এর 4 গুণ।</li><li>4-এর বর্গমূল 2।</li><li>ছোট সংখ্যাকে 2 দিয়ে গুণ করো।</li></ol><p class="work m box"><span>4 × 2 = 8</span></p><p class="note">যাচাই: <span class="nw">8<sup>2</sup> = 64</span>, আর <span class="nw">4 × 16 = 64</span> ✓</p><p class="ftags"><span class="xt">১৪তম নিবন্ধন</span></p></div></div>
+
+<div class="card table-card"><table class="pt kt"><thead><tr><th>১ম ও ৩য়</th><th>কত গুণ, তার মূল</th><th>মাঝেরটা</th></tr></thead><tbody><tr><td><span class="nw">4 ও 16</span><span class="xt">১৪তম নিবন্ধন</span></td><td><span class="nw">4 গুণ,</span> <span class="nw">মূল 2</span></td><td><b><span class="nw">4 × 2 = 8</span></b></td></tr><tr><td><span class="nw">3 ও 12</span><span class="xt">১৫তম নিবন্ধন</span></td><td><span class="nw">4 গুণ,</span> <span class="nw">মূল 2</span></td><td><b><span class="nw">3 × 2 = 6</span></b></td></tr><tr><td><span class="nw">1.5 ও 13.5</span><span class="xt">১৭তম নিবন্ধন</span></td><td><span class="nw">9 গুণ,</span> <span class="nw">মূল 3</span></td><td><b><span class="nw">1.5 × 3 = 4.5</span></b></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">দশমিকে এটাই সবচেয়ে সহজ, নিয়মে করলে <span class="nw">√20.25</span> বের করতে হতো। গুণটা 4, 9, 16-এর মতো পূর্ণবর্গ না হলে সূত্রে যাও: <span class="nw">b = √(ac)</span>।</p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৪</span> <span>রেখার সোনালি ভাগ</span></h3>
+    <p class="sh-sub">একবারই এসেছে। নিয়মটা বুঝলেই হবে, 0.618 সংখ্যাটা মনে রাখো।</p>
+
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 320 76" style="max-width:320px" role="img" aria-label="PQ রেখার উপর R বিন্দু, PR বড় আর QR ছোট"><path class="ln" d="M30,50 H290 M30,42 V58 M290,42 V58"/><circle class="gdot" cx="190.7" cy="50" r="5"/><text x="30" y="22">P</text><text x="190.7" y="22">R</text><text x="290" y="22">Q</text></svg><figcaption><span class="nw">PQ : PR = PR : QR</span>, যেখানে PR বড়</figcaption></figure><div class="card"><h3>ধাপে ধাপে</h3><p class="cue">PQ রেখাকে R এমনভাবে ভাগ করে। অনুপাতটি কত?</p><ol class="steps"><li><span class="nw">PQ = 1</span>, <span class="nw">PR = x</span> ধরো, তাহলে <span class="nw">QR = 1 − x</span>।</li><li>বাইরে আর ভেতরে গুণ: <span class="nw">x<sup>2</sup> = 1 − x</span>।</li><li>সমাধান <span class="nw">x = (√5 − 1)/2</span>, প্রায় 0.618।</li></ol><p class="work m box"><span>PQ : PR = 1 : 0.618</span></p><p class="ftags"><span class="xt">১৮তম নিবন্ধন</span></p></div></div>
+
+    <div class="card" style="margin-top:14px"><h3>অপশন থেকে</h3><ol class="steps"><li>পুরো রেখা PQ, টুকরো PR। তাই প্রথম সংখ্যাটা বড় হবে।</li><li><span class="nw">1 : 1.618</span> আর <span class="nw">0.618 : 1</span> এখানেই বাদ।</li></ol><p class="note">বাকি থাকে <span class="nw">1 : 0.618</span> আর <span class="nw">1.618 : 1</span>। মান হিসেবে দুটো একই অনুপাত, প্রশ্নে এই খুঁতটা ছিল। প্রকাশিত উত্তর <span class="nw">1 : 0.618</span>।</p></div>
+
+<div class="card trap"><h3>ফাঁদ: সমানুপাতে</h3><div class="trap-row"><div><p class="m bad">48</p><p class="note">4, 6, 8: <span class="nw">6 × 8</span> করে থেমে যাওয়া। 4 দিয়ে ভাগ বাকি।<span class="xt">১৪তম নিবন্ধন</span></p></div><div><p class="m bad">10</p><p class="note">4, 6, 8 দেখে 2 করে বাড়ছে ভাবা। সমানুপাত গুণে চলে, যোগে নয়।<span class="xt">১৪তম নিবন্ধন</span></p></div><div><p class="m bad">20</p><p class="note">4 আর 16 যোগ করা হয়েছে। 3 আর 12-এর প্রশ্নেও 15 অপশনে ছিল।<span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৫তম নিবন্ধন</span></p></div><div><p class="m bad">12</p><p class="note">16 থেকে 4 বিয়োগ করা হয়েছে। 3 আর 12-এর প্রশ্নে একইভাবে 9 ছিল।<span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৫তম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
   </section>
 
   <section class="sec" id="age">
     <header class="sec-head">
       <p class="eyebrow">অংশ ৩</p>
       <h2>বয়সের অনুপাত</h2>
-      <p class="sec-sub">বয়সের পার্থক্য স্থির, আর সবার বয়স সমান হারে বাড়ে।</p>
+      <p class="sec-sub">আগে, এখন আর পরে: তিন সময়ের বয়স আলাদা করে লেখো।</p>
     </header>
-    <div class="mgrid" style="margin-top:14px"><article class="card method"><h3>সবার বয়স সমান হারে বাড়ে</h3><ol class="steps"><li>আগে বর্তমান বয়স বের করো, তারপর সবার সঙ্গে একই বছর যোগ বা বিয়োগ।</li><li>বয়সের পার্থক্য কখনো বদলায় না।</li></ol><p class="work m"><span>৩ বছর আগে 27 আর 2 → এখন 30, 5 → ৫ বছর পরে 35 : 10 = 7 : 2</span><span>যোগফল 54, অনুপাত 7 : 2 → 42 আর 12 → ১০ বছর পরে 52 : 22 = 26 : 11</span></p><p class="ftags"><span class="xt">১৩তম নিবন্ধন</span></p></article><article class="card method"><h3>এখন k গুণ, আগে m গুণ</h3><ol class="steps"><li>পুত্রের বয়স x ধরে দুই সময়ের সম্পর্ক থেকে সমীকরণ লেখো।</li></ol><p class="work m"><span>পিতা 3x; ৫ বছর আগে 3x − 5 = 4(x − 5) → x = 15 → 45 ও 15</span><span>পিতা 4x; ৬ বছর আগে 4x − 6 = 10(x − 6) → x = 9 → 36 : 9 = 4 : 1</span></p><p class="ftags"><span class="xt">১৫তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span></p></article><article class="card method"><h3>গড় বা যোগফল দেওয়া থাকলে</h3><ol class="steps"><li>গড় × জন = যোগফল; প্রতি বছরে যোগফল বাড়ে জন-সংখ্যার সমান।</li></ol><p class="work m"><span>গড় 30 → যোগফল 60 → ৬ বছর পরে 72 = 5 : 1 → পুত্র তখন 12, এখন 6</span><span>পার্থক্য 20, ৮ বছর পরে যোগফল 72 → এখন 56 → পুত্র (56 − 20)/2 = 18</span></p><p class="ftags"><span class="xt">১৭তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span></p></article></div>
+    <div class="card hero">
+      <p class="hero-f m">বয়সের পার্থক্য কখনো বদলায় না</p>
+      <p class="hero-ex">সবার বয়স একসঙ্গে সমান বাড়ে, তাই পার্থক্য একই থাকে, কিন্তু অনুপাত বদলায়। ৩৩টি নিবন্ধন প্রশ্নপত্রের ৬টিতে এসেছে।</p>
+    </div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>দুজনের বয়সই সমান বাড়াও</span></h3>
+    <p class="sh-sub">অনুপাতের সংখ্যায় বছর যোগ করা যায় না। আগে আসল বয়স বের করো।</p>
+
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 340 138" style="max-width:350px" role="img" aria-label="সময়রেখা: 3 বছর আগে মা 27, মেয়ে 2; মাঝে এখন; 5 বছর পরে বয়স অজানা"><path class="ln" d="M28,58 H312"/><circle class="adot" cx="50" cy="58" r="5.5"/><circle class="dot" cx="140" cy="58" r="4"/><circle class="gdot" cx="290" cy="58" r="5.5"/><text class="nm" x="50" y="28">3 বছর আগে</text><text class="nm" x="140" y="28">এখন</text><text class="nm" x="290" y="28">5 বছর পরে</text><text class="nm" x="50" y="90">মা 27</text><text class="nm" x="50" y="113">মেয়ে 2</text><text class="q" x="290" y="101">?</text></svg><figcaption>দাগ টেনে তিনটা সময় বসালে কত বছর যোগ হবে, ভুল হয় না।</figcaption></figure><div class="card"><h3>আগের বয়স থেকে পরের বয়স</h3><p class="cue">3 বছর আগে মা 27, মেয়ে 2। 5 বছর পরে অনুপাত কত?</p><ol class="steps"><li>3 বছর আগে থেকে 5 বছর পরে, মোট <span class="nw">3 + 5 = 8 বছর</span>।</li><li>মা <span class="nw">27 + 8 = 35</span>।</li><li>মেয়ে <span class="nw">2 + 8 = 10</span>।</li></ol><p class="work m box"><span>35 : 10 = 7 : 2</span></p><p class="note">পার্থক্য আগেও 25, পরেও 25 ✓</p><p class="ftags"><span class="xt">১৩তম নিবন্ধন</span></p></div></div>
+
+    <div class="card" style="margin-top:14px"><h3>যোগফল আর অনুপাত দেওয়া থাকলে</h3><p class="cue">বয়সের যোগফল 54, অনুপাত <span class="nw">7 : 2</span>। 10 বছর পরে অনুপাত কত?</p><ol class="steps"><li>মোট <span class="nw">7 + 2 = 9</span> ভাগ, এক ভাগ <span class="nw">54 ÷ 9 = 6</span>।</li><li>এখন পিতা 42, পুত্র 12।</li><li>10 বছর পরে 52 আর 22।</li></ol><p class="work m box"><span>52 : 22 = 26 : 11</span></p><p class="ftags"><span class="xt">১৩তম নিবন্ধন</span></p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>এখন এক গুণ, আগে আরেক গুণ</span></h3>
+    <p class="sh-sub">পুত্রের এখনকার বয়স x ধরো। আগের সময়ের কথাটা দিয়ে সমীকরণ হয়।</p>
+
+    <div class="mgrid"><article class="card method"><h3>সমীকরণ</h3><p class="cue">পিতা এখন পুত্রের 3 গুণ, 5 বছর আগে ছিলেন 4 গুণ। বয়স কত?</p><ol class="steps"><li>এখন পুত্র x, পিতা 3x।</li><li>5 বছর আগে: <span class="nw">3x − 5 = 4(x − 5)</span>।</li><li><span class="nw">3x − 5 = 4x − 20</span>, তাই <span class="nw">x = 15</span>।</li></ol><p class="work m box"><span>পিতা 45, পুত্র 15</span></p><p class="ftags"><span class="xt">১৮তম নিবন্ধন</span></p></article><article class="card method"><h3>শর্টকাট: অপশন থেকে বছর বাদ দাও</h3><ol class="steps"><li><span class="nw">54, 18</span> থেকে 5 বাদ: <span class="nw">49, 13</span> ✗</li><li><span class="nw">42, 14</span> থেকে 5 বাদ: <span class="nw">37, 9</span> ✗</li><li><span class="nw">45, 15</span> থেকে 5 বাদ: <span class="nw">40, 10</span>, ঠিক 4 গুণ ✓</li></ol><p class="note">চারটা অপশনেই এখন 3 গুণ, তাই এখনকার কথা দিয়ে বাছা যায় না। আগের কথাটাই মেলাও।</p></article><article class="card method"><h3>উত্তর প্রশ্নেই আছে</h3><p class="cue">পিতা পুত্রের 4 গুণ, 6 বছর আগে ছিলেন 10 গুণ। এখন অনুপাত কত?</p><ol class="steps"><li>চেয়েছে এখনকার অনুপাত।</li><li>প্রথম কথাতেই বলা আছে, এখন 4 গুণ।</li></ol><p class="work m box"><span>4 : 1</span></p><p class="note">বয়স চাইলে: <span class="nw">4x − 6 = 10(x − 6)</span>, <span class="nw">x = 9</span>। <span class="nw">পিতা 36</span>, <span class="nw">পুত্র 9</span>।</p><p class="ftags"><span class="xt">১৫তম নিবন্ধন</span></p></article><div class="card"><h3>সমীকরণ লেখার নিয়ম</h3><ol class="steps"><li>আগে হলে দুজনেরই বছর বাদ দাও, পরে হলে দুজনেরই যোগ করো।</li><li>“পুত্রের 4 গুণ” মানে পুত্রের তখনকার বয়সের <span class="nw">4 গুণ</span>।</li></ol><p class="work m box"><span>পিতা − 5 = 4 × (পুত্র − 5)</span></p><p class="note">বন্ধনী না দিলে শুধু পুত্রের বয়স 4 গুণ হয়, 5 বছর হয় না।</p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>গড় বা যোগফল দেওয়া থাকলে</span></h3>
+    <p class="sh-sub">দুজন হলে প্রতি বছরে যোগফল বাড়ে 2 করে।</p>
+
+    <div class="pair"><div class="card"><h3>গড় দেওয়া</h3><p class="cue">পিতা-পুত্রের গড় বয়স 30। 6 বছর পরে অনুপাত <span class="nw">5 : 1</span>। পুত্র এখন কত?</p><ol class="steps"><li>এখন যোগফল <span class="nw">30 × 2 = 60</span>।</li><li>6 বছর পরে <span class="nw">60 + 12 = 72</span>।</li><li>তখন <span class="nw">5 + 1 = 6</span> ভাগ, এক ভাগ 12। সেটাই পুত্রের তখনকার বয়স।</li></ol><p class="work m box"><span>এখন 12 − 6 = 6</span></p><p class="ftags"><span class="xt">১৭তম নিবন্ধন</span></p></div><div class="card"><h3>পার্থক্য দেওয়া</h3><p class="cue">পার্থক্য 20। 8 বছর পরে যোগফল 72। পুত্র এখন কত?</p><ol class="steps"><li>পার্থক্য তখনও 20।</li><li>তখন পুত্র <span class="nw">(72 − 20) ÷ 2 = 26</span>।</li></ol><p class="work m box"><span>এখন 26 − 8 = 18</span></p><p class="tip"><b>মনে রাখো:</b> যোগফল থেকে পার্থক্য বাদ দিয়ে অর্ধেক করলে ছোটজন। যোগ করে অর্ধেক করলে বড়জন।</p><p class="ftags"><span class="xt">১৮তম নিবন্ধন</span></p></div></div>
+
+<div class="card trap"><h3>ফাঁদ: বয়সের প্রশ্নে</h3><div class="trap-row"><div><p class="m bad">17 : 12</p><p class="note"><span class="nw">7 : 2</span>-এর দুই সংখ্যাতেই 10 যোগ করা হয়েছে। 7 আর 2 বয়স নয়, ভাগ।<span class="xt">১৩তম নিবন্ধন</span></p></div><div><p class="m bad">27 : 2</p><p class="note">এটা 3 বছর আগের অনুপাত। চেয়েছে 5 বছর পরের।<span class="xt">১৩তম নিবন্ধন</span></p></div><div><p class="m bad">54 ও 18</p><p class="note">এখন 3 গুণ ঠিক আছে, কিন্তু 5 বছর আগে 49 আর 13, 4 গুণ নয়।<span class="xt">১৮তম নিবন্ধন</span></p></div><div><p class="m bad">1 : 4</p><p class="note">ক্রম উল্টো। প্রশ্নে পিতা আগে।<span class="xt">১৫তম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
   </section>
 
   <section class="sec" id="lcm">
     <header class="sec-head">
       <p class="eyebrow">অংশ ৪</p>
       <h2>ল.সা.গু ও গ.সা.গু</h2>
-      <p class="sec-sub">গুণফলের সূত্র, অনুপাতের সঙ্গে মিশ্র প্রশ্ন, ঘণ্টা আর ভাগশেষ।</p>
+      <p class="sec-sub">অপর সংখ্যা, অনুপাত থেকে সংখ্যা, ঘণ্টা আর ভাগশেষ।</p>
     </header>
     <div class="card hero">
-      <p class="hero-f m">দুটি সংখ্যার গুণফল = ল.সা.গু × গ.সা.গু</p>
-      <p class="hero-ex">শুধু দুটি সংখ্যার বেলায় খাটে। গ.সা.গু h হলে সংখ্যা দুটি ha আর hb, যেখানে a, b সহমৌলিক; তখন ল.সা.গু = hab।</p>
-    </div><div class="fgrid" style="margin-top:14px"><div class="card f"><p class="f-tag">অপর সংখ্যা</p><p class="f-eq m"><span class="frac"><span>ল.সা.গু × গ.সা.গু</span><span>একটি সংখ্যা</span></span></p><p class="f-note">84 × 7 ÷ 21 = 28 · ল.সা.গু a, গ.সা.গু b, একটি c → ab/c · গুণফল 54, ল.সা.গু 18 → গ.সা.গু 3</p><p class="ftags"><span class="xt">৭ম নিবন্ধন</span><span class="xt">১১তম নিবন্ধন</span><span class="xt">১২তম নিবন্ধন</span><span class="xt">১৩তম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৭তম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">অনুপাত ও গ.সা.গু</p><p class="f-eq m">সংখ্যা = অনুপাত × গ.সা.গু</p><p class="f-note">5 : 6, গ.সা.গু 4 → 20 ও 24 → ল.সা.গু 5 × 6 × 4 = 120</p><p class="ftags"><span class="xt">৭ম নিবন্ধন</span><span class="xt">৯ম নিবন্ধন</span><span class="xt">১১তম নিবন্ধন</span><span class="xt">১২তম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৭তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">অনুপাত ও ল.সা.গু</p><p class="f-eq m">গ.সা.গু = <span class="frac"><span>ল.সা.গু</span><span>a × b</span></span></p><p class="f-note">3 : 4, ল.সা.গু 180 → গ.সা.গু 15 → 45 ও 60 · 7 : 8, ল.সা.গু 280 → গ.সা.গু 5</p><p class="ftags"><span class="xt">৮ম নিবন্ধন</span><span class="xt">১০ম নিবন্ধন</span><span class="xt">১৫তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">সংখ্যা দুটি বের করো</p><p class="f-eq m">ha, hb; ab = ল.সা.গু ÷ h</p><p class="f-note">গ.সা.গু 15, ল.সা.গু 90 → ab = 6 → (2, 3) → 30 + 45 = 75 · গ.সা.গু 12, বিয়োগফল 60, ল.সা.গু 2448 → 144 ও 204</p><p class="ftags"><span class="xt">১৫তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">ভগ্নাংশের গ.সা.গু</p><p class="f-eq m"><span class="frac"><span>লবগুলোর গ.সা.গু</span><span>হরগুলোর ল.সা.গু</span></span></p><p class="f-note">3/4, 4/5, 5/6 → 1/60 · ল.সা.গু হলে উল্টো: লবের ল.সা.গু ÷ হরের গ.সা.গু</p><p class="ftags"><span class="xt">৮ম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">শূন্য থাকলে</p><p class="f-eq m">গ.সা.গু(0, a) = a</p><p class="f-note">0 সব সংখ্যা দিয়ে বিভাজ্য, তাই 0, 2, 3-এর গ.সা.গু = 1</p><p class="ftags"><span class="xt">১১তম নিবন্ধন</span></p></div></div><p class="tip"><b>ত্রুটিপূর্ণ প্রশ্ন:</b> ল.সা.গু সবসময় গ.সা.গু-র গুণিতক। ৭ম নিবন্ধনে গ.সা.গু 15, ল.সা.গু 125 দেওয়া ছিল — এমন দুটি সংখ্যা হয় না; সূত্রে 41.67 আসে, সেটিই উত্তর ধরা।</p><div class="mgrid" style="margin-top:14px"><article class="card method"><h3>ঘণ্টা একসঙ্গে বাজা</h3><ol class="steps"><li>বিরতিগুলোর ল.সা.গু = আবার একসঙ্গে বাজার সময়।</li></ol><p class="work m"><span>5, 10, 15, 20, 25 সেকেন্ড → 300 সেকেন্ড = 5 মিনিট</span><span>3, 6, 9, 12, 15 সেকেন্ড → 180 সেকেন্ড = 3 মিনিট</span><span>5, 10, 15 মিনিট → 30 মিনিট</span><span>2, 3, 4 ঘণ্টা → 12 ঘণ্টা → ১ দিনে শুরুসহ 3 বার</span></p><p class="note">শেষটিতে শুরুর পরে একসঙ্গে বাজে 2 বার; অপশনে 2 না থাকায় শুরুসহ 3 বার।</p><p class="ftags"><span class="xt">৭ম নিবন্ধন</span><span class="xt">১১তম নিবন্ধন</span><span class="xt">১২তম নিবন্ধন</span><span class="xt">১৭তম নিবন্ধন</span></p></article><article class="card method"><h3>ভাগশেষ থাকলে</h3><ol class="steps"><li>ক্ষুদ্রতম সংখ্যা = ভাজকগুলোর ল.সা.গু + ভাগশেষ</li></ol><p class="work m"><span>3, 5, 9 দিয়ে ভাগে ভাগশেষ 2 → 45 + 2 = 47</span><span>12, 15, 20, 25 দিয়ে ভাগশেষ 11 → 300 + 11 = 311</span><span>ভাগশেষ না থাকলে শুধু ল.সা.গু: 3, 7, 9, 12 → 252টি গরু</span></p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span><span class="xt">১৬তম নিবন্ধন</span><span class="xt">৪৩তম বিসিএস</span></p></article></div>
+      <p class="hero-f m">দুটি সংখ্যার গুণফল <span class="nw">= ল.সা.গু × গ.সা.গু</span></p>
+      <p class="hero-ex">এই পাতায় সবচেয়ে বেশি প্রশ্ন এখান থেকেই: ৩৩টি নিবন্ধন প্রশ্নপত্রের ২৩টিতে, সঙ্গে ৪৩তম বিসিএস।</p>
+    </div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>কোনটা কী</span></h3>
+    <p class="sh-sub">গ.সা.গু দিয়ে দুটো সংখ্যাই ভাগ যায়। ল.সা.গু দুটো সংখ্যা দিয়েই ভাগ যায়।</p>
+
+    <div class="pair"><div class="card"><h3>12 আর 18 দিয়ে দেখো</h3><ol class="steps"><li>দুটোকেই ভাগ করে সবচেয়ে বড় সংখ্যা 6।</li><li><span class="nw">12 = 6 × 2</span>, <span class="nw">18 = 6 × 3</span>।</li><li>6, 2 আর 3 গুণ করলে 36। 36-কে 12 আর 18 দুটোই ভাগ করে।</li></ol><p class="work m box"><span>গ.সা.গু = 6</span><span>ল.সা.গু = 6 × 2 × 3 = 36</span></p><p class="tip"><b>মনে রাখো:</b> গ.সা.গু ছোট, সংখ্যা দুটির ভেতরে থাকে। ল.সা.গু বড়, সংখ্যা দুটিকে ভেতরে রাখে।</p></div><div class="card"><h3>ল.সা.গু তাড়াতাড়ি বের করা</h3><p class="cue"><span class="nw">12, 15, 20, 25</span>-এর ল.সা.গু কত?</p><ol class="steps"><li>সবচেয়ে বড়টা নাও: 25।</li><li>25-এর গুণিতক ধরে এগোও, যেগুলো 20 দিয়েও যায়: 100, 200, 300।</li><li>12 আর 15 দিয়ে যায় কোনটা? 100 আর 200 যায় না, 300 যায়।</li></ol><p class="work m box"><span>300</span></p><p class="note">একে একে উৎপাদক বের করার চেয়ে এটা দ্রুত।</p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>অপর সংখ্যা বের করো</span></h3>
+    <p class="sh-sub">ল.সা.গু, গ.সা.গু আর একটা সংখ্যা দেওয়া থাকে। গুণফলের এই এক সূত্র থেকে আটটা প্রশ্ন এসেছে।</p>
+
+    <div class="pair"><div class="card"><h3>গুণফলের সূত্র কেন খাটে</h3><ol class="steps"><li><span class="nw">12 × 18 = 6 × 2 × 6 × 3</span>।</li><li>এর একটা 6 হলো গ.সা.গু।</li><li>বাকি <span class="nw">6 × 2 × 3 = 36</span> হলো ল.সা.গু।</li></ol><p class="work m box"><span>12 × 18 = 6 × 36 = 216</span></p><p class="note">তিনটি সংখ্যায় এটা খাটে না, শুধু দুটিতে।</p></div><div class="card"><h3>শর্টকাট: আগে ভাগ, পরে গুণ</h3><p class="cue">ল.সা.গু 84, গ.সা.গু 7, একটি সংখ্যা 21। অপরটি কত?</p><ol class="steps"><li>ল.সা.গু-কে দেওয়া সংখ্যা দিয়ে ভাগ: <span class="nw">84 ÷ 21 = 4</span>।</li><li>গ.সা.গু দিয়ে গুণ: <span class="nw">4 × 7</span>।</li></ol><p class="work m box"><span>28</span></p><p class="note"><span class="nw">84 × 7 = 588</span> করে তারপর ভাগ করার দরকার নেই।</p><p class="ftags"><span class="xt">১১তম নিবন্ধন</span></p></div></div>
+
+<div class="card table-card"><table class="pt kt"><thead><tr><th>ল.সা.গু, গ.সা.গু, একটি</th><th>ভাগ, তারপর গুণ</th><th>অপরটি</th></tr></thead><tbody><tr><td><span class="nw">36, 6, 12</span><span class="xt">১১তম নিবন্ধন</span></td><td><span class="nw">36 ÷ 12 = 3,</span> <span class="nw">3 × 6</span></td><td><b><span class="nw">18</span></b></td></tr><tr><td><span class="nw">84, 7, 42</span><span class="xt">১৪তম নিবন্ধন</span></td><td><span class="nw">84 ÷ 42 = 2,</span> <span class="nw">2 × 7</span></td><td><b><span class="nw">14</span></b></td></tr><tr><td><span class="nw">144, 12, 48</span><span class="xt">১৪তম নিবন্ধন</span></td><td><span class="nw">144 ÷ 48 = 3,</span> <span class="nw">3 × 12</span></td><td><b><span class="nw">36</span></b></td></tr><tr><td><span class="nw">360, 2, 10</span><span class="xt">১৭তম নিবন্ধন</span></td><td><span class="nw">360 ÷ 10 = 36,</span> <span class="nw">36 × 2</span></td><td><b><span class="nw">72</span></b></td></tr><tr><td><span class="nw">a, b, c</span><span class="xt">১৩তম নিবন্ধন</span></td><td><span class="nw">a ÷ c × b</span></td><td><b><span class="nw">ab/c</span></b></td></tr></tbody></table></div>
+
+    <div class="mgrid" style="margin-top:14px"><article class="card method"><h3>অপশন থেকে</h3><ol class="steps"><li>অপর সংখ্যাটাও গ.সা.গু দিয়ে ভাগ যাবেই।</li><li>উপরের প্রশ্নে অপশন ছিল 4, 12, 32, 28।</li><li>7 দিয়ে ভাগ যায় শুধু 28।</li></ol><p class="note">অনেক প্রশ্নে হিসাব ছাড়াই উত্তর বেরোয়।</p></article><article class="card method"><h3>গুণফল দেওয়া থাকলে</h3><p class="cue">গুণফল 54, ল.সা.গু 18। গ.সা.গু কত?</p><ol class="steps"><li>একই সূত্র, শুধু ভাগ।</li></ol><p class="work m box"><span>54 ÷ 18 = 3</span></p><p class="ftags"><span class="xt">১২তম নিবন্ধন</span></p></article></div>
+
+    <div class="card" style="margin-top:14px"><h3>দুটো খুঁতওয়ালা প্রশ্ন</h3><p class="note"><b>৭ম নিবন্ধন:</b> গ.সা.গু 15, ল.সা.গু 125, একটি 45। ল.সা.গু সব সময় গ.সা.গু দিয়ে ভাগ যায়, কিন্তু 125-কে 15 ভাগ করে না। সূত্রে <span class="nw">125 ÷ 45 × 15 = 41.67</span>, সেটাই উত্তর ধরা।<span class="xt">৭ম নিবন্ধন</span></p><p class="note"><b>১৪তম নিবন্ধন:</b> গ.সা.গু 7, ল.সা.গু 84, একটি 42, উত্তর 14। কিন্তু 42 আর 14-এর আসল গ.সা.গু 14।<span class="xt">১৪তম নিবন্ধন</span></p><p class="tip"><b>পরীক্ষায়:</b> এমন প্রশ্নে সূত্র যা দেয়, সেটাই দাগাও।</p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>অনুপাতের সঙ্গে গ.সা.গু বা ল.সা.গু</span></h3>
+    <p class="sh-sub">গ.সা.গু হলো অনুপাতের সেই k। <span class="nw">5 : 6</span> আর গ.সা.গু 4 হলে সংখ্যা দুটি <span class="nw">5 × 4</span> আর <span class="nw">6 × 4</span>।</p>
+
+    <div class="pair"><div class="card"><h3>গ.সা.গু দেওয়া থাকলে গুণ</h3><p class="cue">অনুপাত <span class="nw">5 : 6</span>, গ.সা.গু 4। ছোট সংখ্যা কত? ল.সা.গু কত?</p><ol class="steps"><li>ছোট সংখ্যা <span class="nw">5 × 4 = 20</span>।</li><li>ল.সা.গু হলো তিনটার গুণ: <span class="nw">5 × 6 × 4</span>।</li></ol><p class="work m box"><span>ছোট সংখ্যা 20</span><span>ল.সা.গু = 120</span></p><p class="ftags"><span class="xt">৭ম নিবন্ধন</span><span class="xt">১১তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span></p></div><div class="card"><h3>ল.সা.গু দেওয়া থাকলে ভাগ</h3><p class="cue">অনুপাত <span class="nw">3 : 4</span>, ল.সা.গু 180। সংখ্যা দুটি কত?</p><ol class="steps"><li>গ.সা.গু = <span class="nw">180 ÷ (3 × 4) = 15</span>।</li><li>সংখ্যা দুটি <span class="nw">3 × 15</span> আর <span class="nw">4 × 15</span>।</li></ol><p class="work m box"><span>45 আর 60</span></p><p class="tip"><b>অপশন থেকে:</b> চারটার মধ্যে শুধু <span class="nw">45, 60</span>-এর অনুপাত <span class="nw">3 : 4</span>।</p><p class="ftags"><span class="xt">৮ম নিবন্ধন</span></p></div></div>
+
+<div class="card table-card"><table class="pt kt"><thead><tr><th>প্রশ্ন</th><th>হিসাব</th><th>উত্তর</th></tr></thead><tbody><tr><td><span class="nw">5 : 7,</span> <span class="nw">গ.সা.গু 4</span><span class="xt">৯ম নিবন্ধন</span></td><td><span class="nw">5 × 7 × 4</span></td><td><span class="nw">ল.সা.গু</span> <b><span class="nw">140</span></b></td></tr><tr><td><span class="nw">7 : 8,</span> <span class="nw">গ.সা.গু 9</span><span class="xt">১২তম নিবন্ধন</span></td><td><span class="nw">7 × 8 × 9</span></td><td><span class="nw">ল.সা.গু</span> <b><span class="nw">504</span></b></td></tr><tr><td><span class="nw">3 : 2,</span> <span class="nw">গ.সা.গু 4</span><span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৭তম নিবন্ধন</span></td><td><span class="nw">3 × 2 × 4</span></td><td><span class="nw">ল.সা.গু</span> <b><span class="nw">24</span></b></td></tr><tr><td><span class="nw">5 : 6,</span> <span class="nw">ল.সা.গু 120</span><span class="xt">১০ম নিবন্ধন</span></td><td><span class="nw">120 ÷ 30</span></td><td><span class="nw">গ.সা.গু</span> <b><span class="nw">4</span></b></td></tr><tr><td><span class="nw">7 : 8,</span> <span class="nw">ল.সা.গু 280</span><span class="xt">১৫তম নিবন্ধন</span></td><td><span class="nw">280 ÷ 56</span></td><td><span class="nw">গ.সা.গু</span> <b><span class="nw">5</span></b></td></tr><tr><td><span class="nw">4 : 5,</span> <span class="nw">ল.সা.গু 160</span><span class="xt">১৮তম নিবন্ধন</span></td><td><span class="nw">160 ÷ 20 = 8,</span> <span class="nw">4 × 8</span></td><td>ছোটটা <b><span class="nw">32</span></b></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">এক লাইনে মনে রাখো: ল.সা.গু = অনুপাতের দুই সংখ্যা × গ.সা.গু। অনুপাতটা আগে ছোট করা থাকতে হবে।</p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৪</span> <span>সংখ্যা দুটি খুঁজে বের করো</span></h3>
+    <p class="sh-sub">ল.সা.গু-কে গ.সা.গু দিয়ে ভাগ দাও। যা আসে, সেটা অনুপাতের দুই সংখ্যার গুণফল।</p>
+
+    <div class="pair"><div class="card"><h3>যোগফল চাইলে</h3><p class="cue">ল.সা.গু 90, গ.সা.গু 15। সংখ্যা দুটির যোগফল কত?</p><ol class="steps"><li><span class="nw">90 ÷ 15 = 6</span>, আর <span class="nw">6 = 2 × 3</span>।</li><li>সংখ্যা দুটি <span class="nw">15 × 2 = 30</span> আর <span class="nw">15 × 3 = 45</span>।</li></ol><p class="work m box"><span>30 + 45 = 75</span></p><p class="note"><span class="nw">1 × 6</span> ধরলে 15 আর 90, যোগফল 105। সেটা অপশনে ছিল না।</p><p class="ftags"><span class="xt">১৮তম নিবন্ধন</span></p></div><div class="card"><h3>বিয়োগফল দেওয়া থাকলে</h3><p class="cue">গ.সা.গু 12, বিয়োগফল 60, ল.সা.গু 2448। সংখ্যা দুটি কত?</p><ol class="steps"><li><span class="nw">2448 ÷ 12 = 204</span>, আর <span class="nw">60 ÷ 12 = 5</span>।</li><li>গুণফল 204, তফাত 5: <span class="nw">12 × 17</span>।</li><li>12 দিয়ে গুণ: 144 আর 204।</li></ol><p class="work m box"><span>144, 204</span></p><p class="tip"><b>শর্টকাট:</b> দুটোই 12 দিয়ে ভাগ যাবে। তিনটা অপশনে 104 ছিল, 104 যায় না। এক নজরেই উত্তর।</p><p class="ftags"><span class="xt">১৫তম নিবন্ধন</span></p></div></div>
+
+<div class="card trap"><h3>ফাঁদ: সংখ্যা বের করতে গিয়ে</h3><div class="trap-row"><div><p class="m bad">12</p><p class="note">ল.সা.গু 84, গ.সা.গু 7: <span class="nw">84 ÷ 7</span> করা হয়েছে। ভাগ হবে দেওয়া সংখ্যা 21 দিয়ে। 144 আর 12-এর প্রশ্নেও 12 ছিল।<span class="xt">১১তম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span></p></div><div><p class="m bad">4</p><p class="note">একই প্রশ্নে <span class="nw">84 ÷ 21 = 4</span> করে থেমে যাওয়া। 7 দিয়ে গুণ বাকি।<span class="xt">১১তম নিবন্ধন</span></p></div><div><p class="m bad">6</p><p class="note"><span class="nw">3 : 2</span>, গ.সা.গু 4: শুধু <span class="nw">3 × 2</span> করা হয়েছে। 4 দিয়ে গুণ বাকি।<span class="xt">১৪তম নিবন্ধন</span></p></div><div><p class="m bad">24</p><p class="note"><span class="nw">5 : 6</span>, গ.সা.গু 4: এটা বড় সংখ্যা। চেয়েছে ছোটটা। <span class="nw">4 : 5</span>-এর প্রশ্নেও বড়টা, 40, ছিল।<span class="xt">৭ম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৫</span> <span>ভগ্নাংশ আর 0 থাকলে</span></h3>
+    <p class="sh-sub">দুটোই একবার করে এসেছে, মনে রাখার মতো ছোট নিয়ম।</p>
+
+    <div class="pair"><div class="card"><h3>ভগ্নাংশের গ.সা.গু</h3><p class="cue"><span class="nw">3/4, 4/5, 5/6</span>-এর গ.সা.গু কত?</p><ol class="steps"><li>ওপরে লবগুলোর গ.সা.গু: 3, 4, 5-এর 1।</li><li>নিচে হরগুলোর ল.সা.গু: 4, 5, 6-এর 60।</li></ol><p class="work m box"><span>1/60</span></p><p class="tip"><b>মনে রাখো:</b> যেটা চাও, ওপরে সেটাই। নিচে উল্টোটা।</p><p class="note">তাই ভগ্নাংশের ল.সা.গু হলো লবের ল.সা.গু ÷ হরের গ.সা.গু।</p><p class="ftags"><span class="xt">৮ম নিবন্ধন</span></p></div><div class="card"><h3>0 থাকলে</h3><p class="cue"><span class="nw">0, 2, 3</span>-এর গ.সা.গু কত?</p><ol class="steps"><li>0-কে সব সংখ্যা দিয়েই ভাগ যায়।</li><li>তাই 0 বাদ দিয়ে ভাবো: শুধু 2 আর 3।</li></ol><p class="work m box"><span>1</span></p><p class="note">0 দিয়ে কোনো সংখ্যাকে ভাগ করা যায় না, তাই উত্তর 0 হতে পারে না।</p><p class="ftags"><span class="xt">১১তম নিবন্ধন</span></p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৬</span> <span>আবার কখন একসঙ্গে</span></h3>
+    <p class="sh-sub">“আবার একসঙ্গে” মানেই ল.সা.গু।</p>
+
+    <div class="pair"><div class="card"><h3>ঘণ্টা কখন একসঙ্গে বাজবে</h3><p class="cue"><span class="nw">5, 10, 15, 20, 25</span> সেকেন্ড পরপর বাজে। কখন আবার একসঙ্গে?</p><ol class="steps"><li>সবগুলো 5-এর গুণিতক: <span class="nw">5 × (1, 2, 3, 4, 5)</span>।</li><li>1 থেকে 5-এর ল.সা.গু 60।</li><li><span class="nw">5 × 60 = 300</span> সেকেন্ড।</li></ol><p class="work m box"><span>5 মিনিট</span></p><p class="tip"><b>শর্টকাট:</b> <span class="nw">n, 2n, 3n, 4n, 5n</span> সেকেন্ড হলে উত্তর ঠিক n মিনিট। <span class="nw">3, 6, 9, 12, 15</span> হলে 3 মিনিট।</p><p class="ftags"><span class="xt">১২তম নিবন্ধন</span><span class="xt">১৭তম নিবন্ধন</span></p></div><div class="card"><h3>কতবার বাজবে</h3><p class="cue">2, 3, 4 ঘণ্টা পরপর বাজে। 1 দিনে কতবার একসঙ্গে?</p><ol class="steps"><li>ল.সা.গু 12, তাই 12 ঘণ্টা পরপর।</li><li><span class="nw">24 ÷ 12 = 2</span> বার।</li><li>শুরুর বাজাটাও ধরলে আরও 1 বার।</li></ol><p class="work m box"><span>2 + 1 = 3 বার</span></p><p class="note">অপশনে 2 ছিল না। তাই শুরুসহ 3 বার।</p><p class="ftags"><span class="xt">১১তম নিবন্ধন</span></p></div></div>
+
+    <div class="card" style="margin-top:14px"><h3>একই নিয়মে চকলেট</h3><p class="cue">তিনজন 5, 10, 15 মিনিট পরপর চকলেট খায়। কতক্ষণ পরে একসঙ্গে খাবে?</p><ol class="steps"><li><span class="nw">5 × (1, 2, 3)</span>, আর 1, 2, 3-এর ল.সা.গু 6।</li></ol><p class="work m box"><span>5 × 6 = 30 মিনিট</span></p><p class="ftags"><span class="xt">৭ম নিবন্ধন</span></p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৭</span> <span>ভাগশেষ থাকলে</span></h3>
+    <p class="sh-sub">আগে ল.সা.গু বের করো। সেটা সবগুলো দিয়ে ভাগ যায়। তারপর ভাগশেষ যোগ।</p>
+
+    <div class="mgrid"><article class="card method"><h3>সবার ভাগশেষ একই</h3><p class="cue">কোন ক্ষুদ্রতম সংখ্যাকে <span class="nw">12, 15, 20, 25</span> দিয়ে ভাগ করলে 11 থাকে?</p><ol class="steps"><li>ল.সা.গু 300।</li><li>11 যোগ করো।</li></ol><p class="work m box"><span>300 + 11 = 311</span></p><p class="note"><span class="nw">3, 5, 9</span> আর ভাগশেষ 2 হলে <span class="nw">45 + 2 = 47</span>।</p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span><span class="xt">১৬তম নিবন্ধন</span></p></article><article class="card method"><h3>অপশন থেকে</h3><ol class="steps"><li>অপশন থেকে ভাগশেষ বাদ দাও।</li><li>যেটা সবগুলো দিয়ে ভাগ যায়, সেটাই উত্তর।</li></ol><p class="work m box"><span>411, 111, 211, 311</span><span>11 বাদ: 400, 100, 200, 300</span></p><p class="note">12 দিয়ে ভাগ যায় শুধু 300।</p></article><article class="card method"><h3>ভাগশেষ না থাকলে</h3><p class="cue">গরুর দল সমান ভাগে 3 পথে, 7 ঘাটে, 9 গাছের নিচে যায়, আর 12 জন গোয়ালা দোয়ায়। গরু কত?</p><ol class="steps"><li>9 আর 12-এর ল.সা.গু 36, 3 এর মধ্যেই আছে।</li><li>7 দিয়ে গুণ: <span class="nw">36 × 7</span>।</li></ol><p class="work m box"><span>252</span></p><p class="tip"><b>শর্টকাট:</b> অপশন 522, 252, 225, 155। 7 দিয়ে ভাগ যায় শুধু 252।</p><p class="ftags"><span class="xt">৪৩তম বিসিএস</span></p></article><article class="card method"><h3>ভাগশেষ আলাদা হলে</h3><p class="cue"><span class="nw">3, 4, 5, 6</span> দিয়ে ভাগ করলে <span class="nw">1, 2, 3, 4</span> থাকে। ক্ষুদ্রতম সংখ্যাটি কত?</p><ol class="steps"><li>ভাজক থেকে ভাগশেষ বাদ দাও: প্রতিবার 2।</li><li>মানে ল.সা.গু হতে 2 কম।</li></ol><p class="work m box"><span>60 − 2 = 58</span></p><p class="note">তফাতটা সবগুলোয় এক হলেই এই নিয়ম চলে।</p></article></div>
+
+<div class="card trap"><h3>ফাঁদ: ঘণ্টা, ভাগশেষ আর ভগ্নাংশে</h3><div class="trap-row"><div><p class="m bad">45</p><p class="note"><span class="nw">3, 5, 9</span>, ভাগশেষ 2: ল.সা.গু বের করেই থেমে যাওয়া। 2 বাদ দেওয়া 43-ও ছিল।<span class="xt">১০ম নিবন্ধন</span></p></div><div><p class="m bad">12 বার</p><p class="note">2, 3, 4 ঘণ্টা: 12 হলো কত ঘণ্টা পরপর, কতবার নয়।<span class="xt">১১তম নিবন্ধন</span></p></div><div><p class="m bad">60</p><p class="note">ভগ্নাংশের গ.সা.গু: 1/ বাদ পড়েছে। গ.সা.গু কখনো সংখ্যাগুলোর চেয়ে বড় হয় না।<span class="xt">৮ম নিবন্ধন</span></p></div><div><p class="m bad">0</p><p class="note"><span class="nw">0, 2, 3</span>: সবচেয়ে ছোটটা লেখা হয়েছে। 0 দিয়ে ভাগ হয় না।<span class="xt">১১তম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
   </section>
 
   <section class="sec" id="work">
     <header class="sec-head">
       <p class="eyebrow">অংশ ৫</p>
       <h2>ঐকিক নিয়ম ও কাজ</h2>
-      <p class="sec-sub">লোক, দিন আর কাজ — একটি স্থির রেখে বাকি দুটির সম্পর্ক।</p>
+      <p class="sec-sub">লোক, দিন, একত্রে কাজ আর দামের হিসাব।</p>
     </header>
     <div class="card hero">
       <p class="hero-f m">লোক × সময় = মোট কাজ</p>
-      <p class="hero-ex">কাজ একই থাকলে লোক বাড়লে সময় কমে — ব্যস্তানুপাত। কাজকে “লোক-দিন” এককে ভাবো।</p>
-    </div><div class="fgrid" style="margin-top:14px"><div class="card f"><p class="f-tag">লোক বাড়লে সময় কমে</p><p class="f-eq m">লোক₁ × সময়₁ = লোক₂ × সময়₂</p><p class="f-note">15 × 3 = 5 × 9 · 30 × 20 = 12 × 50 · খাদ্য 24 জনের 20 দিন → 40 জনের 12 দিন · লোক দ্বিগুণ → সময় অর্ধেক</p><p class="ftags"><span class="xt">৯ম নিবন্ধন</span><span class="xt">১০ম নিবন্ধন</span><span class="xt">১৩তম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৫তম নিবন্ধন</span><span class="xt">১৭তম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">আয় বা উৎপাদনও তাই</p><p class="f-eq m">লোক × দিন সমান</p><p class="f-note">12 × 3 = 9 × 4 · 9 × 4 = 6 × 6</p><p class="ftags"><span class="xt">১৫তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">সব দিকই বাড়লে</p><p class="f-eq m">4 জন 4 দিনে 4টি</p><p class="f-note">8 জন 8 দিনে → 4 × 2 × 2 = 16টি</p><p class="ftags"><span class="xt">৪৭তম বিসিএস</span></p></div><div class="card f"><p class="f-tag">অংশ থেকে পুরো কাজ</p><p class="f-eq m">3 দিনে 1/18 → পুরো কাজ 54 দিন</p><p class="f-note">4 গুণ কাজ → 216 দিন · 7 জনে 1 দিনে 1/7 → 1 জনে 7 দিনে-ও 1/7</p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">বিনিময় ও দাম</p><p class="f-eq m">আগে একটির মান</p><p class="f-note">15 ছাগল = 3 গরু → 5 ছাগল = 1 গরু → 20 ছাগলে 4, 30 ছাগলে 6 · 12টি কলা 30 টাকা → 11টি 27.50</p><p class="ftags"><span class="xt">৯ম নিবন্ধন</span><span class="xt">১২তম নিবন্ধন</span></p></div></div><div class="mgrid" style="margin-top:14px"><article class="card method"><h3>একত্রে কাজ</h3><ol class="steps"><li>একদিনের কাজ যোগ করো: 1/a + 1/b</li><li>একত্রে সময় = ab/(a + b)</li></ol><p class="work m"><span>20 ও 30 দিন → 600/50 = 12 দিন</span><span>3 ও 6 দিন → 18/9 = 2 দিন</span><span>10 ও 15 দিন → 150/25 = 6 দিন</span><span>একত্রে 8 দিন লাগে, 6 দিন কাজ হলো → 6/8 শেষ, বাকি 1/4</span></p><p class="ftags"><span class="xt">৯ম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span></p></article><article class="card method"><h3>পুরুষ ও বালক</h3><ol class="steps"><li>সবাইকে এক ধরনে প্রকাশ করো।</li></ol><p class="work m"><span>3 পুরুষ = 5 বালক → 4 পুরুষ + 10 বালক = 20/3 + 10 = 50/3 বালক</span><span>কাজ = 5 × 20 = 100 বালক-দিন → 100 ÷ 50/3 = 6 দিন</span></p><p class="ftags"><span class="xt">১৭তম নিবন্ধন</span></p></article></div>
+      <p class="hero-ex">15 জনের 3 ঘণ্টার কাজ মানে <span class="nw">15 × 3 = 45</span> <span class="nw">লোক-ঘণ্টা</span>। এটা বদলায় না। ৩৩টি নিবন্ধন প্রশ্নপত্রের ১৭টিতে এসেছে, সঙ্গে ৪৭তম বিসিএস।</p>
+    </div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>লোক কমলে সময় বাড়ে</span></h3>
+    <p class="sh-sub">কাজ একই থাকলে লোক আর সময় উল্টো দিকে চলে। দুটোর গুণফল একই থাকে।</p>
+
+    <div class="pair"><div class="card"><h3>লোক-ঘণ্টা বের করো</h3><p class="cue">15 জনে 3 ঘণ্টা লাগে। 5 জনে কত?</p><ol class="steps"><li>মোট কাজ <span class="nw">15 × 3 = 45</span> লোক-ঘণ্টা।</li><li>5 জনে ভাগ করে দাও: <span class="nw">45 ÷ 5</span>।</li></ol><p class="work m box"><span>9 ঘণ্টা</span></p><p class="tip"><b>মুখে মুখে:</b> লোক তিন ভাগের এক ভাগ, তাই সময় তিন গুণ।</p><p class="ftags"><span class="xt">৯ম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span></p></div><div class="card"><h3>গুণ দিয়ে বললে</h3><p class="cue">শ্রমিক দ্বিগুণ হলে সময় কত গুণ?</p><ol class="steps"><li>লোক যত গুণ, সময় তত ভাগের এক ভাগ।</li></ol><p class="work m box"><span>1/2 গুণ</span></p><p class="note">লোক 3 গুণ হলে সময় 1/3।</p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span></p></div></div>
+
+<div class="card table-card"><table class="pt kt"><thead><tr><th>প্রশ্ন</th><th>মোট, তারপর ভাগ</th><th>উত্তর</th></tr></thead><tbody><tr><td><span class="nw">30 জনে 20 দিন,</span> <span class="nw">12 জনে?</span><span class="xt">১৩তম নিবন্ধন</span></td><td><span class="nw">600 ÷ 12</span></td><td><b><span class="nw">50 দিন</span></b></td></tr><tr><td><span class="nw">15 জনে 20 দিন,</span> <span class="nw">1 দিনে</span> <span class="nw">কত জন?</span><span class="xt">১৩তম নিবন্ধন</span></td><td><span class="nw">300 ÷ 1</span></td><td><b><span class="nw">300 জন</span></b></td></tr><tr><td><span class="nw">16 জনে 3 ঘণ্টা,</span> <span class="nw">5 জনে?</span><span class="xt">১৫তম নিবন্ধন</span></td><td><span class="nw">48 ÷ 5</span></td><td><b><span class="nw">48/5 ঘণ্টা</span></b></td></tr><tr><td><span class="nw">খাবারে 24 জনের</span> <span class="nw">20 দিন,</span> <span class="nw">40 জনের?</span><span class="xt">১৭তম নিবন্ধন</span></td><td><span class="nw">480 ÷ 40</span></td><td><b><span class="nw">12 দিন</span></b></td></tr><tr><td><span class="nw">12 জনে 3 দিনে</span> <span class="nw">720 টাকা,</span> <span class="nw">9 জনে?</span><span class="xt">১৫তম নিবন্ধন</span></td><td><span class="nw">36 ÷ 9</span></td><td><b><span class="nw">4 দিন</span></b></td></tr><tr><td><span class="nw">9 জনে 4 দিনে</span> <span class="nw">1800 টাকা,</span> <span class="nw">6 জনে?</span><span class="xt">১৮তম নিবন্ধন</span></td><td><span class="nw">36 ÷ 6</span></td><td><b><span class="nw">6 দিন</span></b></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">শেষ দুটোয় টাকা একই আছে, তাই টাকার অঙ্ক হিসাবে লাগে না।</p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>কাজও বদলালে</span></h3>
+    <p class="sh-sub">আগে দেখো কোনটা কত গুণ হলো। তারপর এক এক করে গুণ করো।</p>
+
+    <div class="mgrid"><article class="card method"><h3>লোক আর দিন দুটোই বাড়লে</h3><p class="cue">4 জন 4 দিনে 4টি মাদুর বানায়। 8 জন 8 দিনে কয়টি?</p><ol class="steps"><li>লোক দ্বিগুণ: <span class="nw">4 × 2 = 8</span>।</li><li>দিনও দ্বিগুণ: <span class="nw">8 × 2 = 16</span>।</li></ol><p class="work m box"><span>16টি</span></p><p class="ftags"><span class="xt">৪৭তম বিসিএস</span></p></article><article class="card method"><h3>কাজের অংশ থেকে</h3><p class="cue">3 দিনে কাজের 1/18 হয়। 4 গুণ কাজে কত দিন?</p><ol class="steps"><li>পুরো কাজে <span class="nw">3 × 18 = 54</span> দিন।</li><li>4 গুণ কাজে <span class="nw">54 × 4</span>।</li></ol><p class="work m box"><span>216 দিন</span></p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span></p></article><article class="card method"><h3>লোক কমলে, দিন বাড়লে</h3><p class="cue">7 জনে 1 দিনে কাজের 1/7 করে। 1 জনে 7 দিনে কত?</p><ol class="steps"><li><span class="nw">7 × 1 = 7</span> লোক-দিন।</li><li><span class="nw">1 × 7 = 7</span> লোক-দিন। দুটো সমান।</li></ol><p class="work m box"><span>1/7, একই অংশ</span></p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span></p></article><div class="card"><h3>কোনটা কোন দিকে</h3><ol class="steps"><li>লোক বাড়লে <b>কাজ</b> বাড়ে।</li><li>দিন বাড়লে <b>কাজ</b> বাড়ে।</li><li>কাজ একই থাকলে লোক বাড়লে <b>দিন</b> কমে।</li></ol></div></div>
+
+<div class="card trap"><h3>ফাঁদ: লোক আর দিনে</h3><div class="trap-row"><div><p class="m bad">15/16 ঘণ্টা</p><p class="note">16 জনে 3 ঘণ্টা, 5 জনে: সোজা অনুপাত ধরা হয়েছে। লোক কমলে সময় 3-এর বেশি হবে। “দ্বিগুণ শ্রমিকে 2 গুণ সময়”-ও একই ভুল।<span class="xt">১৫তম নিবন্ধন</span><span class="xt">১০ম নিবন্ধন</span></p></div><div><p class="m bad">8টি</p><p class="note">মাদুর: শুধু লোক দ্বিগুণ ধরা হয়েছে। দিনও দ্বিগুণ।<span class="xt">৪৭তম বিসিএস</span></p></div><div><p class="m bad">54 দিন</p><p class="note">এটা পুরো কাজের সময়। চেয়েছে 4 গুণ কাজের।<span class="xt">১০ম নিবন্ধন</span></p></div><div><p class="m bad">1/49</p><p class="note">এটা 1 জনের 1 দিনের কাজ। 7 দিন ধরা হয়নি।<span class="xt">১০ম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>একত্রে কাজ</span></h3>
+    <p class="sh-sub">দিন যোগ করা যায় না। এক দিনে কে কতটা করে, সেটা যোগ হয়।</p>
+
+    <div class="pair"><div class="card"><h3>কেন এমন হয়</h3><p class="cue">একজন 20 দিনে, আরেকজন 30 দিনে করে। একত্রে কত দিনে?</p><ol class="steps"><li>কাজটা 60 ভাগ ধরো (20 আর 30-এর ল.সা.গু)।</li><li>একজন দিনে 3 ভাগ, আরেকজন 2 ভাগ করে।</li><li>দুজনে দিনে <span class="nw">3 + 2 = 5</span> ভাগ।</li></ol><p class="work m box"><span>60 ÷ 5 = 12 দিন</span></p><p class="ftags"><span class="xt">৯ম নিবন্ধন</span></p></div><div class="card"><h3>শর্টকাট: গুণফল ÷ যোগফল</h3><ol class="steps"><li>দুজনের দিন গুণ করো।</li><li>দুজনের দিন যোগ করো।</li><li>গুণফলকে যোগফল দিয়ে ভাগ।</li></ol><p class="work m box"><span>3 আর 6: 18 ÷ 9 = 2 দিন</span><span>10 আর 15: 150 ÷ 25 = 6 দিন</span></p><p class="tip"><b>অপশন থেকে:</b> একত্রে সময় দ্রুতজনের চেয়ে কম হবেই। 3 আর 6-এর প্রশ্নে অপশন ছিল 5, 4, 3, 2। 3-এর কম শুধু 2।</p><p class="ftags"><span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span></p></div></div>
+
+    <div class="mgrid" style="margin-top:14px"><article class="card method"><h3>কাজের বাকি অংশ</h3><p class="cue">দুজনে একত্রে 8 দিনে পারে। 6 দিন পরে কত অংশ বাকি?</p><ol class="steps"><li>8 দিনের 6 দিন শেষ, বাকি 2 দিনের কাজ।</li></ol><p class="work m box"><span>2/8 = 1/4</span></p><p class="ftags"><span class="xt">১৮তম নিবন্ধন</span></p></article><article class="card method"><h3>একজনের একা সময়</h3><p class="cue">দুজনে একত্রে 8 দিনে পারে, একজন একা 12 দিনে। অন্যজন একা কত দিনে?</p><ol class="steps"><li>এবার গুণফল ÷ বিয়োগফল।</li><li><span class="nw">12 × 8 = 96</span>, <span class="nw">12 − 8 = 4</span>।</li></ol><p class="work m box"><span>96 ÷ 4 = 24 দিন</span></p><p class="note">যাচাই: <span class="nw">12 × 24 ÷ 36 = 8</span> ✓</p></article></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৪</span> <span>পুরুষ আর বালক</span></h3>
+    <p class="sh-sub">“বা” থাকলে দুটো আলাদা দল, দুই দলই সমান কাজ করে।</p>
+
+    <div class="pair"><div class="card"><h3>এক ধরনে আনো</h3><p class="cue">3 জন পুরুষ বা 5 জন বালক 20 দিনে পারে। 4 জন পুরুষ আর 10 জন বালক কত দিনে?</p><ol class="steps"><li>3 পুরুষ = 5 বালক, তাই 4 পুরুষ = 20/3 বালক।</li><li>মোট <span class="nw">20/3 + 10 = 50/3</span> বালক।</li><li>কাজ <span class="nw">5 × 20 = 100</span> বালক-দিন।</li></ol><p class="work m box"><span>100 ÷ (50/3) = 6 দিন</span></p><p class="ftags"><span class="xt">১৭তম নিবন্ধন</span></p></div><div class="card"><h3>শর্টকাট: কত দল হলো</h3><ol class="steps"><li>3 পুরুষ এক দল, তাই 4 পুরুষ 4/3 দল।</li><li>5 বালক এক দল, তাই 10 বালক 2 দল।</li><li>মোট <span class="nw">4/3 + 2 = 10/3</span> দল।</li></ol><p class="work m box"><span>20 ÷ (10/3) = 6 দিন</span></p><p class="note">এক দলে 20 দিন লাগে। দল যত গুণ, সময় তত ভাগ।</p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৫</span> <span>আগে একটার মান</span></h3>
+    <p class="sh-sub">দাম বা বদলের প্রশ্নে আগে দেখো একটার বদলে কত।</p>
+
+    <div class="pair"><div class="card"><h3>ছাগলের বদলে গরু</h3><p class="cue">15টি ছাগলের দাম 3টি গরুর সমান। 20টি ছাগলে কয়টি গরু?</p><ol class="steps"><li>1টি গরু = <span class="nw">15 ÷ 3 = 5</span>টি ছাগল।</li><li><span class="nw">20 ÷ 5</span>।</li></ol><p class="work m box"><span>4টি গরু</span></p><p class="note">30টি ছাগলের প্রশ্নও এসেছে: <span class="nw">30 ÷ 5 = 6</span>টি।</p><p class="ftags"><span class="xt">৯ম নিবন্ধন</span><span class="xt">১২তম নিবন্ধন</span></p></div><div class="card"><h3>হালি আর ডজন</h3><p class="cue">এক ডজন কলা 30 টাকা। দুই হালি তিনটির দাম কত?</p><ol class="steps"><li><span class="nw">2 × 4 + 3 = 11</span>টি কলা।</li><li>একটির দাম <span class="nw">30 ÷ 12 = 2.50</span> টাকা।</li></ol><p class="work m box"><span>30 − 2.50 = 27.50 টাকা</span></p><p class="tip"><b>শর্টকাট:</b> 11টি মানে এক ডজনের একটা কম।</p><p class="ftags"><span class="xt">১২তম নিবন্ধন</span></p></div></div>
+
   </section>
 
   <section class="sec" id="speed">
     <header class="sec-head">
       <p class="eyebrow">অংশ ৬</p>
       <h2>গতিবেগ</h2>
-      <p class="sec-sub">দূরত্ব, বেগ, সময় — ট্রেন আর নৌকার অঙ্কসহ।</p>
+      <p class="sec-sub">সময় বের করা, ট্রেন, নৌকা আর গতি দ্বিগুণ হওয়া।</p>
     </header>
     <div class="card hero">
       <p class="hero-f m">দূরত্ব = বেগ × সময়</p>
-      <p class="hero-ex">কি.মি./ঘণ্টাকে মি./সেকেন্ডে নিতে × 5/18: 36 কি.মি./ঘণ্টা = 10 মি./সে., 72 = 20।</p>
-    </div><div class="fgrid" style="margin-top:14px"><div class="card f"><p class="f-tag">সময়</p><p class="f-eq m"><span class="frac"><span>দূরত্ব</span><span>বেগ</span></span></p><p class="f-note">ঘণ্টায় x মাইল বেগে y মাইল → y/x ঘণ্টা — কোনটি বেগ আর কোনটি দূরত্ব, প্রশ্নে দেখে নাও</p><p class="ftags"><span class="xt">১১তম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৫তম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">ট্রেন ও প্ল্যাটফর্ম</p><p class="f-eq m">দূরত্ব = ট্রেন + প্ল্যাটফর্ম</p><p class="f-note">250 + 200 = 450 মি. · 60 কি.মি./ঘণ্টা = 50/3 মি./সে. → 400 ÷ 50/3 = 24 সেকেন্ড</p><p class="ftags"><span class="xt">১৫তম নিবন্ধন</span><span class="xt">১৬তম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">নৌকা ও স্রোত</p><p class="f-eq m">স্রোত = (অনুকূল − প্রতিকূল)/2</p><p class="f-note">একই সময়ে অনুকূলে 5, প্রতিকূলে 3 → বেগ 5k, 3k → 15/5k + 15/3k = 4 → k = 2 → 10 ও 6 → স্রোত 2</p><p class="ftags"><span class="xt">১৭তম নিবন্ধন</span></p></div><div class="card f"><p class="f-tag">গতি দ্বিগুণ</p><p class="f-eq m">সময় অর্ধেক</p><p class="f-note">30/v − 30/2v = 2 + 1 → 15/v = 3 → v = 5 কি.মি./ঘণ্টা</p><p class="ftags"><span class="xt">৪২তম বিসিএস</span></p></div></div>
+      <p class="hero-ex">বেগ মানে এক ঘণ্টায় কত দূর। ৩৩টি নিবন্ধন প্রশ্নপত্রের ৬টিতে এসেছে, সঙ্গে ৪২তম বিসিএস।</p>
+    </div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>সময় = দূরত্ব ÷ বেগ</span></h3>
+    <p class="sh-sub">প্রশ্নে অক্ষর থাকলে ভয় পেয়ো না, সহজ সংখ্যা বসিয়ে দেখো।</p>
+
+    <div class="pair"><div class="card"><h3>অক্ষরের প্রশ্ন</h3><p class="cue">ঘণ্টায় x মাইল বেগে y মাইল যেতে কত সময় লাগে?</p><ol class="steps"><li>ধরো ঘণ্টায় 2 মাইল, যেতে হবে 6 মাইল।</li><li>সময় <span class="nw">6 ÷ 2 = 3</span> ঘণ্টা, মানে দূরত্ব ÷ বেগ।</li><li>দূরত্ব y, বেগ x।</li></ol><p class="work m box"><span>y/x ঘণ্টা</span></p><p class="ftags"><span class="xt">১১তম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span></p></div><div class="card"><h3>অক্ষর উল্টে দিলে</h3><p class="cue">ঘণ্টায় y মাইল বেগে x মাইল যেতে কত সময়?</p><ol class="steps"><li>এবার দূরত্ব x, বেগ y।</li></ol><p class="work m box"><span>x/y ঘণ্টা</span></p><p class="tip"><b>মনে রাখো:</b> “ঘণ্টায়” শব্দের পাশেরটা বেগ, সেটা নিচে বসে।</p><p class="ftags"><span class="xt">১৫তম নিবন্ধন</span></p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>ট্রেন আর প্ল্যাটফর্ম</span></h3>
+    <p class="sh-sub">ট্রেনের লেজটাও পার হতে হয়। তাই ট্রেনের নিজের দৈর্ঘ্যও যোগ হয়।</p>
+
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 340 156" style="max-width:350px" role="img" aria-label="ট্রেন 250 মিটার, প্ল্যাটফর্ম 200 মিটার। শুরুতে ট্রেনের মাথা প্ল্যাটফর্মের এক প্রান্তে, শেষে ট্রেনের লেজ অন্য প্রান্তে। ট্রেনের মাথা কত দূর গেল, সেটা অজানা"><path class="gr" d="M8,98 H332"/><rect class="ac" x="13" y="66" width="112" height="28" rx="5"/><rect class="ac dash" x="215" y="66" width="112" height="28" rx="5" style="fill-opacity:.1"/><rect class="ob" x="125" y="102" width="90" height="14"/><text class="nm" x="69" y="80">250 মি.</text><text class="nm" x="170" y="134">প্ল্যাটফর্ম 200 মি.</text><text class="tx" x="69" y="54">শুরুতে</text><text class="tx" x="271" y="80">শেষে</text><path class="cc" d="M125,50 V38 H327 V50"/><text class="q" x="226" y="20">?</text></svg><figcaption>ট্রেনের মাথা যতটা এগোয়, সেটাই দূরত্ব।</figcaption></figure><div class="card"><h3>কত দূর যেতে হবে</h3><p class="cue">প্ল্যাটফর্ম 200 মিটার, ট্রেন 250 মিটার। পার হতে কত দূর যেতে হবে?</p><ol class="steps"><li>মাথা প্ল্যাটফর্মের শেষে পৌঁছাতে 200 মিটার।</li><li>লেজ পার হতে আরও 250 মিটার।</li></ol><p class="work m box"><span>200 + 250 = 450 মিটার</span></p><p class="note">খুঁটি বা মানুষ পার হতে শুধু ট্রেনের দৈর্ঘ্য লাগে।</p><p class="ftags"><span class="xt">১৫তম নিবন্ধন</span></p></div></div>
+
+    <div class="mgrid" style="margin-top:14px"><article class="card method"><h3>কত সময় লাগবে</h3><p class="cue">বেগ ঘণ্টায় 60 কি.মি.। ট্রেন 100 মিটার, প্ল্যাটফর্ম 300 মিটার। সময় কত?</p><ol class="steps"><li>দূরত্ব <span class="nw">100 + 300 = 400</span> মিটার।</li><li>বেগ <span class="nw">60 × 5/18 = 50/3</span> মি./সে.।</li><li><span class="nw">400 ÷ (50/3)</span>।</li></ol><p class="work m box"><span>24 সেকেন্ড</span></p><p class="tip"><b>শর্টকাট:</b> ঘণ্টায় 60 কি.মি. মানে মিনিটে 1000 মিটার। 400 মিটারে 0.4 মিনিট, মানে 24 সেকেন্ড।</p><p class="ftags"><span class="xt">১৬তম নিবন্ধন</span></p></article><article class="card method"><h3>একক বদল: 5/18 দিয়ে গুণ</h3><ol class="steps"><li>1 কি.মি. = 1000 মিটার, 1 ঘণ্টা = 3600 সেকেন্ড।</li><li><span class="nw">1000/3600 = 5/18</span>।</li></ol><p class="work m box"><span>ঘণ্টায় 18 কি.মি. = 5 মি./সে.</span><span>ঘণ্টায় 36 কি.মি. = 10 মি./সে.</span><span>ঘণ্টায় 72 কি.মি. = 20 মি./সে.</span></p><p class="note">18 থেকে 5 মনে রাখলে বাকিগুলো গুণ করে পাওয়া যায়।</p></article></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>নৌকা আর স্রোত</span></h3>
+    <p class="sh-sub">স্রোতের দিকে গেলে বেগ যোগ হয়, উল্টো দিকে গেলে বাদ যায়।</p>
+
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 340 176" style="max-width:350px" role="img" aria-label="একই সময়ে নৌকা স্রোতের অনুকূলে 5 কি.মি. আর প্রতিকূলে 3 কি.মি. যায়। স্রোতের বেগ অজানা"><path class="ic" d="M22,40 H70 L60,54 H32 Z"/><path class="ln" d="M46,40 V22 L60,34 H46" style="stroke-width:1.6"/><path class="cv" d="M82,47 H222"/><path class="adot" d="M234,47 l-13,-6.5 v13 z"/><text class="nm" x="152" y="28">অনুকূলে 5 কি.মি.</text><path class="wt" d="M22,90 H206"/><path class="adot" d="M220,90 l-13,-6.5 v13 z"/><text class="nm" x="256" y="90">স্রোত</text><text class="q" x="288" y="90">?</text><path class="ic" d="M186,134 H234 L224,148 H196 Z"/><path class="ln" d="M210,134 V116 L196,128 H210" style="stroke-width:1.6"/><path class="cv2" d="M174,141 H96"/><path class="gdot" d="M84,141 l13,-6.5 v13 z"/><text class="nm" x="112" y="122">প্রতিকূলে 3 কি.মি.</text></svg><figcaption>একই সময়ে কত দূর যায়। 15 কি.মি. গিয়ে ফিরতে <span class="nw">4 ঘণ্টা</span>।</figcaption></figure><div class="card"><h3>ধাপে ধাপে</h3><p class="cue">15 কি.মি. গিয়ে ফিরতে 4 ঘণ্টা। একই সময়ে অনুকূলে 5, প্রতিকূলে 3 কি.মি. যায়। স্রোতের বেগ কত?</p><ol class="steps"><li>বেগ <span class="nw">5 : 3</span>, তাই একই পথে সময় উল্টো, <span class="nw">3 : 5</span>।</li><li>4 ঘণ্টাকে 8 ভাগ করো, এক ভাগ আধা ঘণ্টা। যেতে 1.5, ফিরতে 2.5 ঘণ্টা।</li><li>বেগ <span class="nw">15 ÷ 1.5 = 10</span> আর <span class="nw">15 ÷ 2.5 = 6</span>।</li></ol><p class="work m box"><span>স্রোত = (10 − 6) ÷ 2 = 2</span></p><p class="ftags"><span class="xt">১৭তম নিবন্ধন</span></p></div></div>
+
+    <div class="card" style="margin-top:14px"><h3>কেন 2 দিয়ে ভাগ</h3><ol class="steps"><li>অনুকূলে: নৌকা + স্রোত = 10।</li><li>প্রতিকূলে: নৌকা − স্রোত = 6।</li><li>বিয়োগ করলে স্রোত দুবার থাকে, যোগ করলে নৌকা দুবার।</li></ol><p class="work m box"><span>স্রোত = (10 − 6) ÷ 2 = 2</span><span>নৌকা = (10 + 6) ÷ 2 = 8</span></p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৪</span> <span>গতি দ্বিগুণ হলে সময় অর্ধেক</span></h3>
+    <p class="sh-sub">পথ একই থাকলে বেগ আর সময় উল্টো দিকে চলে, ঠিক লোক আর দিনের মতো।</p>
+
+    <div class="card"><h3>সমীকরণ ছাড়াই</h3><p class="cue">30 কি.মি. যেতে জয়নুলের রনির চেয়ে 2 ঘণ্টা বেশি লাগে। গতি দ্বিগুণ হলে রনির চেয়ে 1 ঘণ্টা কম লাগত। জয়নুলের গতি কত?</p><ol class="steps"><li>2 ঘণ্টা বেশি থেকে 1 ঘণ্টা কম, মানে সময় কমল <span class="nw">2 + 1 = 3</span> ঘণ্টা।</li><li>গতি দ্বিগুণ হলে সময় অর্ধেক হয়, তাই ওই 3 ঘণ্টাই আগের সময়ের অর্ধেক।</li><li>আগে লাগত 6 ঘণ্টা।</li></ol><p class="work m box"><span>30 ÷ 6 = 5 কি.মি./ঘণ্টা</span></p><p class="note">যাচাই: জয়নুল 6 ঘণ্টা, রনি 4 ঘণ্টা। দ্বিগুণ গতিতে জয়নুল 3 ঘণ্টা, 1 ঘণ্টা কম ✓</p><p class="ftags"><span class="xt">৪২তম বিসিএস</span></p></div>
+
+<div class="card trap"><h3>ফাঁদ: গতিবেগে</h3><div class="trap-row"><div><p class="m bad">x/y ঘণ্টা</p><p class="note">বেগ x, দূরত্ব y: ভাগ উল্টো হয়েছে। 2 আর 6 বসালে 1/3 আসে, অথচ লাগে 3 ঘণ্টা।<span class="xt">১১তম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span></p></div><div><p class="m bad">200 মিটার</p><p class="note">শুধু প্ল্যাটফর্ম ধরা হয়েছে। শুধু ট্রেন ধরলে 250, সেটাও অপশনে ছিল।<span class="xt">১৫তম নিবন্ধন</span></p></div><div><p class="m bad">24 মিনিট</p><p class="note">সংখ্যা ঠিক, একক ভুল। মি./সে. দিয়ে ভাগ করলে সেকেন্ড আসে।<span class="xt">১৬তম নিবন্ধন</span></p></div><div><p class="m bad">4</p><p class="note">স্রোত: <span class="nw">10 − 6</span> করে থেমে যাওয়া। 2 দিয়ে ভাগ বাকি। 8-ও ছিল, সেটা নৌকার বেগ।<span class="xt">১৭তম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
   </section>
 
   <section class="sec" id="practice">
@@ -318,14 +639,35 @@ h3{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.35;ma
         <ul>
           <li>a : b আর b : c মেলাতে মাঝের রাশি সমান না করা</li>
           <li>মিশ্রণে মোট পরিমাণ স্থির ধরা — স্থির থাকে যে উপাদান যোগ হয়নি</li>
+          <li>a : b আর b : c থেকে প্রথম আর শেষ সংখ্যা তুলে a : c লেখা: <span class="nw">3 : 4</span>, <span class="nw">6 : 5</span> থেকে <span class="nw">3 : 5</span> নয়, <span class="nw">9 : 10</span></li>
+          <li>পার্থক্য বা গুণফল চাইলেও একটা অংশ বের করেই থেমে যাওয়া</li>
+          <li>৪র্থ সমানুপাতীতে গুণ করেই থেমে যাওয়া: 4, 6, 8 থেকে 48 নয়, <span class="nw">48 ÷ 4 = 12</span></li>
+          <li>মধ্য সমানুপাতীতে দুই সংখ্যা যোগ বা বিয়োগ করা — গুণ করে বর্গমূল নিতে হয়</li>
+          <li>“যোগফল বিয়োগফলের দ্বিগুণ” পড়ে <span class="nw">2 : 1</span> লেখা — আসলে <span class="nw">3 : 1</span></li>
           <li>বয়সের অঙ্কে শুধু একজনের বয়স বাড়ানো</li>
+          <li>অনুপাতের সংখ্যায় বছর যোগ করা: <span class="nw">7 : 2</span> থেকে 10 বছর পরে <span class="nw">17 : 12</span> নয়; আগে আসল বয়স বের করো</li>
           <li>গুণফল = ল.সা.গু × গ.সা.গু তিনটি সংখ্যায় খাটানো — শুধু দুটিতে খাটে</li>
+          <li>অপর সংখ্যা চাইলে ল.সা.গু-কে গ.সা.গু দিয়ে ভাগ করা — ভাগ হয় দেওয়া সংখ্যা দিয়ে: <span class="nw">84 ÷ 21 × 7 = 28</span></li>
+          <li>অনুপাত থেকে ল.সা.গু বের করতে গ.সা.গু দিয়ে গুণ না করা: <span class="nw">3 : 2</span> আর গ.সা.গু 4 হলে 6 নয়, 24</li>
+          <li>ল.সা.গু বের করে ভাগশেষ যোগ করতে ভুলে যাওয়া: 45 নয়, 47</li>
+          <li>কাজের অঙ্কে সোজা অনুপাত ধরা — লোক কমলে সময় বাড়ে: 16 জনে 3 ঘণ্টা হলে 5 জনে 15/16 নয়, <span class="nw">48/5 ঘণ্টা</span></li>
+          <li>লোক আর দিন দুটোই দ্বিগুণ হলে একবার দ্বিগুণ করে থেমে যাওয়া: 8 নয়, 16</li>
           <li>ট্রেনের অঙ্কে শুধু প্ল্যাটফর্মের দৈর্ঘ্য ধরা, বা কি.মি./ঘণ্টা মি./সে. না করেই ভাগ</li>
+          <li>স্রোতের বেগে 2 দিয়ে ভাগ করতে ভুলে যাওয়া: <span class="nw">(10 − 6) ÷ 2 = 2</span></li>
         </ul>
       </div>
       <div class="card list good">
         <h3>যে অভ্যাসগুলো রাখবে</h3>
         <ul>
+          <li>একত্রে কাজের উত্তর দ্রুতজনের সময়ের চেয়ে কম হবে; বেশি হলে অপশন বাদ</li>
+          <li>বেগের প্রশ্নে অক্ষর থাকলে 2 আর 6-এর মতো সহজ সংখ্যা বসাও</li>
+          <li>“আবার একসঙ্গে” বা “ক্ষুদ্রতম কোন সংখ্যা” দেখলে ল.সা.গু; “বৃহত্তম কোন সংখ্যা দিয়ে” দেখলে গ.সা.গু</li>
+          <li>অপর সংখ্যার অপশন গ.সা.গু দিয়ে ভাগ না গেলে বাদ দাও</li>
+          <li>সমানুপাতের সূত্র নিয়ে সন্দেহ হলে 1, 2, 4 বসিয়ে দেখো: <span class="nw">2<sup>2</sup> = 1 × 4</span></li>
+          <li>বয়সের প্রশ্নে অপশন থেকে বছর বাদ দিয়ে বা যোগ করে মেলাও</li>
+          <li><span class="nw">a : b : c</span> চাইলে b-এর নিচে b বসিয়ে নামো, ওঠো, নামো: তিন দাগে তিন গুণ</li>
+          <li>অনুপাতের প্রশ্নে আগে দেখো দেওয়া সংখ্যাটা কত ভাগ, তারপর এক ভাগ বের করো</li>
+          <li>মিশ্রণে আগে দেখো কোনটা মেশানো হয়নি, সেটাই স্থির</li>
           <li>অনুপাত দিলে k ধরো; কাজের অঙ্কে লোক-দিন</li>
           <li>উত্তর বসিয়ে মিলিয়ে নাও: 45 ও 60 → অনুপাত 3 : 4, ল.সা.গু 180 ✓</li>
         </ul>

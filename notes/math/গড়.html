@@ -4,13 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>গড়</title>
-<meta name="description" content="৫ ধরনের প্রশ্ন, ৭টি উদাহরণ ও ৮টি অনুশীলনী সমাধানসহ">
+<meta name="description" content="সমষ্টি, ক্রমিক সংখ্যা, বাদ-যোগ, প্রতিস্থাপন, মিলিত ও গুণোত্তর গড় — শর্টকাট, ২৩টি বিগত প্রশ্ন ও ৮টি অনুশীলনী সমাধানসহ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600&display=swap">
 <style>
-/* Notes layout: the formula up top, five question types as worked-example cards,
-   a summary table, then exercises with solutions. Same palette as the rest of the site. */
+/* Notes layout, same styles as the other step-by-step maths notes. */
 :root{
   --paper:#F5F8F4; --card:#FFFFFF; --ink:#18231C; --muted:#5B6D61;
   --accent:#14624A; --accent-soft:#E4EFE7; --gold:#8A6212; --gold-soft:#F6EFDD;
@@ -18,6 +17,7 @@
   --line:#D9E3DB; --shadow:0 1px 2px rgba(20,60,45,.06),0 8px 22px rgba(20,60,45,.05);
   --display:"Noto Serif Bengali",Georgia,serif;
   --body:"Noto Sans Bengali",system-ui,sans-serif;
+  --math:"Noto Serif Bengali",Georgia,"Times New Roman",serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -72,74 +72,228 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,7vw,46px);lin
 .eyebrow{font-size:12px;letter-spacing:.1em;color:var(--gold);font-weight:600;margin-bottom:2px}
 h2{font-family:var(--display);font-size:clamp(24px,4.5vw,30px);font-weight:700;line-height:1.3;margin:0}
 .sec-sub{color:var(--muted);margin-top:4px;max-width:62ch}
-h3{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.35;margin:0}
+h3{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.35;margin:0 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px;align-items:start}
 .note{font-size:14.5px;color:var(--muted);margin-top:10px}
-.tip{margin-top:14px;padding:10px 14px;border-radius:8px;background:var(--gold-soft);
-  border-left:3px solid var(--gold);font-size:15px}
+.tip{margin-top:12px;padding:8px 12px;border-radius:8px;background:var(--gold-soft);
+  border-left:3px solid var(--gold);font-size:14.5px}
 .tip b{color:var(--gold)}
-.warn{margin-top:14px;padding:10px 14px;border-radius:8px;background:var(--bad-soft);
-  border-left:3px solid var(--bad);font-size:15px}
-.warn b{color:var(--bad)}
-.eq{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.5}
+
+/* Maths: serif, with real superscripts and subscripts that don't disturb line spacing. */
+.m{font-family:var(--math)}
+.m sub,.m sup{font-size:.68em;line-height:0;position:relative;vertical-align:baseline}
+.m sup{top:-.55em}
+.m sub{bottom:-.3em}
+.big{font-size:20px;line-height:1.7}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;
+  margin-inline:.2em;line-height:1.3}
+.frac>span+span{border-top:1.5px solid currentColor;padding-top:2px}
+.warn{font-style:normal;font-family:var(--body);font-size:.8em;font-weight:600;color:var(--bad);margin-left:8px}
+.st{font-style:normal;font-family:var(--body);font-size:12px;font-weight:600;color:var(--gold);margin-right:6px}
 
 /* Concept */
 .hero{text-align:center;background:var(--accent-soft);border-color:transparent;box-shadow:none;padding:30px 20px}
-.hero-f{font-family:var(--display);font-weight:700;font-size:clamp(21px,5vw,30px);line-height:1.45}
-.hero-f .op{color:var(--accent)}
-.hero-sub{margin-top:10px;color:var(--muted);font-size:15px}
-.f-tag{font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:.02em;margin-bottom:6px}
-.star{color:var(--gold)}
+.hero-f{font-size:clamp(22px,5.5vw,30px);line-height:1.5}
+.hero-f .if{font-family:var(--body);font-size:.62em;color:var(--muted);margin-inline:.4em}
+.legend{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;
+  padding:0;margin:14px 0 0;font-size:14.5px;color:var(--muted)}
+.legend b{color:var(--accent);margin-right:6px;font-size:17px}
+.hero-ex{margin-top:14px;font-size:15px}
 
-/* Worked examples */
-.q{background:var(--gold-soft);border-radius:8px;padding:10px 14px;font-size:15.5px}
-.q-tag{font-size:12px;font-weight:600;color:var(--gold);margin-right:6px}
-.work{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px;font-size:15.5px}
-.work li{position:relative;padding-left:18px}
-.work li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.work .res{font-weight:600}
-.work .res b{color:var(--accent)}
-.ex-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.badge{font-size:12px;font-weight:600;color:var(--card);background:var(--accent);border-radius:999px;padding:2px 10px}
-.types{display:grid;gap:14px}
-.methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}
-.method{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.method-h{font-weight:600;color:var(--accent);font-size:14.5px}
-.method .work{margin-top:6px}
-.formula{margin-top:12px;padding:10px 14px;border-radius:8px;border:1px dashed var(--accent);
-  background:var(--accent-soft);font-size:15px}
-.formula b{color:var(--accent)}
+/* Formula sheet */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.f{padding:16px 18px}
+.f-tag{font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:.02em;margin-bottom:8px}
+.f-eq{font-size:18.5px;line-height:1.55}
+.f-note{font-size:14px;color:var(--muted);margin-top:8px}
 
-/* Summary table */
-.sum{width:100%;border-collapse:collapse;font-size:15.5px}
-.sum th{text-align:left;font-size:12.5px;letter-spacing:.04em;color:var(--muted);font-weight:600;
-  padding:0 14px 10px;border-bottom:1px solid var(--line)}
-.sum td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-.sum tr:last-child td{border-bottom:0}
-.sum td:first-child{font-weight:600;width:38%}
-.sum td:last-child{font-family:var(--display);font-weight:700;color:var(--accent)}
-.table-card{padding:16px 6px 6px}
+/* Methods */
+.choose{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden;margin-bottom:14px}
+.choose>div{padding:16px 18px}
+.choose>div+div{border-left:1px solid var(--line)}
+.choose-h{font-weight:600;color:var(--accent);margin-bottom:4px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.steps{margin:0;padding-left:1.3em;display:grid;gap:4px;font-size:15px}
+.method .work{margin-top:12px;background:var(--paper);border-radius:8px;padding:10px 14px}
+.work{display:flex;flex-direction:column;gap:2px}
+.work>span{display:block}
 
 /* Exercises */
-.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.group{display:flex;align-items:baseline;gap:10px;margin:28px 0 12px;font-size:18px}
+.group:first-of-type{margin-top:0}
+.group-n{font-family:var(--body);font-size:13px;font-weight:500;color:var(--muted)}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:12px}
 .ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
   display:flex;flex-direction:column;gap:10px}
-.ex-q{display:flex;gap:10px;align-items:baseline;font-size:15.5px}
-.ex-n{color:var(--accent);font-weight:700;min-width:1.5em;flex:none}
-.sol{border-top:1px dashed var(--line);padding-top:4px}
-.sol .work{font-size:14.5px;color:var(--muted);margin-top:6px}
+.ex-q{display:flex;gap:10px;align-items:baseline;font-size:17px}
+.ex-n{color:var(--accent);font-weight:700;min-width:1.5em;font-family:var(--body);font-size:15px;flex:none}
+.sol{border-top:1px dashed var(--line);padding-top:10px}
+.ex .work{font-size:15px;color:var(--muted)}
 .ans{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .ans b{font-family:var(--display);font-size:18px;font-weight:700;color:var(--accent);
   background:var(--accent-soft);padding:0 10px;border-radius:6px}
-.hint{font-size:13.5px;color:var(--muted);margin-top:6px}
-.hint .x{color:var(--bad);font-weight:600}
+.check{font-size:13.5px;color:var(--muted);margin-top:6px}
+.check .ok{color:var(--accent);font-weight:700}
 .reveal{display:none;align-self:flex-start;font-family:inherit;font-size:13px;font-weight:600;color:var(--accent);
   background:var(--accent-soft);border:1px dashed var(--accent);border-radius:8px;padding:5px 12px;cursor:pointer}
 .practice .ex:not(.shown) .sol{display:none}
 .practice .ex:not(.shown) .reveal{display:inline-flex}
 
-@media (max-width:420px){.card:not(.table-card){padding:16px}.sum td,.sum th{padding-inline:10px}}
+/* Mistakes */
+.lists{display:grid;grid-template-columns:3fr 2fr;gap:14px;align-items:start}
+.list ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.list li{position:relative;padding-left:24px;font-size:15px}
+.list li::before{position:absolute;left:0;top:0;font-weight:700}
+.bad{background:var(--bad-soft);border-color:transparent;box-shadow:none}
+.bad h3{color:var(--bad)}
+.bad li::before{content:"✗";color:var(--bad)}
+.good h3{color:var(--accent)}
+.good li::before{content:"✓";color:var(--accent)}
+
+@media (max-width:640px){
+  .lists{grid-template-columns:1fr}
+  .choose{grid-template-columns:1fr}
+  .choose>div+div{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:420px){.card:not(.choose){padding:16px}.f{padding:14px 16px}}
+
+
+/* Exam tags: confirmed past-exam appearances */
+.xt{display:inline-block;font-family:var(--body);font-size:11.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);
+  border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px;white-space:nowrap;line-height:1.75;vertical-align:1px}
+.ftags{margin-top:8px}
+.ftags .xt{margin:4px 6px 0 0}
+.tip .xt{margin-left:6px}
+
+/* Prime table and lists */
+.table-card{padding:16px 6px 6px}
+.pt{width:100%;border-collapse:collapse;font-size:15px}
+.pt th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:0 12px 10px;border-bottom:1px solid var(--line)}
+.pt td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.pt tr:last-child td{border-bottom:0}
+.pt td:first-child{white-space:nowrap;color:var(--muted)}
+.pt b{color:var(--accent)}
+.sqlist{font-size:16px;line-height:1.9}
+.nw{white-space:nowrap}
+.frac{align-items:stretch;text-align:center}
+.choose .work{margin-top:10px;background:var(--paper);border-radius:8px;padding:8px 12px;font-size:15px}
+
+/* Past questions */
+.ex-q>span:last-child{font-size:16px}
+.ex-tags{margin-top:-4px}
+.ex-tags .xt{margin:0 6px 0 0}
+.ex-o{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.ex-o li{display:flex;gap:8px;align-items:baseline}
+.ex-o .k{flex:none;width:1.3em;color:var(--muted);font-weight:600}
+.ex-o li.ok{color:var(--accent);font-weight:600}
+.practice .ex:not(.shown) .ex-o li.ok{color:inherit;font-weight:inherit}
+.hint{font-size:13.5px;color:var(--muted);margin-top:8px}
+.hint .nb{color:var(--gold);font-weight:600}
+
+/* ধাপ-style shared styles (copied from জ্যামিতি ও বৃত্ত) */
+.sh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:34px 0 4px}
+.sh-n{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--card);
+  background:var(--gold);border-radius:999px;padding:1px 10px;line-height:1.7}
+.sh-sub{color:var(--muted);font-size:15px;margin:0 0 12px;max-width:66ch}
+.box{margin-top:10px;background:var(--paper);border-radius:8px;padding:10px 14px}
+.work small{font-family:var(--body);font-size:12.5px;color:var(--muted);margin-left:8px}
+.cue{font-size:14px;color:var(--muted);margin:-4px 0 10px}
+.cue b{color:var(--gold)}
+.kl{margin:0;padding-left:1.2em;display:grid;gap:8px;font-size:15px}
+.note+.note{margin-top:6px}
+.pt.kt td:first-child{white-space:normal;color:var(--ink)}
+@media (max-width:420px){.pt.kt th,.pt.kt td{padding-inline:7px}.pt.kt{font-size:14.5px}}
+.shape{display:inline-block;font-family:var(--math);font-size:12px;font-weight:700;color:var(--gold);
+  border:1px solid var(--gold);border-radius:4px;padding:0 5px;line-height:1.45;vertical-align:1px}
+.trap{background:var(--bad-soft);border-color:transparent;box-shadow:none;margin-top:14px}
+.trap h3{color:var(--bad)}
+.trap-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.trap-row>div{background:var(--card);border-radius:8px;padding:10px 14px}
+.trap-row .note{margin-top:4px}
+.trap-row .bad{background:none}
+.trap-row .bad::before{content:"✗ ";color:var(--bad);font-weight:700}
+.trap-row b{color:var(--bad)}
+.fig{margin:0;padding:14px 12px 12px}
+.fig svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.fig figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:6px}
+.fig .ln,.fig .tr{stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.fig .tr{stroke:var(--muted)}
+.fig .ac{fill:var(--accent);fill-opacity:.25;stroke:var(--accent);stroke-width:1.2}
+.fig .ob{fill:var(--gold);fill-opacity:.25;stroke:var(--gold);stroke-width:1.2}
+.fig .dot{fill:var(--ink)}
+.fig text{font-family:var(--math);font-size:15px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.fig text.lb{font-size:14px;font-weight:500;font-style:italic;fill:var(--muted)}
+.fig .rd{fill:var(--bad);fill-opacity:.22;stroke:var(--bad);stroke-width:1.2}
+.fig .mu{fill:var(--line);stroke:var(--muted);stroke-width:1}
+.fig .s-ac,.fig .s-ob,.fig .s-rd{fill:none;stroke-width:4;stroke-linecap:round}
+.fig .s-ac{stroke:var(--accent)}
+.fig .s-ob{stroke:var(--gold)}
+.fig .s-rd{stroke:var(--bad)}
+.fig .dash{stroke-dasharray:6 5}
+.fig text.v{font-size:12.5px;font-weight:600;fill:var(--muted)}
+.fig text.tx{font-family:var(--body);font-size:12.5px;font-weight:500;fill:var(--muted)}
+.fig.sm{padding:2px 0 8px}
+.fig.sm svg{max-width:260px}
+div.card.fig{padding:20px}
+.pt .xt{margin:3px 0 0 6px}
+.fig .cl{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round}
+.fig .cc{fill:none;stroke:var(--gold);stroke-width:2}
+.fig .rt{fill:none;stroke:var(--ink);stroke-width:1.2}
+.fig .cd{fill:var(--gold);stroke:var(--ink);stroke-width:1.2}
+.fig text.cn{fill:var(--gold);font-size:15px}
+.cgrid{align-items:stretch}
+.cgrid .fig h3{margin:0 0 6px}
+.cgrid .fig svg{max-width:300px}
+.fig .gd{stroke:var(--muted);stroke-width:.8;stroke-opacity:.6}
+.fig .pole{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.fig .gr{stroke:var(--muted);stroke-width:2}
+.fig .wt{stroke:var(--accent);stroke-width:2;stroke-dasharray:8 5}
+.fig .bt{fill:var(--muted)}
+.fig .tf{fill:var(--accent);fill-opacity:.14}
+.fig .tf2{fill:var(--gold);fill-opacity:.16}
+.fig .ic{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.fig .ed{stroke:var(--muted);stroke-width:1.4}
+.fig text.gt{fill:var(--gold);font-weight:600}
+.fig text.nm{font-family:var(--body);font-size:13.5px;font-weight:600;fill:var(--ink)}
+.fig text.el{font-family:var(--body);font-size:11.5px;font-weight:500;fill:var(--accent)}
+.fig figcaption .xt{margin-left:6px}
+.fig .lg{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round}
+.fig .lr{fill:none;stroke:var(--bad);stroke-width:2.4;stroke-linecap:round}
+.fig text.ta{fill:var(--accent);font-weight:600}
+.fig text.to{fill:var(--gold);font-weight:600}
+.fig text.tb{fill:var(--bad);font-weight:600}
+.fig .ax{stroke:var(--ink);stroke-width:1.3}
+.fig .ah{fill:var(--ink)}
+.fig .cv,.fig .cv2{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fig .cv2{stroke:var(--gold)}
+.fig .cv.wide{stroke-width:5;stroke-opacity:.55}
+.fig .adot{fill:var(--accent)}
+.fig .gdot{fill:var(--gold)}
+.fig .rdot{fill:var(--bad)}
+.fig text.eq{font-size:13px;font-weight:600}
+.fig text.q{font-size:17px;fill:var(--bad)}
+.pair+.table-card,.mgrid+.table-card,.trap+.table-card,.table-card+.table-card{margin-top:14px}
+.fig text.halo{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.fig .hd{fill:var(--card);stroke:var(--ink);stroke-width:3.2;stroke-linejoin:round}
+.fig .hf{fill:var(--card)}
+.fig .hd2{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.fig .tfr{fill:var(--bad);fill-opacity:.2}
+.m .pw,h3 .pw,.fig svg .pw{font-size:1.35em;line-height:0}
+.sec:not(#practice) sup{font-size:.76em;line-height:0;position:relative;vertical-align:baseline;top:-.5em;white-space:nowrap}
+.m .rt{font-family:var(--body)}
+
+/* Older cards on this page: the own sums, and links inside notes */
+.exgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.sec-sub a,.tip a,.note a{color:var(--accent)}
+.hint .nw{white-space:nowrap}
+.hint .x{color:var(--bad);font-weight:600}
+ul.work{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px;font-size:15.5px}
+ul.work li{position:relative;padding-left:18px}
+ul.work li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ul.work .res{font-weight:600}
+ul.work .res b{color:var(--accent)}
+.ex ul.work{margin-top:0;font-size:15px}
 </style>
 <!-- offline --><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#F5F8F4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0E1411" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="পড়াশোনা"><script src="../../offline.js" defer></script><script src="../../listen.js" defer></script><!-- /offline -->
 </head>
@@ -148,195 +302,286 @@ h3{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.35;ma
   <header class="top">
     <p class="kicker">NTRCA গণিত · পাটিগণিত · নোট</p>
     <h1>গড়</h1>
-    <p class="lede">পাটিগণিতের প্রথম টপিক। একটিমাত্র সূত্র থেকে পাঁচ ধরনের প্রশ্ন — প্রতিটি ধাপে ধাপে সমাধান, পরীক্ষার ফাঁদ আর শেষে অনুশীলনী।</p>
-    <p class="meta"><span>সূত্র <b>৬</b></span><span>প্রশ্নের ধরন <b>৫</b></span><span>উদাহরণ <b>৭</b></span><span>অনুশীলনী <b>৮</b></span><span>বিষয় <b>গণিত</b></span></p>
+    <p class="lede">শিক্ষক নিবন্ধনের ৩৩টি প্রশ্নপত্রের ২১টিতে এখান থেকে প্রশ্ন এসেছে। সূত্র একটাই, বাকিটা সমষ্টি বের করার কৌশল। সবুজ ট্যাগ মানে সেখান থেকে বিগত শিক্ষক নিবন্ধন বা বিসিএসে প্রশ্ন এসেছে; শেষে সেই প্রশ্নগুলো সমাধানসহ।</p>
+    <p class="meta"><span>অংশ <b>৬</b></span><span>বিগত প্রশ্ন <b>২৩</b></span><span>অনুশীলনী <b>৮</b></span><span>বিষয় <b>গণিত</b></span></p>
   </header>
 
   <nav class="bar" aria-label="অংশ"><div class="bar-row"><!-- home-link --><style>.home-link{display:inline-flex;align-items:center;gap:6px;padding:5px 14px 5px 11px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;text-decoration:none;color:var(--accent,#14624A);background:var(--accent-soft,#E4EFE7);border:1px solid var(--accent,#14624A);border-color:color-mix(in srgb,var(--accent,#14624A) 35%,transparent);transition:background .15s,color .15s}.home-link:hover{background:var(--accent,#14624A);color:var(--card,#fff);border-color:var(--accent,#14624A)}.home-link:focus-visible{outline:2px solid var(--accent,#14624A);outline-offset:2px}.home-link svg{width:15px;height:15px;flex:none}.home-sep{width:1px;height:22px;background:var(--line,#D9E3DB);margin-inline:2px}</style><a class="home-link" href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>হোম</span></a><span class="home-sep" aria-hidden="true"></span><!-- /home-link -->
       <div class="bar-scroll">
-        <a class="chip" href="#concept">ধারণা</a>
-        <a class="chip" href="#types">পাঁচ ধরন</a>
-        <a class="chip" href="#special">বিশেষ ক্ষেত্র</a>
+        <a class="chip" href="#concept">গড় ও সমষ্টি</a>
+        <a class="chip" href="#seq">ক্রমিক সংখ্যা</a>
+        <a class="chip" href="#total">বাদ বা যোগ</a>
+        <a class="chip" href="#swap">একজনের বদলে</a>
+        <a class="chip" href="#joint">মিলিত গড়</a>
+        <a class="chip" href="#gm">গুণোত্তর গড়</a>
         <a class="chip" href="#summary">সারসংক্ষেপ</a>
+        <a class="chip" href="#past">বিগত প্রশ্ন <span class="chip-n">২৩</span></a>
         <a class="chip" href="#practice">অনুশীলনী <span class="chip-n">৮</span></a>
+        <a class="chip" href="#mistakes">ভুল এড়াও</a>
       </div>
       <button class="mode" id="mode" type="button" aria-pressed="false">অনুশীলন মোড</button>
     </div></nav>
 
-  <!-- ১. ধারণা -->
+  <!-- ১. গড় ও সমষ্টি -->
   <section class="sec" id="concept">
     <header class="sec-head">
       <p class="eyebrow">অংশ ১</p>
-      <h2>গড় কী?</h2>
-      <p class="sec-sub">কয়েকটি রাশিকে সমানভাবে ভাগ করলে প্রত্যেকে যা পায়, তাই গড়।</p>
+      <h2>গড় ও সমষ্টি</h2>
+      <p class="sec-sub">গড়ের সব প্রশ্নের চাবি হলো সমষ্টি। আগে মোট কত, তারপর বাকিটা।</p>
     </header>
     <div class="card hero">
-      <p class="hero-f">গড় <span class="op">=</span> রাশিসমূহের সমষ্টি <span class="op">÷</span> রাশির সংখ্যা</p>
-      <p class="hero-sub">এই একটা সূত্র থেকেই আরও দুটো বের হয়:</p>
+      <p class="hero-f m">গড় = <span class="frac"><span>সমষ্টি</span><span>সংখ্যা</span></span></p>
+      <p class="hero-ex">সমষ্টি মানে সবগুলোর যোগফল, সংখ্যা মানে মোট কয়টা। ৩৩টি নিবন্ধন প্রশ্নপত্রের ৫টিতে সরাসরি এসেছে।</p>
     </div>
-    <div class="pair">
-      <div class="card">
-        <p class="f-tag">সমষ্টি <span class="star">★ সবচেয়ে কাজের</span></p>
-        <p class="eq">সমষ্টি = গড় × রাশির সংখ্যা</p>
-      </div>
-      <div class="card">
-        <p class="f-tag">রাশির সংখ্যা</p>
-        <p class="eq">রাশির সংখ্যা = সমষ্টি ÷ গড়</p>
-      </div>
-    </div>
-    <p class="tip"><b>মনে রাখো:</b> পরীক্ষায় তিনটার যেকোনো দুটো দিয়ে তৃতীয়টা চাওয়া হয়। তাই <b>সমষ্টি = গড় × সংখ্যা</b> — এই রূপটা সবচেয়ে বেশি কাজে লাগে।</p>
 
-    <div class="pair">
-      <article class="card">
-        <div class="ex-head"><span class="badge">উদাহরণ ১</span></div>
-        <p class="q"><span class="q-tag">প্রশ্ন</span>৫, ৭, ৯, ১১, ১৩ এর গড় কত?</p>
-        <ul class="work">
-          <li>সমষ্টি = ৫ + ৭ + ৯ + ১১ + ১৩ = ৪৫</li>
-          <li>রাশির সংখ্যা = ৫</li>
-          <li class="res">গড় = ৪৫ ÷ ৫ = <b>৯</b></li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="ex-head"><span class="badge">উদাহরণ ২</span></div>
-        <p class="q"><span class="q-tag">প্রশ্ন</span>৮টি সংখ্যার গড় ১৫ হলে সমষ্টি কত?</p>
-        <ul class="work">
-          <li class="res">সমষ্টি = গড় × সংখ্যা = ১৫ × ৮ = <b>১২০</b></li>
-        </ul>
-      </article>
-    </div>
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>গড় মানে সমান ভাগ</span></h3>
+    <p class="sh-sub">যার বেশি তার থেকে নিয়ে যার কম তাকে দাও। সবাই সমান হলে প্রত্যেকে যা পায়, সেটাই গড়।</p>
+
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 310 196" style="max-width:310px" role="img" aria-label="তিনটি স্তম্ভ 0, 5 আর 7; একটা দাগে সবাই সমান হয়, দাগের উপরের বাড়তি অংশ 0-এর ফাঁকা ঘর ভরে"><rect class="tr dash" x="38" y="98" width="52" height="64"/><rect class="ac" x="122" y="98" width="52" height="64"/><rect class="ob" x="122" y="82" width="52" height="16"/><rect class="ac" x="206" y="98" width="52" height="64"/><rect class="ob" x="206" y="50" width="52" height="48"/><path class="ln dash" d="M20,98 H274"/><path class="ln" d="M20,162 H274"/><text x="64" y="180">0</text><text x="148" y="180">5</text><text x="232" y="180">7</text><text class="q" x="290" y="98">?</text></svg><figcaption>দাগের উপরের বাড়তি অংশে 0-এর ফাঁকা ঘর ভরে। দাগটাই গড়।</figcaption></figure><div class="card"><h3>0-ও একটা সংখ্যা</h3><p class="cue">0, 5, 7-এর গড় কত?</p><ol class="steps"><li>সমষ্টি <span class="nw">0 + 5 + 7 = 12</span>।</li><li>0-কেও গোনো, মোট 3টি সংখ্যা।</li></ol><p class="work m box"><span>12 ÷ 3 = 4</span></p><p class="note">ছবিতে মেলাও: 7 দিল 3, 5 দিল 1, তাই 0 পেল 4। এখন সবাই 4।</p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span></p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>ত্রিভুজ ধরে তিনটি সূত্র</span></h3>
+    <p class="sh-sub">গড়, সমষ্টি আর সংখ্যা: যেকোনো দুটো জানা থাকলে তৃতীয়টা বের হয়।</p>
+
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 300 176" style="max-width:290px" role="img" aria-label="ত্রিভুজের উপরে সমষ্টি, নিচে পাশাপাশি গড় আর সংখ্যা"><path class="tf" d="M150,12 L276,164 H24 Z"/><path class="ln" d="M150,12 L276,164 H24 Z M83.7,92 H216.3 M150,92 V164"/><text class="nm" x="150" y="70">সমষ্টি</text><text class="nm" x="102" y="130">গড়</text><text class="nm" x="198" y="130">সংখ্যা</text></svg><figcaption>যেটা চাও, সেটা আঙুল দিয়ে ঢাকো। বাকি দুটো পাশাপাশি থাকলে গুণ, উপর-নিচ থাকলে ভাগ।</figcaption></figure><div class="card"><h3>কোনটি গড় বোঝায়?</h3><p class="cue">অপশনে সমষ্টি আর সংখ্যার গুণ, ভাগ, উল্টো ভাগ, তিনটাই ছিল।</p><ol class="steps"><li>ছোট সংখ্যা বসাও: 2 আর 4। সমষ্টি 6, সংখ্যা 2টি, গড় 3।</li><li><span class="nw">সমষ্টি × সংখ্যা = 12</span> ✗</li><li><span class="nw">সমষ্টি ÷ সংখ্যা = 3</span> ✓</li><li><span class="nw">সংখ্যা ÷ সমষ্টি</span>, 1-এরও কম ✗</li></ol><p class="work m box"><span>গড় = সমষ্টি ÷ সংখ্যা</span></p><p class="ftags"><span class="xt">৯ম নিবন্ধন</span></p></div></div>
+
+<div class="card table-card"><table class="pt kt"><thead><tr><th>যা চাও</th><th>যা করবে</th><th>উদাহরণ</th></tr></thead><tbody><tr><td>গড়</td><td><span class="nw">সমষ্টি ÷</span> <span class="nw">সংখ্যা</span></td><td><span class="nw">45 ÷ 5</span> <span class="nw">= 9</span></td></tr><tr><td>সমষ্টি</td><td><span class="nw">গড় ×</span> <span class="nw">সংখ্যা</span></td><td><span class="nw">15 × 8</span> <span class="nw">= 120</span></td></tr><tr><td>কয়টা সংখ্যা</td><td><span class="nw">সমষ্টি ÷</span> <span class="nw">গড়</span></td><td><span class="nw">120 ÷ 15</span> <span class="nw">= 8</span></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">মাঝেরটা সবচেয়ে বেশি লাগে। প্রশ্নে গড় দেখলেই সংখ্যা দিয়ে গুণ করে সমষ্টি লিখে ফেলো।</p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>লম্বা যোগ এড়াও</span></h3>
+    <p class="sh-sub">অনেকগুলো সংখ্যা এলে একটা একটা করে যোগ না করে এই দুই উপায়ের একটা ধরো।</p>
+
+    <div class="pair"><div class="card"><h3>জোড়া মেলাও</h3><p class="cue">5, 11, 13, 7, 8 আর 10-এর গড় কত?</p><ol class="steps"><li>সমান যোগফলের জোড়া খোঁজো: <span class="nw">5 + 13</span>, <span class="nw">11 + 7</span>, <span class="nw">8 + 10</span>।</li><li>তিন জোড়াই 18।</li><li>সমষ্টি <span class="nw">18 × 3 = 54</span>, সংখ্যা 6টি।</li></ol><p class="work m box"><span>54 ÷ 6 = 9</span></p><p class="note">সব জোড়া সমান হলে গড় জোড়ার অর্ধেক: <span class="nw">18 ÷ 2 = 9</span>।</p><p class="ftags"><span class="xt">১৩তম নিবন্ধন</span></p></div><div class="card"><h3>10 ধরে কম-বেশি গোনো</h3><p class="cue">7, 12, 17, 3, 11, 6, 13, 3-এর গড় কত?</p><ol class="steps"><li>বেশি 12, 17, 11, 13: <span class="nw">2 + 7 + 1 + 3 = 13</span>।</li><li>কম 7, 3, 6, 3: <span class="nw">3 + 7 + 4 + 7 = 21</span>।</li><li>মোট <span class="nw">21 − 13 = 8</span> কম। সংখ্যা 8টি, তাই প্রতিটায় 1 কম।</li></ol><p class="work m box"><span>10 − 1 = 9</span></p><p class="note">যোগ করে যাচাই: <span class="nw">72 ÷ 8 = 9</span> ✓</p><p class="ftags"><span class="xt">১৫তম নিবন্ধন</span></p></div></div>
+
+<p class="tip"><b>উত্তর মেলাও:</b> গড় কখনো সবচেয়ে ছোট সংখ্যার নিচে বা সবচেয়ে বড় সংখ্যার উপরে যায় না।</p>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৪</span> <span>দুই দলের গড় সমান</span></h3>
+    <p class="sh-sub">দুই দলে সমানসংখ্যক সংখ্যা থাকলে, গড় সমান মানে সমষ্টিও সমান।</p>
+
+    <div class="pair"><div class="card"><h3>নিয়মে করা</h3><p class="cue">6, 8, 10-এর গড় আর 7, 9, ?-এর গড় সমান। সংখ্যাটি কত?</p><ol class="steps"><li>প্রথম দলের সমষ্টি <span class="nw">6 + 8 + 10 = 24</span>।</li><li>দ্বিতীয় দলে জানা আছে <span class="nw">7 + 9 = 16</span>।</li></ol><p class="work m box"><span>24 − 16 = 8</span></p><p class="ftags"><span class="xt">১২তম নিবন্ধন</span></p></div><div class="card"><h3>শর্টকাট: গড় আগে থেকেই 8</h3><ol class="steps"><li>6, 8, 10-এর মাঝেরটা 8, সেটাই গড়।</li><li>7 আর 9-এর গড়ও 8।</li><li>8-এর সঙ্গে 8 মেলালে গড় 8-ই থাকে।</li></ol><p class="work m box"><span>উত্তর 8</span></p><p class="tip"><b>মনে রাখো:</b> গড়ের সমান একটা সংখ্যা যোগ করলে বা বাদ দিলে গড় বদলায় না।</p></div></div>
+
+<div class="card trap"><h3>ফাঁদ: গড় বের করতে</h3><div class="trap-row"><div><p class="m bad">6</p><p class="note">0, 5, 7: <span class="nw">12 ÷ 2</span> করা হয়েছে, 0-কে গোনা হয়নি।<span class="xt">১০ম নিবন্ধন</span></p></div><div><p class="m bad">0</p><p class="note">দলে 0 আছে বলে গড় 0 ভাবা। 0 গুণ হয় না, যোগ হয়।<span class="xt">১০ম নিবন্ধন</span></p></div><div><p class="m bad">6</p><p class="note">5, 11, 13, 7, 8, 10: সংখ্যা 6টি, সেটা গড় নয়। 54 ভাগ করা বাকি।<span class="xt">১৩তম নিবন্ধন</span></p></div><div><p class="m bad">8</p><p class="note">7, 12, 17, …: এখানেও 8 হলো কয়টা সংখ্যা, গড় নয়।<span class="xt">১৫তম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
   </section>
 
-  <!-- ২. পাঁচ ধরন -->
-  <section class="sec" id="types">
+  <!-- ২. ক্রমিক সংখ্যা -->
+  <section class="sec" id="seq">
     <header class="sec-head">
       <p class="eyebrow">অংশ ২</p>
-      <h2>পাঁচ ধরনের প্রশ্ন</h2>
-      <p class="sec-sub">পরীক্ষার প্রায় সব গড়ের প্রশ্ন এই পাঁচটির কোনো একটি।</p>
+      <h2>ক্রমিক সংখ্যার গড়</h2>
+      <p class="sec-sub">সংখ্যাগুলো সমান ব্যবধানে থাকলে সব যোগ করতে হয় না।</p>
     </header>
-    <div class="types">
-      <article class="card">
-        <div class="ex-head"><span class="badge">ধরন ১</span><h3>নতুন সদস্য যোগ হলে</h3></div>
-        <p class="q"><span class="q-tag">উদাহরণ ৩</span>১০ জনের গড় ওজন ৫০ কেজি। নতুন একজন এলে গড় হয় ৫১ কেজি। নতুন ব্যক্তির ওজন কত?</p>
-        <div class="methods">
-          <div class="method">
-            <p class="method-h">পদ্ধতি ক — সমষ্টি দিয়ে</p>
-            <ul class="work">
-              <li>আগের সমষ্টি = ৫০ × ১০ = ৫০০</li>
-              <li>নতুন সমষ্টি = ৫১ × ১১ = ৫৬১</li>
-              <li class="res">নতুন ব্যক্তির ওজন = ৫৬১ − ৫০০ = <b>৬১ কেজি</b></li>
-            </ul>
-          </div>
-          <div class="method">
-            <p class="method-h">পদ্ধতি খ — দ্রুত কৌশল</p>
-            <ul class="work">
-              <li>নতুন গড় + (গড় বৃদ্ধি × আগের সংখ্যা)</li>
-              <li class="res">= ৫১ + (১ × ১০) = <b>৬১ কেজি</b></li>
-            </ul>
-          </div>
-        </div>
-        <p class="formula"><b>সূত্র:</b> নতুন সদস্যের মান = নতুন গড় + (গড় বৃদ্ধি × আগের সংখ্যা)</p>
-        <p class="note"><b>কেন কাজ করে:</b> নতুন ব্যক্তিকে নিজের জন্য ৫১ কেজি লাগবে, আর আগের ১০ জনের প্রত্যেকের গড় ১ কেজি বাড়াতে আরও ১০ কেজি লাগবে।</p>
-      </article>
-
-      <article class="card">
-        <div class="ex-head"><span class="badge">ধরন ২</span><h3>সদস্য বাদ গেলে</h3></div>
-        <p class="q"><span class="q-tag">উদাহরণ ৪</span>৫ জনের গড় বয়স ২০ বছর। একজন চলে গেলে গড় হয় ১৯ বছর। যে চলে গেল তার বয়স কত?</p>
-        <ul class="work">
-          <li>আগের সমষ্টি = ২০ × ৫ = ১০০</li>
-          <li>পরের সমষ্টি = ১৯ × ৪ = ৭৬</li>
-          <li class="res">চলে যাওয়া ব্যক্তির বয়স = ১০০ − ৭৬ = <b>২৪ বছর</b></li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <div class="ex-head"><span class="badge">ধরন ৩</span><h3>প্রতিস্থাপন (একজনের বদলে আরেকজন)</h3></div>
-        <p class="q"><span class="q-tag">উদাহরণ ৫</span>৮ জনের গড় ওজন ৬০ কেজি। ৫০ কেজির একজনের বদলে নতুন একজন এলে গড় হয় ৬২ কেজি। নতুন ব্যক্তির ওজন কত?</p>
-        <ul class="work">
-          <li>গড় বেড়েছে ২ কেজি, ৮ জনের জন্য মোট বৃদ্ধি = ২ × ৮ = ১৬ কেজি</li>
-          <li class="res">নতুন ব্যক্তির ওজন = ৫০ + ১৬ = <b>৬৬ কেজি</b></li>
-        </ul>
-        <p class="formula"><b>সূত্র:</b> নতুন মান = পুরনো মান + (গড় পরিবর্তন × মোট সংখ্যা)</p>
-      </article>
-
-      <article class="card">
-        <div class="ex-head"><span class="badge">ধরন ৪</span><h3>দুই দলের মিলিত গড়</h3></div>
-        <p class="q"><span class="q-tag">উদাহরণ ৬</span>২০ জন ছাত্রের গড় নম্বর ৬০ এবং ৩০ জন ছাত্রীর গড় নম্বর ৭০। সবার মিলিত গড় কত?</p>
-        <ul class="work">
-          <li>ছাত্রদের সমষ্টি = ৬০ × ২০ = ১২০০</li>
-          <li>ছাত্রীদের সমষ্টি = ৭০ × ৩০ = ২১০০</li>
-          <li>মোট সমষ্টি = ৩৩০০, মোট সংখ্যা = ৫০</li>
-          <li class="res">মিলিত গড় = ৩৩০০ ÷ ৫০ = <b>৬৬</b></li>
-        </ul>
-        <p class="warn"><b>সতর্কতা:</b> (৬০ + ৭০) ÷ ২ = ৬৫ করবেন না। সংখ্যা সমান না হলে এভাবে করা যায় না। এটা পরীক্ষায় সবচেয়ে বড় ফাঁদ।</p>
-      </article>
-
-      <article class="card">
-        <div class="ex-head"><span class="badge">ধরন ৫</span><h3>ভুল সংশোধন</h3></div>
-        <p class="q"><span class="q-tag">উদাহরণ ৭</span>১০টি সংখ্যার গড় ৫০। পরে দেখা গেল একটি সংখ্যা ৩০ এর বদলে ভুলে ৮০ লেখা হয়েছিল। প্রকৃত গড় কত?</p>
-        <ul class="work">
-          <li>ভুল সমষ্টি = ৫০ × ১০ = ৫০০</li>
-          <li>অতিরিক্ত লেখা হয়েছে = ৮০ − ৩০ = ৫০</li>
-          <li>সঠিক সমষ্টি = ৫০০ − ৫০ = ৪৫০</li>
-          <li class="res">প্রকৃত গড় = ৪৫০ ÷ ১০ = <b>৪৫</b></li>
-        </ul>
-      </article>
+    <div class="card hero">
+      <p class="hero-f m">গড় = <span class="frac"><span>প্রথম + শেষ</span><span>2</span></span></p>
+      <p class="hero-ex">সমান ব্যবধান মানে 1, 2, 3 বা 10, 20, 30-এর মতো। ৩৩টি নিবন্ধন প্রশ্নপত্রের ৩টিতে এসেছে, সঙ্গে ৪২তম বিসিএস।</p>
     </div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>কেন প্রথম আর শেষ নিলেই হয়</span></h3>
+    <p class="sh-sub">দুই মাথা থেকে জোড়া বানাও। এক পাশে যত বাড়ে, অন্য পাশে তত কমে।</p>
+
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 310 152" style="max-width:340px" role="img" aria-label="1 থেকে 10 পাশাপাশি; 1 আর 10, 2 আর 9, 3 আর 8, 4 আর 7, 5 আর 6 দাগ দিয়ে জোড়া"><path class="cv" d="M23.0,116 C23.0,10.2 287.6,10.2 287.6,116"/><path class="cv2" d="M52.4,116 C52.4,33.7 258.2,33.7 258.2,116"/><path class="cv" d="M81.8,116 C81.8,57.2 228.8,57.2 228.8,116"/><path class="cv2" d="M111.2,116 C111.2,80.7 199.4,80.7 199.4,116"/><path class="cv" d="M140.6,116 C140.6,98.0 170.0,98.0 170.0,116"/><text x="23.0" y="134">1</text><text x="52.4" y="134">2</text><text x="81.8" y="134">3</text><text x="111.2" y="134">4</text><text x="140.6" y="134">5</text><text x="170.0" y="134">6</text><text x="199.4" y="134">7</text><text x="228.8" y="134">8</text><text x="258.2" y="134">9</text><text x="287.6" y="134">10</text></svg><figcaption>প্রতিটি দাগ একটি জোড়া। সব জোড়ার যোগফল একই।</figcaption></figure><div class="card"><h3>প্রথম দশটি স্বাভাবিক সংখ্যা</h3><p class="cue">প্রথম দশটি স্বাভাবিক সংখ্যার গড় কত?</p><ol class="steps"><li><span class="nw">1 + 10 = 11</span>, <span class="nw">2 + 9 = 11</span>, <span class="nw">3 + 8 = 11</span>।</li><li>সব জোড়াই 11, তাই একটা জোড়া দেখলেই চলে।</li><li>জোড়ায় দুটো সংখ্যা, 2 দিয়ে ভাগ।</li></ol><p class="work m box"><span>(1 + 10) ÷ 2 = 5.5</span></p><p class="note">স্বাভাবিক সংখ্যা শুরু হয় 1 থেকে, 0 থেকে নয়।</p><p class="ftags"><span class="xt">১৩তম নিবন্ধন</span></p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>1 থেকে শুরু হলে: এক যোগ, তারপর অর্ধেক</span></h3>
+    <p class="sh-sub">প্রথম সংখ্যা 1, তাই শেষ সংখ্যায় 1 যোগ করে 2 দিয়ে ভাগ।</p>
+
+    <div class="pair"><div class="card"><h3>1 থেকে 49</h3><p class="cue">1 থেকে 49 পর্যন্ত ক্রমিক সংখ্যার গড় কত?</p><ol class="steps"><li>49-এ 1 যোগ: <span class="nw">49 + 1 = 50</span>।</li><li>অর্ধেক করো।</li></ol><p class="work m box"><span>50 ÷ 2 = 25</span></p><p class="ftags"><span class="xt">১৩তম নিবন্ধন</span><span class="xt">৪২তম বিসিএস</span></p></div><div class="card"><h3>মাঝের সংখ্যাটাই গড়</h3><p class="cue">5, 7, 9, 11, 13-এর গড় কত?</p><ol class="steps"><li>5টি সংখ্যা, মানে বিজোড়সংখ্যক। ঠিক মাঝে একটা থাকে: 9।</li><li>জোড়সংখ্যক হলে মাঝের দুটোর গড়। <span class="nw">1 থেকে 10-এ</span> মাঝে 5 আর 6, গড় 5.5।</li></ol><p class="work m box"><span>গড় = মাঝেরটা = 9</span></p></div></div>
+
+<div class="card table-card"><table class="pt kt"><thead><tr><th>সংখ্যাগুলো</th><th>প্রথম + শেষ</th><th>গড়</th></tr></thead><tbody><tr><td><span class="nw">1 থেকে 100</span></td><td><span class="nw">1 + 100</span> <span class="nw">= 101</span></td><td><b><span class="nw">50.5</span></b></td></tr><tr><td><span class="nw">10, 20, 30,</span> <span class="nw">40, 50</span></td><td><span class="nw">10 + 50</span> <span class="nw">= 60</span></td><td><b><span class="nw">30</span></b></td></tr><tr><td><span class="nw">5, 7, 9,</span> <span class="nw">11, 13</span></td><td><span class="nw">5 + 13</span> <span class="nw">= 18</span></td><td><b><span class="nw">9</span></b></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">শুধু সমান ব্যবধানে চলে। 0, 5, 7-এ ব্যবধান সমান নয়: <span class="nw">(0 + 7) ÷ 2 = 3.5</span> ভুল, আসল গড় 4।</p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>“প্রথম কয়েকটি” বিজোড় বা জোড় সংখ্যা</span></h3>
+    <p class="sh-sub">শেষ সংখ্যাটাও বের করতে হয় না। কয়টা সংখ্যা, সেটা জানলেই হয়।</p>
+
+<div class="card table-card"><table class="pt kt"><thead><tr><th>প্রথম n-টি</th><th>গড়</th><th>6টি হলে</th></tr></thead><tbody><tr><td><span class="nw">স্বাভাবিক</span> <span class="nw">1, 2, 3, …</span></td><td><span class="nw">(n + 1) ÷ 2</span></td><td><b><span class="nw">3.5</span></b></td></tr><tr><td><span class="nw">বিজোড়</span> <span class="nw">1, 3, 5, …</span></td><td><span class="nw">n</span></td><td><b><span class="nw">6</span></b></td></tr><tr><td><span class="nw">জোড়</span> <span class="nw">2, 4, 6, …</span></td><td><span class="nw">n + 1</span></td><td><b><span class="nw">7</span></b></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">মনে রাখো: বিজোড়ে যতটা সংখ্যা, গড়ও তত। জোড়গুলো প্রতিটা 1 বেশি, তাই গড়ও 1 বেশি।</p></div>
+
+    <div class="pair"><div class="card"><h3>7-এর অযুগ্ম গুণিতক</h3><p class="cue">প্রথম 6টি 7-এর অযুগ্ম গুণিতকের গড় কত?</p><ol class="steps"><li>অযুগ্ম মানে বিজোড়: <span class="nw">7 × 1</span>, <span class="nw">7 × 3</span>, …, <span class="nw">7 × 11</span>।</li><li>প্রথম 6টি বিজোড় সংখ্যার গড় 6।</li><li>সবগুলো 7 গুণ, তাই গড়ও 7 গুণ।</li></ol><p class="work m box"><span>7 × 6 = 42</span></p><p class="ftags"><span class="xt">৭ম নিবন্ধন</span></p></div><div class="card"><h3>অপশন থেকে এক নজরে</h3><ol class="steps"><li>গড় হবে 7-এর গুণিতক, কারণ সবগুলোই 7 গুণ করা।</li><li>অপশন ছিল 40, 41, 42, 43। 7 দিয়ে ভাগ যায় শুধু 42।</li></ol><p class="work m box"><span>(7 + 77) ÷ 2 = 42 ✓</span></p><p class="note">প্রথমটা 7, শেষটা 77, সূত্রেও মেলে।</p></div></div>
+
+<p class="tip"><b>মৌলিক সংখ্যার গড়:</b> “বৃহত্তম ও ক্ষুদ্রতম মৌলিক সংখ্যার গড়” চাইলে শুধু ওই দুটো যোগ করে 2 দিয়ে ভাগ। এমন চারটি প্রশ্ন আছে <a href="সংখ্যা ও ভগ্নাংশ.html#prime">সংখ্যা ও ভগ্নাংশ</a> নোটে।</p>
+
+<div class="card trap"><h3>ফাঁদ: ক্রমিক সংখ্যায়</h3><div class="trap-row"><div><p class="m bad">5</p><p class="note">1 থেকে 10: 10-এর অর্ধেক করা হয়েছে, আগে 1 যোগ হয়নি।<span class="xt">১৩তম নিবন্ধন</span></p></div><div><p class="m bad">55.50</p><p class="note">1 থেকে 10-এর যোগফলই 55। গড় 10-এর বেশি হতে পারে না।<span class="xt">১৩তম নিবন্ধন</span></p></div><div><p class="m bad">50</p><p class="note">1 থেকে 49: <span class="nw">1 + 49</span> করে থেমে যাওয়া, 2 দিয়ে ভাগ বাকি।<span class="xt">১৩তম নিবন্ধন</span></p></div><div><p class="m bad">49</p><p class="note">শেষ সংখ্যাটাই তুলে দেওয়া। গড় থাকে মাঝে, শেষে নয়।<span class="xt">৪২তম বিসিএস</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
   </section>
 
-  <!-- ৩. বিশেষ ক্ষেত্র -->
-  <section class="sec" id="special">
+  <!-- ৩. একটি বাদ বা যোগ -->
+  <section class="sec" id="total">
     <header class="sec-head">
       <p class="eyebrow">অংশ ৩</p>
-      <h2>কয়েকটি বিশেষ ক্ষেত্র</h2>
-      <p class="sec-sub">সংখ্যাগুলো সমান ব্যবধানে থাকলে যোগ না করেই গড় বের করা যায়।</p>
+      <h2>একটি বাদ বা যোগ</h2>
+      <p class="sec-sub">একজন এলো, একজন গেল বা একটা সংখ্যা অজানা, সব এক নিয়মে।</p>
     </header>
-    <div class="pair">
-      <article class="card">
-        <p class="f-tag">ক্রমিক সংখ্যার গড়</p>
-        <p class="eq">গড় = (প্রথম + শেষ) ÷ ২</p>
-        <p class="note">সমানভাবে বাড়তে থাকা সংখ্যার জন্য।</p>
-        <ul class="work">
-          <li>১ থেকে ১০০ এর গড় = (১ + ১০০) ÷ ২ = <b>৫০.৫</b></li>
-          <li>১০, ২০, ৩০, ৪০, ৫০ এর গড় = (১০ + ৫০) ÷ ২ = <b>৩০</b></li>
-        </ul>
-      </article>
-      <article class="card">
-        <p class="f-tag">বিজোড়সংখ্যক ক্রমিক রাশি</p>
-        <p class="eq">মাঝের সংখ্যাটাই গড়</p>
-        <ul class="work">
-          <li>৫, ৭, ৯, ১১, ১৩ এর গড় = মাঝের সংখ্যা <b>৯</b></li>
-        </ul>
-      </article>
+    <div class="card hero">
+      <p class="hero-f m"><span class="nw">অজানাটি =</span> <span class="nw">বড় দলের সমষ্টি</span> <span class="nw">− ছোট দলের সমষ্টি</span></p>
+      <p class="hero-ex">গড় থেকে গড় বিয়োগ করলে হয় না, আগে সমষ্টি বানাতে হয়। ৩৩টি নিবন্ধন প্রশ্নপত্রের ৭টিতে এসেছে, গড়ের মধ্যে সবচেয়ে বেশি।</p>
     </div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>দুই সমষ্টির বিয়োগ</span></h3>
+    <p class="sh-sub">দুই দলের তফাত যদি একটাই সংখ্যা হয়, দুই সমষ্টির তফাতও সেই সংখ্যাটাই।</p>
+
+    <div class="pair"><div class="card"><h3>তৃতীয় সংখ্যা</h3><p class="cue">প্রথম দুটির গড় 25, তিনটির গড় 30। তৃতীয়টি কত?</p><ol class="steps"><li>তিনটির সমষ্টি <span class="nw">30 × 3 = 90</span>।</li><li>প্রথম দুটির সমষ্টি <span class="nw">25 × 2 = 50</span>।</li></ol><p class="work m box"><span>90 − 50 = 40</span></p><p class="ftags"><span class="xt">১২তম নিবন্ধন</span></p></div><div class="card"><h3>বাতিল সংখ্যা</h3><p class="cue">7টি সংখ্যার গড় 12। একটি বাতিল করলে গড় 11। বাতিলটি কত?</p><ol class="steps"><li>7টির সমষ্টি <span class="nw">12 × 7 = 84</span>।</li><li>বাকি 6টির সমষ্টি <span class="nw">11 × 6 = 66</span>।</li></ol><p class="work m box"><span>84 − 66 = 18</span></p><p class="note">একটা বাদ গেলে 7 দিয়ে নয়, 6 দিয়ে গুণ।</p><p class="ftags"><span class="xt">১২তম নিবন্ধন</span></p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>শর্টকাট: বড় দলের গড় থেকে শুরু</span></h3>
+    <p class="sh-sub">কে কত কম, সেটা অন্যজন পুষিয়ে দেয়। বড় গুণ-বিয়োগ লাগে না।</p>
+
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 320 190" style="max-width:340px" role="img" aria-label="প্রথম দুটি স্তম্ভ, গড় 25; তৃতীয় স্তম্ভ অজানা; তিনটির গড় 30-এর দাগ"><rect class="ac" x="34" y="77" width="54" height="75"/><rect class="tr dash" x="34" y="62" width="54" height="15"/><rect class="ac" x="104" y="77" width="54" height="75"/><rect class="tr dash" x="104" y="62" width="54" height="15"/><rect class="ac" x="194" y="62" width="54" height="90"/><rect class="ob" x="194" y="32" width="54" height="30"/><path class="ln dash" d="M22,62 H262"/><path class="ln" d="M22,152 H262"/><text class="nm" x="96" y="172">প্রথম দুটি, গড় 25</text><text class="nm" x="221" y="172">তৃতীয়টি</text><text class="nm to" x="290" y="62">গড় 30</text><text class="q" x="221" y="108">?</text></svg><figcaption>দুটো ফাঁকা ঘরের মাপ মিলে তৃতীয়টির বাড়তি অংশ।</figcaption></figure><div class="card"><h3>কেন চলে</h3><ol class="steps"><li>গড় 30 মানে তিনটাই যেন 30।</li><li>প্রথম দুটি 5 করে কম, মোট <span class="nw">5 × 2 = 10</span> কম।</li><li>তৃতীয়টি নিজের 30 রেখে ওই 10-ও পুষিয়ে দেয়।</li></ol><p class="work m box"><span>30 + 10 = 40</span></p><p class="tip"><b>সূত্র:</b> বড় দলের গড় + গড়ের তফাত × ছোট দলের সংখ্যা। ছোট দলের গড় বেশি হলে যোগের জায়গায় বিয়োগ।</p></div></div>
+
+<div class="card table-card"><table class="pt kt"><thead><tr><th>প্রশ্ন</th><th>সমষ্টি দিয়ে</th><th>শর্টকাট</th></tr></thead><tbody><tr><td><span class="nw">3 জনে 25,</span> <span class="nw">2 জনে 22</span><span class="xt">৭ম নিবন্ধন</span></td><td><span class="nw">75 − 44</span> <span class="nw">= 31</span></td><td><span class="nw">25 + 3 × 2</span><br><b><span class="nw">= 31</span></b></td></tr><tr><td><span class="nw">3টিতে 150,</span> <span class="nw">2টিতে 120</span><span class="xt">১১তম নিবন্ধন</span></td><td><span class="nw">450</span> <span class="nw">− 240</span> <span class="nw">= 210</span></td><td><span class="nw">150</span> <span class="nw">+ 30 × 2</span><br><b><span class="nw">= 210</span></b></td></tr><tr><td><span class="nw">7টিতে 12,</span> <span class="nw">6টিতে 11</span><span class="xt">১২তম নিবন্ধন</span></td><td><span class="nw">84 − 66</span> <span class="nw">= 18</span></td><td><span class="nw">12 + 1 × 6</span><br><b><span class="nw">= 18</span></b></td></tr><tr><td><span class="nw">6টিতে 44.2,</span> <span class="nw">5টিতে 46</span><span class="xt">১৬তম নিবন্ধন</span></td><td><span class="nw">265.2</span> <span class="nw">− 230</span><br><span class="nw">= 35.2</span></td><td><span class="nw">44.2</span> <span class="nw">− 1.8 × 5</span><br><b><span class="nw">= 35.2</span></b></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">প্রথম কলামে বড় দলের গড়, তারপর ছোট দলের গড়। শেষেরটায় ছোট দলের গড় বেশি, তাই বিয়োগ।</p></div>
+
+    <div class="pair"><div class="card"><h3>নতুন একজন এলে</h3><p class="cue">10 জনের গড় ওজন 50 কেজি। একজন এলে গড় 51। তাঁর ওজন কত?</p><ol class="steps"><li>বড় দল এখন 11 জনের, গড় 51।</li><li>আগের 10 জন 1 করে কম, মোট <span class="nw">1 × 10 = 10</span>।</li></ol><p class="work m box"><span>51 + 10 = 61 কেজি</span></p></div><div class="card"><h3>একজন চলে গেলে</h3><p class="cue">5 জনের গড় বয়স 20। একজন গেলে গড় 19। তাঁর বয়স কত?</p><ol class="steps"><li>বড় দল আগের 5 জনের, গড় 20।</li><li>বাকি 4 জন 1 করে কম, মোট <span class="nw">1 × 4 = 4</span>।</li></ol><p class="work m box"><span>20 + 4 = 24 বছর</span></p><p class="note">এলে পরের দল বড়, গেলে আগের দল বড়। শুরু সব সময় বড় দল থেকে।</p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>মাঝের একটি সংখ্যা</span></h3>
+    <p class="sh-sub">প্রথম কয়টি আর শেষ কয়টি যোগ করে দেখো মোটের চেয়ে কম না বেশি।</p>
+
+    <div class="pair"><div class="card"><h3>একটি বাদ পড়লে</h3><p class="cue">10টির যোগফল 380। প্রথম 4টির গড় 40, শেষ 5টির গড় 30। ৫ম সংখ্যা কত?</p><ol class="steps"><li><span class="nw">4 + 5 = 9</span>, মানে একটাই বাদ, সেটা ৫ম।</li><li>প্রথম 4টি <span class="nw">40 × 4 = 160</span>।</li><li>শেষ 5টি <span class="nw">30 × 5 = 150</span>।</li></ol><p class="work m box"><span>380 − 160 − 150 = 70</span></p><p class="ftags"><span class="xt">১৮তম নিবন্ধন</span></p></div><div class="card"><h3>একটি দুবার গোনা হলে</h3><p class="cue">11টির গড় 50। প্রথম 6টির গড় 49, শেষ 6টির গড় 52। ৬ষ্ঠ সংখ্যা কত?</p><ol class="steps"><li><span class="nw">6 + 6 = 12</span>, মানে ৬ষ্ঠটি দুই দলেই আছে।</li><li>দুই দল মিলে <span class="nw">294 + 312 = 606</span>।</li><li>আসল সমষ্টি <span class="nw">50 × 11 = 550</span>।</li></ol><p class="work m box"><span>606 − 550 = 56</span></p><p class="note">এটা এখনো আসেনি, কিন্তু একই প্রশ্নের উল্টো রূপ।</p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৪</span> <span>সর্বোচ্চ কত হতে পারে</span></h3>
+    <p class="sh-sub">একজনকে সবচেয়ে বড় করতে হলে বাকিদের সবচেয়ে ছোট ধরো।</p>
+
+    <div class="pair"><div class="card"><h3>নিয়মে করা</h3><p class="cue">3 জনের গড় বয়স 24, কেউ 21-এর কম নয়। একজনের বয়স সর্বোচ্চ কত?</p><ol class="steps"><li>মোট বয়স <span class="nw">24 × 3 = 72</span>।</li><li>বাকি দুজনকে সবচেয়ে কম ধরো: <span class="nw">21 + 21 = 42</span>।</li></ol><p class="work m box"><span>72 − 42 = 30</span></p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span></p></div><div class="card"><h3>শর্টকাট</h3><ol class="steps"><li>বাকি দুজন গড়ের চেয়ে <span class="nw">24 − 21 = 3</span> করে কম।</li><li>মোট <span class="nw">3 × 2 = 6</span> কম, সেটা একজনই পায়।</li></ol><p class="work m box"><span>24 + 6 = 30</span></p><p class="note">সর্বনিম্ন চাইলে উল্টো: বাকিদের সবচেয়ে বেশি ধরো।</p></div></div>
+
+<div class="card trap"><h3>ফাঁদ: বাদ বা যোগের প্রশ্নে</h3><div class="trap-row"><div><p class="m bad">90</p><p class="note">তিনটির সমষ্টি। প্রথম দুটির 50 বাদ দেওয়া বাকি।<span class="xt">১২তম নিবন্ধন</span></p></div><div><p class="m bad">50</p><p class="note">প্রথম দুটির সমষ্টি, তৃতীয় সংখ্যা নয়।<span class="xt">১২তম নিবন্ধন</span></p></div><div><p class="m bad">12</p><p class="note">বাতিল সংখ্যা গড়ের সমান হলে গড় 12-ই থাকত, 11 হতো না।<span class="xt">১২তম নিবন্ধন</span></p></div><div><p class="m bad">10</p><p class="note">গড়ের চেয়ে ছোট সংখ্যা বাদ গেলে গড় বাড়ত। কমেছে মানে বাতিলটি 12-এর বেশি।<span class="xt">১২তম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
   </section>
 
-  <!-- ৪. সারসংক্ষেপ -->
-  <section class="sec" id="summary">
+  <!-- ৪. একজনের বদলে আরেকজন -->
+  <section class="sec" id="swap">
     <header class="sec-head">
       <p class="eyebrow">অংশ ৪</p>
+      <h2>একজনের বদলে আরেকজন</h2>
+      <p class="sec-sub">দুই দলে বাকি সবাই এক, বদলেছে শুধু একজন।</p>
+    </header>
+    <div class="card hero">
+      <p class="hero-f m"><span class="nw">দুজনের তফাত =</span> <span class="nw">গড়ের তফাত</span> <span class="nw">× মোট জন</span></p>
+      <p class="hero-ex">বাকি সবাই দুই দলেই আছে, তাই দুই সমষ্টির পুরো তফাতটা ওই দুজনের। ৩৩টি নিবন্ধন প্রশ্নপত্রের ৪টিতে এসেছে।</p>
+    </div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>যারা দুই দলেই আছে, তাদের কেটে দাও</span></h3>
+    <p class="sh-sub">কাটার পরে থাকে শুধু দুজন। তফাতটা তাদেরই।</p>
+
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 326 142" style="max-width:350px" role="img" aria-label="প্রথম দলে লাবিব, রামিম, জিদান; দ্বিতীয় দলে লাবিব, রামিম, শাফিন 20; দ্বিতীয় দলের গড় 5 কম"><path class="tr dash" d="M47,50 V92 M131,50 V92"/><rect class="ac" x="8" y="12" width="78" height="38" rx="4"/><text class="nm" x="47" y="31">লাবিব</text><rect class="ac" x="92" y="12" width="78" height="38" rx="4"/><text class="nm" x="131" y="31">রামিম</text><rect class="ob" x="176" y="12" width="78" height="38" rx="4"/><text class="nm" x="215" y="31">জিদান</text><rect class="ac" x="8" y="92" width="78" height="38" rx="4"/><text class="nm" x="47" y="111">লাবিব</text><rect class="ac" x="92" y="92" width="78" height="38" rx="4"/><text class="nm" x="131" y="111">রামিম</text><rect class="ob" x="176" y="92" width="78" height="38" rx="4"/><text class="nm" x="215" y="111">শাফিন 20</text><text class="q" x="268" y="31">?</text><text class="nm to" x="291" y="111">গড় 5 কম</text></svg><figcaption>সবুজ ঘর দুই দলেই এক। আলাদা শুধু শেষ ঘরটা।</figcaption></figure><div class="card"><h3>কেন হয়</h3><p class="cue">জিদানের জায়গায় শাফিন এলে 3 জনের গড় 5 বছর কমে। শাফিন 20 হলে জিদান কত?</p><ol class="steps"><li>3 জনের গড় 5 কম, তাই সমষ্টি কম <span class="nw">5 × 3 = 15</span>।</li><li>লাবিব আর রামিম বদলায়নি, তাই 15 পুরোটাই জিদান আর শাফিনের তফাত।</li><li>শাফিন আসায় গড় কমেছে, মানে জিদান বড়।</li></ol><p class="work m box"><span>20 + 15 = 35 বছর</span></p><p class="ftags"><span class="xt">১৮তম নিবন্ধন</span></p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>যোগ না বিয়োগ</span></h3>
+    <p class="sh-sub">যার দলের গড় বেশি, সে-ই বড়। এটুকু দেখলেই হয়।</p>
+
+    <div class="pair"><div class="card"><h3>নিয়মে করা</h3><p class="cue">পিতা-পুত্রের গড় বয়স 40, মাতা-পুত্রের 35। মাতা 50 হলে পিতা কত?</p><ol class="steps"><li>পিতা + পুত্র <span class="nw">40 × 2 = 80</span>।</li><li>মাতা + পুত্র <span class="nw">35 × 2 = 70</span>।</li><li>পুত্র <span class="nw">70 − 50 = 20</span>।</li></ol><p class="work m box"><span>80 − 20 = 60 বছর</span></p><p class="ftags"><span class="xt">১৪তম নিবন্ধন</span></p></div><div class="card"><h3>শর্টকাট</h3><ol class="steps"><li>পুত্র দুই দলেই আছে, কেটে দাও।</li><li>গড়ের তফাত 5, দলে 2 জন: <span class="nw">5 × 2 = 10</span>।</li><li>পিতার দলের গড় বেশি, তাই পিতা 10 বছরের বড়।</li></ol><p class="work m box"><span>50 + 10 = 60 বছর</span></p><p class="note">পুত্রের বয়স বের করতেই হলো না।</p></div></div>
+
+<div class="card table-card"><table class="pt kt"><thead><tr><th>প্রশ্ন</th><th>দুজনের তফাত</th><th>উত্তর</th></tr></thead><tbody><tr><td><span class="nw">2 জনে 35 ও 20,</span> <span class="nw">হামজা 11,</span> <span class="nw">করিম?</span><span class="xt">১৬তম নিবন্ধন</span></td><td><span class="nw">15 × 2</span> <span class="nw">= 30</span></td><td><span class="nw">11 + 30</span> <b><span class="nw">= 41</span></b></td></tr><tr><td><span class="nw">5 জনে 20 ও 17,</span> <span class="nw">কালাম 40,</span> <span class="nw">স্ত্রী?</span><span class="xt">৯ম নিবন্ধন</span></td><td><span class="nw">3 × 5</span> <span class="nw">= 15</span></td><td><span class="nw">40 − 15</span> <b><span class="nw">= 25</span></b></td></tr><tr><td><span class="nw">8 জনে 60 থেকে 62,</span> <span class="nw">50 কেজির বদলে</span> <span class="nw">নতুন জন?</span></td><td><span class="nw">2 × 8</span> <span class="nw">= 16</span></td><td><span class="nw">50 + 16</span> <b><span class="nw">= 66</span></b></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">যাকে চেয়েছে, তার দলের গড় বেশি হলে যোগ, কম হলে বিয়োগ। “কালাম ও 4 পুত্র” মানে কিন্তু 5 জন।</p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>ভুল সংশোধনও একই নিয়ম</span></h3>
+    <p class="sh-sub">ভুল সংখ্যার বদলে ঠিক সংখ্যা বসানো মানে একজনের বদলে আরেকজন। এই প্রশ্নপত্রগুলোতে আসেনি, তবে নিয়ম নতুন নয়।</p>
+
+    <div class="pair"><div class="card"><h3>নিয়মে করা</h3><p class="cue">10টির গড় 50। একটা সংখ্যা 30-এর বদলে ভুলে 80 লেখা হয়েছে। আসল গড় কত?</p><ol class="steps"><li>ভুল সমষ্টি <span class="nw">50 × 10 = 500</span>।</li><li>বাড়তি লেখা <span class="nw">80 − 30 = 50</span>।</li><li>ঠিক সমষ্টি <span class="nw">500 − 50 = 450</span>।</li></ol><p class="work m box"><span>450 ÷ 10 = 45</span></p></div><div class="card"><h3>শর্টকাট</h3><ol class="steps"><li>বাড়তি 50, সেটা 10টি সংখ্যায় ভাগ হয়েছে।</li><li>প্রতিটায় <span class="nw">50 ÷ 10 = 5</span> বেশি ধরা।</li></ol><p class="work m box"><span>50 − 5 = 45</span></p><p class="note">বেশি লেখা হলে গড় কমাও, কম লেখা হলে বাড়াও।</p></div></div>
+
+<div class="card trap"><h3>ফাঁদ: একজন বদলালে</h3><div class="trap-row"><div><p class="m bad">25</p><p class="note">জিদান: <span class="nw">20 + 5</span> করা হয়েছে। 5 কমেছে গড়, সমষ্টি কমেছে 15।<span class="xt">১৮তম নিবন্ধন</span></p></div><div><p class="m bad">30</p><p class="note">জিদান: <span class="nw">5 × 2</span> ধরা হয়েছে, কিন্তু দলে 3 জন।<span class="xt">১৮তম নিবন্ধন</span></p></div><div><p class="m bad">85</p><p class="note">পিতা: <span class="nw">35 + 50</span>, একটা গড় আর একটা বয়স যোগ হয়েছে।<span class="xt">১৪তম নিবন্ধন</span></p></div><div><p class="m bad">40</p><p class="note">পিতা: 40 হলো পিতা-পুত্রের গড়, পিতার বয়স নয়।<span class="xt">১৪তম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
+  </section>
+
+  <!-- ৫. মিলিত গড় -->
+  <section class="sec" id="joint">
+    <header class="sec-head">
+      <p class="eyebrow">অংশ ৫</p>
+      <h2>দুই দলের মিলিত গড়</h2>
+      <p class="sec-sub">দুই গড় যোগ করা যায় না, দুই সমষ্টি যোগ করা যায়।</p>
+    </header>
+    <div class="card hero">
+      <p class="hero-f m">মিলিত গড় = <span class="frac"><span>মোট সমষ্টি</span><span>মোট সংখ্যা</span></span></p>
+      <p class="hero-ex">আগে দুই দলের সমষ্টি আলাদা বের করো, তারপর যোগ। ৩৩টি নিবন্ধন প্রশ্নপত্রের ২টিতে এসেছে।</p>
+    </div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>সমষ্টি যোগ করো, গড় নয়</span></h3>
+    <p class="sh-sub">দুই দলে সংখ্যা সমান না হলে বড় দলের টান বেশি।</p>
+
+    <div class="pair"><div class="card"><h3>নিয়মে করা</h3><p class="cue">5টির গড় 40, আরও 3টির গড় 22। 8টির গড় কত?</p><ol class="steps"><li>প্রথম দল <span class="nw">40 × 5 = 200</span>।</li><li>দ্বিতীয় দল <span class="nw">22 × 3 = 66</span>।</li><li>মোট <span class="nw">200 + 66 = 266</span>, সংখ্যা 8টি।</li></ol><p class="work m box"><span>266 ÷ 8 = 33.25</span></p><p class="ftags"><span class="xt">১৫তম নিবন্ধন</span></p></div><div class="card"><h3>দুই গড়ের গড় নিলে কেন ভুল</h3><ol class="steps"><li><span class="nw">(40 + 22) ÷ 2 = 31</span> ✗</li><li>এতে দুই দলকে সমান ধরা হয়, অথচ <span class="nw">40-এর</span> দলে 5টি, <span class="nw">22-এর</span> দলে 3টি।</li><li>তাই আসল গড় 31-এর চেয়ে 40-এর দিকে সরে।</li></ol><p class="work m box"><span>31 নয়, 33.25</span></p><p class="note">দুই দলে সংখ্যা সমান হলে তবেই দুই গড়ের গড় চলে।</p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>শর্টকাট: ছোট গড় থেকে এগোও</span></h3>
+    <p class="sh-sub">মিলিত গড় দুই গড়ের মাঝে থাকে, বড় দলের কাছাকাছি।</p>
+
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 320 112" style="max-width:340px" role="img" aria-label="এক রেখায় 60 আর 70; 60-এর দিকে 20 জন, 70-এর দিকে 30 জন; মিলিত গড় মাঝে, 70-এর কাছাকাছি"><path class="ln" d="M40,62 H280"/><circle class="adot" cx="40" cy="62" r="8"/><circle class="adot" cx="280" cy="62" r="12"/><circle class="gdot" cx="184" cy="62" r="6"/><text x="40" y="92">60</text><text x="280" y="92">70</text><text class="nm" x="40" y="32">20 জন</text><text class="nm" x="280" y="32">30 জন</text><text class="q" x="184" y="36">?</text></svg><figcaption>যে দিকে লোক বেশি, গড় সে দিকে ঝোঁকে।</figcaption></figure><div class="card"><h3>ধাপে ধাপে</h3><p class="cue">20 জনের গড় 60, 30 জনের গড় 70। সবার গড় কত?</p><ol class="steps"><li>গড়ের তফাত <span class="nw">70 − 60 = 10</span>।</li><li>লোক <span class="nw">20 : 30 = 2 : 3</span>, মোট 5 ভাগ।</li><li>70-এর দলের 3 ভাগ, তাই এগোও <span class="nw">10 × 3/5 = 6</span>।</li></ol><p class="work m box"><span>60 + 6 = 66</span></p><p class="note">আগের প্রশ্নেও মেলে: <span class="nw">22 + 18 × 5/8 = 33.25</span>। তবে ভাগ সহজ না হলে সমষ্টি দিয়েই করো।</p></div></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>কয়েকজন নতুন এলে</span></h3>
+    <p class="sh-sub">চাইছে নতুনদের সমষ্টি। আগে আর পরে, দুই সমষ্টির বিয়োগ।</p>
+
+    <div class="pair"><div class="card"><h3>নিয়মে করা</h3><p class="cue">11 জনের গড় বয়স 13। নতুন 3 জন এলে গড় 12। নতুন 3 জনের মোট বয়স কত?</p><ol class="steps"><li>আগের সমষ্টি <span class="nw">13 × 11 = 143</span>।</li><li>এখন <span class="nw">11 + 3 = 14</span> জন, সমষ্টি <span class="nw">12 × 14 = 168</span>।</li></ol><p class="work m box"><span>168 − 143 = 25 বছর</span></p><p class="ftags"><span class="xt">১৮তম নিবন্ধন</span></p></div><div class="card"><h3>শর্টকাট</h3><ol class="steps"><li>নতুনরাও 12 করে হলে মোট <span class="nw">12 × 3 = 36</span>।</li><li>আগের 11 জন 12-এর চেয়ে 1 করে বেশি, মোট 11 বেশি।</li><li>সেই 11 নতুনদের থেকে কমবে।</li></ol><p class="work m box"><span>36 − 11 = 25 বছর</span></p><p class="note">পড়ে নাও কী চেয়েছে: নতুনদের সমষ্টি, না গড়।</p></div></div>
+
+<div class="card trap"><h3>ফাঁদ: মিলিত গড়ে</h3><div class="trap-row"><div><p class="m bad">কোনোটিই নয়</p><p class="note"><span class="nw">(40 + 22) ÷ 2 = 31</span> করলে অপশনে মেলে না, তখন এটাতেই দাগ পড়ে।<span class="xt">১৫তম নিবন্ধন</span></p></div><div><p class="m bad">33.50</p><p class="note"><span class="nw">266 ÷ 8</span> করলে ভাগশেষ 2। <span class="nw">2 ÷ 8 = 0.25</span>, 0.50 নয়।<span class="xt">১৫তম নিবন্ধন</span></p></div><div><p class="m bad">35</p><p class="note">36 থেকে শুধু 1 কমানো হয়েছে। 11 জনের জন্য 11 কমবে।<span class="xt">১৮তম নিবন্ধন</span></p></div><div><p class="m bad">45</p><p class="note">নতুনরা আসায় গড় কমেছে, তাই তাদের সমষ্টি <span class="nw">36-এর</span> কম হবেই।<span class="xt">১৮তম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
+  </section>
+
+  <!-- ৬. গুণোত্তর গড় ও গড় বিচ্যুতি -->
+  <section class="sec" id="gm">
+    <header class="sec-head">
+      <p class="eyebrow">অংশ ৬</p>
+      <h2>গুণোত্তর গড় ও গড় বিচ্যুতি</h2>
+      <p class="sec-sub">নামে গড়, কিন্তু নিয়ম আলাদা।</p>
+    </header>
+    <div class="card hero">
+      <p class="hero-f m"><span class="nw">গুণোত্তর গড় =</span> <span class="nw">√(গুণফল)</span></p>
+      <p class="hero-ex">সাধারণ গড়ে যোগ করে ভাগ, গুণোত্তর গড়ে গুণ করে মূল। নিবন্ধনের এই ৩৩টি প্রশ্নপত্রে আসেনি, ৪৪ আর ৫০তম বিসিএসে একটি করে এসেছে।</p>
+    </div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>গুণোত্তর গড়</span></h3>
+    <p class="sh-sub">দুটি সংখ্যা হলে গুণ করে বর্গমূল।</p>
+
+    <div class="pair"><div class="card"><h3>নিয়মে করা</h3><p class="cue">18 আর 72-এর গুণোত্তর গড় কত?</p><ol class="steps"><li>গুণ করো: <span class="nw">18 × 72 = 1296</span>।</li><li>বর্গমূল নাও: <span class="nw">36 × 36 = 1296</span>।</li></ol><p class="work m box"><span>√1296 = 36</span></p><p class="note">তিনটি সংখ্যা হলে ঘনমূল। 2, 4, 8-এর বেলায় <span class="nw">∛64 = 4</span>।</p><p class="ftags"><span class="xt">৪৪তম বিসিএস</span></p></div><div class="card"><h3>শর্টকাট: কত গুণ, তার মূল</h3><ol class="steps"><li>72 হলো 18-এর 4 গুণ।</li><li>4-এর বর্গমূল 2।</li><li>ছোট সংখ্যাকে 2 দিয়ে গুণ করো।</li></ol><p class="work m box"><span>18 × 2 = 36</span></p><p class="tip"><b>চেনা জিনিস:</b> এটাই মধ্য সমানুপাতী। একই শর্টকাট আছে <a href="অনুপাত, ল.সা.গু-গ.সা.গু ও ঐকিক নিয়ম.html#prop">সমানুপাত</a> নোটে।</p></div></div>
+
+<div class="card table-card"><table class="pt kt"><thead><tr><th>দুই সংখ্যা</th><th>সাধারণ গড়</th><th>গুণোত্তর গড়</th></tr></thead><tbody><tr><td><span class="nw">18 ও 72</span><span class="xt">৪৪তম বিসিএস</span></td><td><span class="nw">45</span></td><td><b><span class="nw">36</span></b></td></tr><tr><td><span class="nw">4 ও 16</span></td><td><span class="nw">10</span></td><td><b><span class="nw">8</span></b></td></tr><tr><td><span class="nw">2 ও 8</span></td><td><span class="nw">5</span></td><td><b><span class="nw">4</span></b></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">দুটো আলাদা সংখ্যার গুণোত্তর গড় সব সময় সাধারণ গড়ের চেয়ে ছোট, আবার ছোট সংখ্যাটার চেয়ে বড়। 18 আর 72-এ তাই উত্তর 18 থেকে 45-এর মাঝে, অপশনে এমন শুধু 36।</p></div>
+
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>গড় বিচ্যুতি</span></h3>
+    <p class="sh-sub">কে গড় থেকে কত দূরে, সেই দূরত্বগুলোর গড়।</p>
+
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 320 136" style="max-width:340px" role="img" aria-label="সংখ্যারেখায় 2, 3, 4, 7; গড়ের দাগ থেকে 2, 3 আর 7 পর্যন্ত রঙিন দূরত্ব"><path class="ln" d="M50,104 H304"/><path class="tr dash" d="M160,26 V104 M80,44 V104 M120,64 V104 M280,84 V104"/><path class="s-ac" d="M80,44 H160 M120,64 H160"/><path class="s-ob" d="M160,84 H280"/><circle class="dot" cx="80" cy="104" r="4"/><text x="80" y="123">2</text><circle class="dot" cx="120" cy="104" r="4"/><text x="120" y="123">3</text><circle class="dot" cx="160" cy="104" r="4"/><text x="160" y="123">4</text><circle class="dot" cx="280" cy="104" r="4"/><text x="280" y="123">7</text><text class="nm" x="160" y="14">গড়</text></svg><figcaption>রঙিন দাগগুলো গড় থেকে দূরত্ব। গড়টা 4-এই পড়েছে, তাই তার দূরত্ব 0।</figcaption></figure><div class="card"><h3>ধাপে ধাপে</h3><p class="cue">2, 3, 4, 7-এর গড় বিচ্যুতি কত?</p><ol class="steps"><li>আগে গড়: <span class="nw">(2 + 3 + 4 + 7) ÷ 4 = 4</span>।</li><li>4 থেকে দূরত্ব: 2, 1, 0, 3।</li><li>যোগ করো: <span class="nw">2 + 1 + 0 + 3 = 6</span>।</li><li>মোট 4টি সংখ্যা দিয়ে ভাগ।</li></ol><p class="work m box"><span>6 ÷ 4 = 3/2</span></p><p class="ftags"><span class="xt">৫০তম বিসিএস</span></p></div></div>
+
+    <div class="pair"><div class="card"><h3>চিহ্ন কেন বাদ দাও</h3><ol class="steps"><li>চিহ্নসহ লিখলে −2, −1, 0, 3।</li><li>যোগ করলে <span class="nw">−2 − 1 + 0 + 3 = 0</span>।</li><li>যেকোনো সংখ্যায় এটা 0-ই হয়, তাই কাজে লাগে না।</li></ol><p class="note">এজন্যই শুধু দূরত্ব নাও, কম না বেশি দেখো না।</p></div><div class="card"><h3>শর্টকাট: এক পাশ গুনে দ্বিগুণ</h3><ol class="steps"><li>গড়ের নিচে মোট যত কম, উপরে মোট তত বেশি।</li><li>উপরে আছে শুধু 7, দূরত্ব 3। দুই পাশ মিলে <span class="nw">3 × 2 = 6</span>।</li></ol><p class="work m box"><span>6 ÷ 4 = 3/2</span></p></div></div>
+
+<div class="card trap"><h3>ফাঁদ: এই দুই গড়ে</h3><div class="trap-row"><div><p class="m bad">45</p><p class="note">যোগ করে 2 দিয়ে ভাগ করা হয়েছে। সেটা সাধারণ গড়।<span class="xt">৪৪তম বিসিএস</span></p></div><div><p class="m bad">4</p><p class="note"><span class="nw">72 ÷ 18 = 4</span> পর্যন্ত গিয়ে থেমে যাওয়া। মূল 2, তারপর <span class="nw">18 × 2</span> বাকি।<span class="xt">৪৪তম বিসিএস</span></p></div><div><p class="m bad">0</p><p class="note">দূরত্ব চিহ্নসহ যোগ করা হয়েছে।<span class="xt">৫০তম বিসিএস</span></p></div><div><p class="m bad">2/3</p><p class="note"><span class="nw">4 ÷ 6</span> করা হয়েছে, ভাগটা উল্টো।<span class="xt">৫০তম বিসিএস</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
+  </section>
+
+  <!-- ৭. সারসংক্ষেপ -->
+  <section class="sec" id="summary">
+    <header class="sec-head">
+      <p class="eyebrow">অংশ ৭</p>
       <h2>সারসংক্ষেপ</h2>
       <p class="sec-sub">পরীক্ষার আগে শুধু এই টেবিলটা দেখে নিলেই চলবে।</p>
     </header>
-    <div class="card table-card">
-      <table class="sum">
-        <thead><tr><th scope="col">যা চাওয়া হয়েছে</th><th scope="col">সূত্র</th></tr></thead>
-        <tbody>
-          <tr><td>গড়</td><td>সমষ্টি ÷ সংখ্যা</td></tr>
-          <tr><td>সমষ্টি</td><td>গড় × সংখ্যা</td></tr>
-          <tr><td>নতুন সদস্যের মান</td><td>নতুন গড় + (গড় বৃদ্ধি × আগের সংখ্যা)</td></tr>
-          <tr><td>প্রতিস্থাপিত মান</td><td>পুরনো মান + (গড় পরিবর্তন × মোট সংখ্যা)</td></tr>
-          <tr><td>মিলিত গড়</td><td>মোট সমষ্টি ÷ মোট সংখ্যা</td></tr>
-          <tr><td>ক্রমিক সংখ্যার গড়</td><td>(প্রথম + শেষ) ÷ ২</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="tip"><b>সবচেয়ে বড় কৌশল:</b> গড়ের প্রশ্নে আটকে গেলে প্রথমেই সমষ্টি বের করুন। গড় থেকে সমষ্টিতে গেলে প্রায় সব প্রশ্ন সহজ হয়ে যায়।</p>
+<div class="card table-card"><table class="pt kt"><thead><tr><th>যা চেয়েছে</th><th>যা করবে</th><th>উদাহরণ</th></tr></thead><tbody><tr><td>গড়</td><td><span class="nw">সমষ্টি ÷</span> <span class="nw">সংখ্যা</span></td><td><span class="nw">12 ÷ 3</span> <span class="nw">= 4</span></td></tr><tr><td>সমষ্টি</td><td><span class="nw">গড় ×</span> <span class="nw">সংখ্যা</span></td><td><span class="nw">15 × 8</span> <span class="nw">= 120</span></td></tr><tr><td>ক্রমিক সংখ্যার গড়</td><td><span class="nw">(প্রথম + শেষ)</span> <span class="nw">÷ 2</span></td><td><span class="nw">(1 + 49)</span> <span class="nw">÷ 2 = 25</span></td></tr><tr><td>প্রথম n-টি বিজোড়ের গড়</td><td><span class="nw">n</span></td><td><span class="nw">6টি হলে</span> <span class="nw">6</span></td></tr><tr><td>একটি অজানা, নতুন বা বাদ</td><td><span class="nw">বড় দলের গড়</span> <span class="nw">+ তফাত ×</span> <span class="nw">ছোট দলের</span> <span class="nw">সংখ্যা</span></td><td><span class="nw">30 + 5 × 2</span> <span class="nw">= 40</span></td></tr><tr><td>একজনের বদলে আরেকজন</td><td><span class="nw">গড়ের তফাত</span> <span class="nw">× মোট জন</span> <span class="nw">= দুজনের</span> <span class="nw">তফাত</span></td><td><span class="nw">5 × 2</span> <span class="nw">= 10</span></td></tr><tr><td>মিলিত গড়</td><td><span class="nw">মোট সমষ্টি</span> <span class="nw">÷ মোট</span> <span class="nw">সংখ্যা</span></td><td><span class="nw">266 ÷ 8</span> <span class="nw">= 33.25</span></td></tr><tr><td>গুণোত্তর গড়</td><td><span class="nw">√(গুণফল)</span></td><td><span class="nw">√(18 × 72)</span> <span class="nw">= 36</span></td></tr><tr><td>গড় বিচ্যুতি</td><td><span class="nw">দূরত্বের</span> <span class="nw">সমষ্টি ÷</span> <span class="nw">সংখ্যা</span></td><td><span class="nw">6 ÷ 4</span> <span class="nw">= 3/2</span></td></tr></tbody></table></div>
+    <p class="tip"><b>সবচেয়ে বড় কৌশল:</b> আটকে গেলে আগে সমষ্টি লেখো। গড় থেকে সমষ্টিতে গেলে প্রায় সব প্রশ্ন সহজ হয়ে যায়।</p>
   </section>
 
-  <!-- ৫. অনুশীলনী -->
+  <!-- ৮. বিগত প্রশ্ন -->
+  <section class="sec" id="past">
+    <header class="sec-head">
+      <p class="eyebrow">অংশ ৮</p>
+      <h2>বিগত পরীক্ষার প্রশ্ন</h2>
+      <p class="sec-sub">সবগুলোই আসল প্রশ্ন। ৩৩টি নিবন্ধন প্রশ্নপত্রের ২১টি থেকে, সঙ্গে ৪২, ৪৪ ও ৫০তম বিসিএস। একই প্রশ্ন একাধিক পরীক্ষায় এলে একটি কার্ডে সব ট্যাগ, অপশন প্রথমটার। মৌলিক সংখ্যার গড়ের চারটি প্রশ্ন আছে <a href="সংখ্যা ও ভগ্নাংশ.html#prime">সংখ্যা ও ভগ্নাংশ</a> নোটে।</p>
+    </header>
+    <h3 class="group">গড় ও সমষ্টি <span class="group-n">১–৫</span></h3>
+    <div class="exgrid"><article class="ex"><p class="ex-q"><span class="ex-n">১</span><span>নিচের কোনটি রাশির গড় নির্দেশ করে?</span></p><p class="ex-tags"><span class="xt">৯ম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>রাশির সমষ্টি × রাশির সংখ্যা</span></li><li class="ok"><span class="k">খ</span><span>রাশির সমষ্টি ÷ রাশির সংখ্যা</span></li><li><span class="k">গ</span><span>রাশির সংখ্যা ÷ রাশির সমষ্টি</span></li><li><span class="k">ঘ</span><span>কোনোটিই নয়</span></li></ol><div class="sol"><p class="work"><span>গড় মানে মোটটা সবার মধ্যে সমান ভাগ করা</span><span>তাই যতগুলো রাশি, সমষ্টিকে তত দিয়ে ভাগ</span><span>গড় = রাশির সমষ্টি ÷ রাশির সংখ্যা</span></p><p class="ans">উত্তর <b>খ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">২</span><span>0, 5, 7 এর গড় হলো-</span></p><p class="ex-tags"><span class="xt">১০ম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>6</span></li><li><span class="k">খ</span><span>0</span></li><li class="ok"><span class="k">গ</span><span>4</span></li><li><span class="k">ঘ</span><span>1</span></li></ol><div class="sol"><p class="work"><span>সমষ্টি = 0 + 5 + 7 = 12</span><span>0-ও একটা সংখ্যা, তাই মোট 3টি সংখ্যা</span><span>গড় = 12 ÷ 3 = 4</span></p><p class="ans">উত্তর <b>গ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৩</span><span>5, 11, 13, 7, 8 এবং 10 সংখ্যাগুলোর গড় কত?</span></p><p class="ex-tags"><span class="xt">১৩তম নিবন্ধন · স্কুল-২</span></p><ol class="ex-o"><li><span class="k">ক</span><span>6</span></li><li><span class="k">খ</span><span>7</span></li><li><span class="k">গ</span><span>8</span></li><li class="ok"><span class="k">ঘ</span><span>9</span></li></ol><div class="sol"><p class="work"><span>সমষ্টি = 5 + 11 + 13 + 7 + 8 + 10 = 54</span><span>মোট 6টি সংখ্যা</span><span>গড় = 54 ÷ 6 = 9</span></p><p class="ans">উত্তর <b>ঘ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৪</span><span>৭, ১২, ১৭, ৩, ১১, ৬, ১৩, ৩ সংখ্যাগুলোর গড় কত?</span></p><p class="ex-tags"><span class="xt">১৫তম নিবন্ধন · স্কুল-২</span></p><ol class="ex-o"><li><span class="k">ক</span><span>৬</span></li><li><span class="k">খ</span><span>৭</span></li><li><span class="k">গ</span><span>৮</span></li><li class="ok"><span class="k">ঘ</span><span>৯</span></li></ol><div class="sol"><p class="work"><span>সমষ্টি = ৭ + ১২ + ১৭ + ৩ + ১১ + ৬ + ১৩ + ৩ = ৭২</span><span>৩ দুবার আছে, দুটোই গুনতে হবে: মোট ৮টি সংখ্যা</span><span>গড় = ৭২ ÷ ৮ = ৯</span></p><p class="ans">উত্তর <b>ঘ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৫</span><span>৬, ৮, ১০ এর গাণিতিক গড়টি; ৭, ৯ এবং কোন সংখ্যার গাণিতিক গড়ের সমান?</span></p><p class="ex-tags"><span class="xt">১২তম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span><span>৫</span></li><li class="ok"><span class="k">খ</span><span>৮</span></li><li><span class="k">গ</span><span>৬</span></li><li><span class="k">ঘ</span><span>৯</span></li></ol><div class="sol"><p class="work"><span>দুই দলেই ৩টি সংখ্যা, তাই গড় সমান মানে সমষ্টিও সমান</span><span>প্রথম দলের সমষ্টি = ৬ + ৮ + ১০ = ২৪</span><span>দ্বিতীয় দলের জানা দুটির যোগফল = ৭ + ৯ = ১৬</span><span>সংখ্যাটি = ২৪ − ১৬ = ৮</span></p><p class="ans">উত্তর <b>খ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article></div>
+    <h3 class="group">ক্রমিক সংখ্যার গড় <span class="group-n">৬–৮</span></h3>
+    <div class="exgrid"><article class="ex"><p class="ex-q"><span class="ex-n">৬</span><span>প্রথম দশটি স্বাভাবিক সংখ্যার গড়-</span></p><p class="ex-tags"><span class="xt">১৩তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>৫</span></li><li class="ok"><span class="k">খ</span><span>৫.৫০</span></li><li><span class="k">গ</span><span>১০</span></li><li><span class="k">ঘ</span><span>৫৫.৫০</span></li></ol><div class="sol"><p class="work"><span>সংখ্যাগুলো ১, ২, ৩, …, ১০</span><span>সমান ব্যবধানে বাড়ে, তাই গড় = (প্রথম + শেষ) ÷ ২</span><span>গড় = (১ + ১০) ÷ ২ = ৫.৫০</span></p><p class="ans">উত্তর <b>খ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৭</span><span>১ থেকে ৪৯ পর্যন্ত ক্রমিক সংখ্যায় গড় কত?</span></p><p class="ex-tags"><span class="xt">১৩তম নিবন্ধন · কলেজ</span><span class="xt">৪২তম বিসিএস</span></p><ol class="ex-o"><li><span class="k">ক</span><span>৫০</span></li><li class="ok"><span class="k">খ</span><span>২৫</span></li><li><span class="k">গ</span><span>২৩</span></li><li><span class="k">ঘ</span><span>২২</span></li></ol><div class="sol"><p class="work"><span>সমান ব্যবধানে বাড়ে, তাই গড় = (প্রথম + শেষ) ÷ ২</span><span>গড় = (১ + ৪৯) ÷ ২ = ২৫</span></p><p class="ans">উত্তর <b>খ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৮</span><span>প্রথম ৬টি ৭-এর অযুগ্ম গুণিতকের গড় কত?</span></p><p class="ex-tags"><span class="xt">৭ম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>৪০</span></li><li><span class="k">খ</span><span>৪১</span></li><li class="ok"><span class="k">গ</span><span>৪২</span></li><li><span class="k">ঘ</span><span>৪৩</span></li></ol><div class="sol"><p class="work"><span>অযুগ্ম গুণিতক মানে ৭ × ১, ৭ × ৩, ৭ × ৫, …</span><span>প্রথম ৬টি: ৭, ২১, ৩৫, ৪৯, ৬৩, ৭৭</span><span>গড় = (৭ + ৭৭) ÷ ২ = ৪২</span></p><p class="ans">উত্তর <b>গ</b></p><p class="hint"><span class="nb">দ্রুত:</span> প্রথম ৬টি বিজোড় সংখ্যার গড় ৬, তাই <span class="nw">৭ × ৬ = ৪২</span>।</p></div><button class="reveal" type="button">সমাধান দেখুন</button></article></div>
+    <h3 class="group">একটি বাদ বা যোগ <span class="group-n">৯–১৫</span></h3>
+    <div class="exgrid"><article class="ex"><p class="ex-q"><span class="ex-n">৯</span><span>প্রথম ও দ্বিতীয় সংখ্যার গড় ২৫। প্রথম, দ্বিতীয় ও তৃতীয় সংখ্যার গড় ৩০ হলে, তৃতীয় সংখ্যাটি কত?</span></p><p class="ex-tags"><span class="xt">১২তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>২৫</span></li><li class="ok"><span class="k">খ</span><span>৪০</span></li><li><span class="k">গ</span><span>৯০</span></li><li><span class="k">ঘ</span><span>৫০</span></li></ol><div class="sol"><p class="work"><span>তিনটির সমষ্টি = ৩০ × ৩ = ৯০</span><span>প্রথম দুটির সমষ্টি = ২৫ × ২ = ৫০</span><span>তৃতীয় সংখ্যা = ৯০ − ৫০ = ৪০</span></p><p class="ans">উত্তর <b>খ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১০</span><span>পিতা ও তাঁর দুই সন্তানের বয়সের গড় ২৫ বছর। দুই সন্তানের বয়সের গড় ২২ বছর হলে, পিতার বয়স-</span></p><p class="ex-tags"><span class="xt">৭ম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span><span>২৫ বছর</span></li><li><span class="k">খ</span><span>২১ বছর</span></li><li class="ok"><span class="k">গ</span><span>৩১ বছর</span></li><li><span class="k">ঘ</span><span>৩২ বছর</span></li></ol><div class="sol"><p class="work"><span>তিনজনের মোট বয়স = ২৫ × ৩ = ৭৫</span><span>দুই সন্তানের মোট বয়স = ২২ × ২ = ৪৪</span><span>পিতার বয়স = ৭৫ − ৪৪ = ৩১ বছর</span></p><p class="ans">উত্তর <b>গ</b></p><p class="hint"><span class="nb">দ্রুত:</span> দুই সন্তান গড়ের চেয়ে ৩ বছর করে কম। সেই <span class="nw">৩ × ২ = ৬</span> বছর পিতার বেশি: <span class="nw">২৫ + ৬ = ৩১</span>।</p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১১</span><span>তিনটি পূর্ণ সংখ্যার গড় ১৫০ এবং ক্ষুদ্রতম সংখ্যা দুইটির গড় ১২০। বৃহত্তম সংখ্যাটি কত?</span></p><p class="ex-tags"><span class="xt">১১তম নিবন্ধন · স্কুল-২</span></p><ol class="ex-o"><li><span class="k">ক</span><span>২৩০</span></li><li class="ok"><span class="k">খ</span><span>২১০</span></li><li><span class="k">গ</span><span>২০০</span></li><li><span class="k">ঘ</span><span>১৯০</span></li></ol><div class="sol"><p class="work"><span>তিনটির সমষ্টি = ১৫০ × ৩ = ৪৫০</span><span>ছোট দুটির সমষ্টি = ১২০ × ২ = ২৪০</span><span>বৃহত্তম সংখ্যা = ৪৫০ − ২৪০ = ২১০</span></p><p class="ans">উত্তর <b>খ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১২</span><span>৬টি কাঠির গড় দৈর্ঘ্য ৪৪.২ সে.মি. এবং এদের ৫টির গড় দৈর্ঘ্য ৪৬ সে.মি.। ৬ষ্ঠ কাঠিটির দৈর্ঘ্য কত সে.মি.?</span></p><p class="ex-tags"><span class="xt">১৬তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>৩৫.১</span></li><li class="ok"><span class="k">খ</span><span>৩৫.২</span></li><li><span class="k">গ</span><span>৩৫.৩</span></li><li><span class="k">ঘ</span><span>৩৫.৪</span></li></ol><div class="sol"><p class="work"><span>৬টির মোট দৈর্ঘ্য = ৪৪.২ × ৬ = ২৬৫.২</span><span>৫টির মোট দৈর্ঘ্য = ৪৬ × ৫ = ২৩০</span><span>৬ষ্ঠ কাঠি = ২৬৫.২ − ২৩০ = ৩৫.২ সে.মি.</span></p><p class="ans">উত্তর <b>খ</b></p><p class="hint"><span class="nb">দ্রুত:</span> <span class="nw">০.২ × ৬ = ১.২</span>, তাই ৬টির মোটের শেষে .২। সেখান থেকে ২৩০ বাদ দিলেও শেষে .২ থাকে। এমন অপশন একটাই।</p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১৩</span><span>৭টি সংখ্যার গড় ১২, একটি সংখ্যা বাতিল করলে গড় হয় ১১। বাতিলকৃত সংখ্যাটি কত?</span></p><p class="ex-tags"><span class="xt">১২তম নিবন্ধন · স্কুল-২</span></p><ol class="ex-o"><li><span class="k">ক</span><span>১০</span></li><li><span class="k">খ</span><span>১২</span></li><li><span class="k">গ</span><span>১৫</span></li><li class="ok"><span class="k">ঘ</span><span>১৮</span></li></ol><div class="sol"><p class="work"><span>৭টির সমষ্টি = ১২ × ৭ = ৮৪</span><span>বাকি ৬টির সমষ্টি = ১১ × ৬ = ৬৬</span><span>বাতিল সংখ্যা = ৮৪ − ৬৬ = ১৮</span></p><p class="ans">উত্তর <b>ঘ</b></p><p class="hint"><span class="nb">দ্রুত:</span> গড় ১ কমেছে বাকি ৬টির জন্য: <span class="nw">১২ + ৬ × ১ = ১৮</span>।</p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১৪</span><span>10টি সংখ্যার যোগফল 380। এদের প্রথম 4টির গড় 40 এবং শেষ 5টির গড় 30 হলে; ৫ম সংখ্যাটি কত?</span></p><p class="ex-tags"><span class="xt">১৮তম নিবন্ধন · স্কুল-২</span></p><ol class="ex-o"><li><span class="k">ক</span><span>50</span></li><li><span class="k">খ</span><span>60</span></li><li class="ok"><span class="k">গ</span><span>70</span></li><li><span class="k">ঘ</span><span>80</span></li></ol><div class="sol"><p class="work"><span>প্রথম 4টির সমষ্টি = 40 × 4 = 160</span><span>শেষ 5টির সমষ্টি = 30 × 5 = 150</span><span>4 + 5 = 9টি হলো, বাদ আছে শুধু ৫ম সংখ্যা</span><span>৫ম সংখ্যা = 380 − 160 − 150 = 70</span></p><p class="ans">উত্তর <b>গ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১৫</span><span>তিন সদস্যের একটি বিতর্ক দলের সদস্যদের গড় বয়স ২৪ বছর। যদি কোনো সদস্যের বয়সই ২১ বছরের নিচে না হয়, তবে তাদের কোনো একজনের সর্বোচ্চ বয়স কত?</span></p><p class="ex-tags"><span class="xt">১০ম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>৩০ বছর</span></li><li><span class="k">খ</span><span>২৫ বছর</span></li><li><span class="k">গ</span><span>২৮ বছর</span></li><li><span class="k">ঘ</span><span>৩২ বছর</span></li></ol><div class="sol"><p class="work"><span>তিনজনের মোট বয়স = ২৪ × ৩ = ৭২</span><span>একজনের বয়স সবচেয়ে বেশি হবে, যদি বাকি দুজনের বয়স সবচেয়ে কম হয়</span><span>বাকি দুজন = ২১ + ২১ = ৪২</span><span>সর্বোচ্চ বয়স = ৭২ − ৪২ = ৩০ বছর</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article></div>
+    <h3 class="group">একজনের বদলে আরেকজন <span class="group-n">১৬–১৯</span></h3>
+    <div class="exgrid"><article class="ex"><p class="ex-q"><span class="ex-n">১৬</span><span>পিতা ও পুত্রের বয়সের গড় ৪০ বছর এবং মাতা ও ঐ পুত্রের বয়সের গড় ৩৫ বছর। মাতার বয়স ৫০ বছর হলে, পিতার বয়স কত?</span></p><p class="ex-tags"><span class="xt">১৪তম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span><span>৫০ বছর</span></li><li class="ok"><span class="k">খ</span><span>৬০ বছর</span></li><li><span class="k">গ</span><span>৪০ বছর</span></li><li><span class="k">ঘ</span><span>৮৫ বছর</span></li></ol><div class="sol"><p class="work"><span>পিতা + পুত্র = ৪০ × ২ = ৮০</span><span>মাতা + পুত্র = ৩৫ × ২ = ৭০</span><span>পুত্র = ৭০ − ৫০ = ২০</span><span>পিতা = ৮০ − ২০ = ৬০ বছর</span></p><p class="ans">উত্তর <b>খ</b></p><p class="hint"><span class="nb">দ্রুত:</span> পুত্র দুই দলেই আছে, তাই পিতা মাতার চেয়ে <span class="nw">(৪০ − ৩৫) × ২ = ১০</span> বছরের বড়: <span class="nw">৫০ + ১০ = ৬০</span>।</p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১৭</span><span>রহিম ও করিমের বয়সের গড় ৩৫ বছর। রহিম ও হামজার বয়সের গড় ২০ বছর। হামজার বয়স ১১ বছর হলে করিমের বয়স কত?</span></p><p class="ex-tags"><span class="xt">১৬তম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span><span>৪০ বছর</span></li><li class="ok"><span class="k">খ</span><span>৪১ বছর</span></li><li><span class="k">গ</span><span>৪২ বছর</span></li><li><span class="k">ঘ</span><span>৪৩ বছর</span></li></ol><div class="sol"><p class="work"><span>রহিম + করিম = ৩৫ × ২ = ৭০</span><span>রহিম + হামজা = ২০ × ২ = ৪০</span><span>রহিম = ৪০ − ১১ = ২৯</span><span>করিম = ৭০ − ২৯ = ৪১ বছর</span></p><p class="ans">উত্তর <b>খ</b></p><p class="hint"><span class="nb">দ্রুত:</span> করিম হামজার চেয়ে <span class="nw">(৩৫ − ২০) × ২ = ৩০</span> বছরের বড়: <span class="nw">১১ + ৩০ = ৪১</span>।</p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১৮</span><span>লাবিব, রামিম ও জিদানের বয়সের গড় অপেক্ষা লাবিব, রামিম ও শাফিনের বয়সের গড় ৫ বছর কম। শাফিনের বয়স ২০ বছর হলে জিদানের বয়স কত?</span></p><p class="ex-tags"><span class="xt">১৮তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>২০ বছর</span></li><li><span class="k">খ</span><span>২৫ বছর</span></li><li><span class="k">গ</span><span>৩০ বছর</span></li><li class="ok"><span class="k">ঘ</span><span>৩৫ বছর</span></li></ol><div class="sol"><p class="work"><span>লাবিব আর রামিম দুই দলেই আছে, বদলেছে শুধু জিদান আর শাফিন</span><span>গড় ৫ কম, তাই ৩ জনের মোট বয়স কম ৫ × ৩ = ১৫ বছর</span><span>জিদান শাফিনের চেয়ে ১৫ বছরের বড়</span><span>জিদান = ২০ + ১৫ = ৩৫ বছর</span></p><p class="ans">উত্তর <b>ঘ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১৯</span><span>কালাম ও ৪ পুত্রের বয়সের গড় ২০ বছর। কালামের স্ত্রী ও ঐ ৪ পুত্রের বয়সের গড় ১৭ বছর। কালামের বয়স ৪০ বছর হলে, স্ত্রীর বয়স কত?</span></p><p class="ex-tags"><span class="xt">৯ম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>২৫ বছর</span></li><li><span class="k">খ</span><span>৩০ বছর</span></li><li><span class="k">গ</span><span>২৪ বছর</span></li><li><span class="k">ঘ</span><span>২৬ বছর</span></li></ol><div class="sol"><p class="work"><span>কালাম + ৪ পুত্র = ২০ × ৫ = ১০০</span><span>৪ পুত্র = ১০০ − ৪০ = ৬০</span><span>স্ত্রী + ৪ পুত্র = ১৭ × ৫ = ৮৫</span><span>স্ত্রী = ৮৫ − ৬০ = ২৫ বছর</span></p><p class="ans">উত্তর <b>ক</b></p><p class="hint"><span class="nb">দ্রুত:</span> গড় ৩ কমেছে ৫ জনের জন্য, তাই স্ত্রী <span class="nw">৩ × ৫ = ১৫</span> বছরের ছোট: <span class="nw">৪০ − ১৫ = ২৫</span>।</p></div><button class="reveal" type="button">সমাধান দেখুন</button></article></div>
+    <h3 class="group">মিলিত গড় <span class="group-n">২০–২১</span></h3>
+    <div class="exgrid"><article class="ex"><p class="ex-q"><span class="ex-n">২০</span><span>৫টি সংখ্যার গড় ৪০। এর সাথে ৩টি সংখ্যা যোগ করা হলো, সংখ্যা তিনটির গড় ২২। সমষ্টিগতভাবে ৮টি সংখ্যার গড় কত?</span></p><p class="ex-tags"><span class="xt">১৫তম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span><span>৩৩.২</span></li><li><span class="k">খ</span><span>৩৩.৫০</span></li><li class="ok"><span class="k">গ</span><span>৩৩.২৫</span></li><li><span class="k">ঘ</span><span>কোনোটিই নয়</span></li></ol><div class="sol"><p class="work"><span>প্রথম ৫টির সমষ্টি = ৪০ × ৫ = ২০০</span><span>নতুন ৩টির সমষ্টি = ২২ × ৩ = ৬৬</span><span>৮টির সমষ্টি = ২০০ + ৬৬ = ২৬৬</span><span>গড় = ২৬৬ ÷ ৮ = ৩৩.২৫</span></p><p class="ans">উত্তর <b>গ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">২১</span><span>কোনো একটি শ্রেণিতে ১১ জন শিক্ষার্থীর বয়সের গড় ১৩ বছর। ৩ শিক্ষার্থী নতুন ভর্তি হওয়ায় বয়সের গড় হলো ১২ বছর। নতুন ৩ জন শিক্ষার্থীর বয়সের সমষ্টি কত বছর?</span></p><p class="ex-tags"><span class="xt">১৮তম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>২৫</span></li><li><span class="k">খ</span><span>৩৫</span></li><li><span class="k">গ</span><span>৪৫</span></li><li><span class="k">ঘ</span><span>৫২</span></li></ol><div class="sol"><p class="work"><span>আগের ১১ জনের মোট বয়স = ১৩ × ১১ = ১৪৩</span><span>এখন মোট ১১ + ৩ = ১৪ জন</span><span>১৪ জনের মোট বয়স = ১২ × ১৪ = ১৬৮</span><span>নতুন ৩ জনের মোট = ১৬৮ − ১৪৩ = ২৫ বছর</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article></div>
+    <h3 class="group">গুণোত্তর গড় ও গড় বিচ্যুতি <span class="group-n">২২–২৩</span></h3>
+    <div class="exgrid"><article class="ex"><p class="ex-q"><span class="ex-n">২২</span><span>১৮ এবং ৭২ এর গুণোত্তর গড় কোনটি?</span></p><p class="ex-tags"><span class="xt">৪৪তম বিসিএস</span></p><ol class="ex-o"><li><span class="k">ক</span><span>৪৫</span></li><li><span class="k">খ</span><span>১২৯৩</span></li><li class="ok"><span class="k">গ</span><span>৩৬</span></li><li><span class="k">ঘ</span><span>৪</span></li></ol><div class="sol"><p class="work"><span>দুটি সংখ্যার গুণোত্তর গড় = √(গুণফল)</span><span>= √(১৮ × ৭২) = √১২৯৬</span><span>= ৩৬</span></p><p class="ans">উত্তর <b>গ</b></p><p class="hint"><span class="nb">দ্রুত:</span> <span class="nw">৭২ = ১৮ × ৪</span>, তাই <span class="nw">√(১৮ × ১৮ × ৪) = ১৮ × ২ = ৩৬</span>।</p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">২৩</span><span>2, 3, 4 এবং 7 সংখ্যাগুলির গড় বিচ্যুতি কত?</span></p><p class="ex-tags"><span class="xt">৫০তম বিসিএস</span></p><ol class="ex-o"><li><span class="k">ক</span><span>0</span></li><li><span class="k">খ</span><span>2/3</span></li><li class="ok"><span class="k">গ</span><span>3/2</span></li><li><span class="k">ঘ</span><span>4</span></li></ol><div class="sol"><p class="work"><span>গড় = (2 + 3 + 4 + 7) ÷ 4 = 4</span><span>গড় থেকে দূরত্ব: 2, 1, 0, 3 (ঋণ চিহ্ন বাদ)</span><span>দূরত্বের সমষ্টি = 2 + 1 + 0 + 3 = 6</span><span>গড় বিচ্যুতি = 6 ÷ 4 = 3/2</span></p><p class="ans">উত্তর <b>গ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article></div>
+  </section>
+
+  <!-- ৯. অনুশীলনী -->
   <section class="sec" id="practice">
     <header class="sec-head">
-      <p class="eyebrow">অংশ ৫</p>
+      <p class="eyebrow">অংশ ৯</p>
       <h2>অনুশীলনী ও সমাধান</h2>
       <p class="sec-sub">প্রতিটি প্রশ্নের নিচে ধাপসহ সমাধান আছে। উপরের “অনুশীলন মোড” চালু করলে সমাধান লুকিয়ে যাবে — আগে নিজে করে তারপর মিলিয়ে নাও।</p>
     </header>
@@ -434,6 +679,45 @@ h3{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.35;ma
         </div>
         <button class="reveal" type="button">সমাধান দেখুন</button>
       </article>
+    </div>
+  </section>
+
+  <!-- ১০. ভুল এড়াও -->
+  <section class="sec" id="mistakes">
+    <header class="sec-head">
+      <p class="eyebrow">অংশ ১০</p>
+      <h2>ভুল এড়াও</h2>
+      <p class="sec-sub">পরীক্ষায় নম্বর কাটে এই জায়গাগুলোতেই।</p>
+    </header>
+    <div class="lists">
+      <div class="card list bad">
+        <h3>যে ভুলগুলো হয়</h3>
+        <ul>
+          <li>0-কে না গোনা: 0, 5, 7-এর গড় <span class="nw">12 ÷ 3 = 4</span>, 6 নয়</li>
+          <li>গড়ের জায়গায় সমষ্টি, বা মোট কয়টা সংখ্যা সেটা লিখে দেওয়া</li>
+          <li>1 থেকে 10-এর গড় 5 ধরা; আসলে <span class="nw">(1 + 10) ÷ 2 = 5.5</span></li>
+          <li>ব্যবধান সমান না হলেও <span class="nw">(প্রথম + শেষ) ÷ 2</span> করা</li>
+          <li>দুই গড় সরাসরি বিয়োগ করা: <span class="nw">30 − 25 = 5</span> তৃতীয় সংখ্যা নয়, আগে সমষ্টি চাই</li>
+          <li>একটি বাদ যাওয়ার পরেও আগের সংখ্যা দিয়ে গুণ: <span class="nw">11 × 7</span> নয়, <span class="nw">11 × 6</span></li>
+          <li>একজন বদলালে গড়ের তফাতটাই যোগ করা: <span class="nw">20 + 5</span> নয়, <span class="nw">20 + 5 × 3 = 35</span></li>
+          <li>“কালাম ও 4 পুত্র” দেখে 4 জন ধরা; আসলে 5 জন</li>
+          <li>দুই দলের গড়ের গড় নেওয়া: <span class="nw">(40 + 22) ÷ 2 = 31</span> নয়, <span class="nw">266 ÷ 8 = 33.25</span></li>
+          <li>গুণোত্তর গড়ে যোগ করে 2 দিয়ে ভাগ করা: 45 নয়, <span class="nw">√(18 × 72) = 36</span></li>
+          <li>গড় বিচ্যুতিতে শুধু গড় বের করে থেমে যাওয়া, বা চিহ্নসহ যোগ করে 0 পাওয়া</li>
+        </ul>
+      </div>
+      <div class="card list good">
+        <h3>যে অভ্যাসগুলো রাখবে</h3>
+        <ul>
+          <li>প্রশ্নে গড় দেখলেই পাশে সমষ্টি লেখো: <span class="nw">গড় × সংখ্যা</span></li>
+          <li>আগে গোনো মোট কয়টা সংখ্যা; 0 আর একাধিকবার থাকা সংখ্যাও গোনায় ধরো</li>
+          <li>একটি অজানা হলে বড় দলের গড় থেকে শুরু করো, তারপর <span class="nw">তফাত × ছোট দলের সংখ্যা</span> যোগ বা বিয়োগ</li>
+          <li>যারা দুই দলেই আছে, তাদের কেটে দাও</li>
+          <li>গড় বাড়ল না কমল দেখে আগে কিছু অপশন বাদ দাও</li>
+          <li>মিলিত গড় বড় দলের গড়ের কাছাকাছি আছে কি না দেখো</li>
+          <li>দাগানোর আগে দেখো কী চেয়েছে: গড়, সমষ্টি, না একটি সংখ্যা</li>
+        </ul>
+      </div>
     </div>
   </section>
 </div>

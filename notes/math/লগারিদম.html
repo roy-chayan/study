@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>লগারিদম</title>
-<meta name="description" content="সব সূত্র, কৌশল ও ৩৩টি সমাধান করা অনুশীলনী">
+<meta name="description" content="লগের ধারণা ও শর্ত, লগের মান, মূল থাকলে, x বের করা, সব সূত্র — ৩৬টি বিগত প্রশ্ন আর ৩৩টি অনুশীলনীর সমাধান">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600&display=swap">
@@ -157,6 +157,128 @@ h3{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.35;ma
   .choose>div+div{border-left:0;border-top:1px solid var(--line)}
 }
 @media (max-width:420px){.card:not(.choose){padding:16px}.f{padding:14px 16px}}
+/* Note tables and tags, as on the other maths notes */
+.ftags{margin-top:8px}
+.ftags .xt{margin:4px 6px 0 0}
+.tip .xt{margin-left:6px}
+.table-card{padding:16px 6px 6px}
+.pt{width:100%;border-collapse:collapse;font-size:15px}
+.pt th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:0 12px 10px;border-bottom:1px solid var(--line)}
+.pt td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.pt tr:last-child td{border-bottom:0}
+.pt b{color:var(--accent)}
+.nw{white-space:nowrap}
+.note a{color:var(--accent)}
+/* Past-question cards, as on the other maths notes */
+.xt{display:inline-block;font-family:var(--body);font-size:11.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);
+  border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px;white-space:nowrap;line-height:1.75;vertical-align:1px}
+#past .ex-q>span:last-child{font-size:16px}
+#past .sec-sub a{color:var(--accent)}
+.ex-tags{margin-top:-4px}
+.ex-tags .xt{margin:0 6px 0 0}
+.ex-o{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.ex-o li{display:flex;gap:8px;align-items:baseline}
+.ex-o .k{flex:none;width:1.3em;color:var(--muted);font-weight:600}
+.ex-o li.ok{color:var(--accent);font-weight:600}
+.practice .ex:not(.shown) .ex-o li.ok{color:inherit;font-weight:inherit}
+.hint{font-size:13.5px;color:var(--muted);margin-top:8px}
+.hint .nb{color:var(--gold);font-weight:600}
+#past sup,#past sub{font-size:.76em;line-height:0;position:relative;vertical-align:baseline;white-space:nowrap}
+#past sup{top:-.5em}
+#past sub{top:.3em}
+
+/* ধাপ-style shared styles (copied from জ্যামিতি ও বৃত্ত) */
+.sh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:34px 0 4px}
+.sh-n{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--card);
+  background:var(--gold);border-radius:999px;padding:1px 10px;line-height:1.7}
+.sh-sub{color:var(--muted);font-size:15px;margin:0 0 12px;max-width:66ch}
+.box{margin-top:10px;background:var(--paper);border-radius:8px;padding:10px 14px}
+.work small{font-family:var(--body);font-size:12.5px;color:var(--muted);margin-left:8px}
+.cue{font-size:14px;color:var(--muted);margin:-4px 0 10px}
+.cue b{color:var(--gold)}
+.kl{margin:0;padding-left:1.2em;display:grid;gap:8px;font-size:15px}
+.note+.note{margin-top:6px}
+.pt.kt td:first-child{white-space:normal;color:var(--ink)}
+@media (max-width:420px){.pt.kt th,.pt.kt td{padding-inline:7px}.pt.kt{font-size:14.5px}}
+.shape{display:inline-block;font-family:var(--math);font-size:12px;font-weight:700;color:var(--gold);
+  border:1px solid var(--gold);border-radius:4px;padding:0 5px;line-height:1.45;vertical-align:1px}
+.trap{background:var(--bad-soft);border-color:transparent;box-shadow:none;margin-top:14px}
+.trap h3{color:var(--bad)}
+.trap-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.trap-row>div{background:var(--card);border-radius:8px;padding:10px 14px}
+.trap-row .note{margin-top:4px}
+.trap-row .bad{background:none}
+.trap-row .bad::before{content:"✗ ";color:var(--bad);font-weight:700}
+.trap-row b{color:var(--bad)}
+.fig{margin:0;padding:14px 12px 12px}
+.fig svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.fig figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:6px}
+.fig .ln,.fig .tr{stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.fig .tr{stroke:var(--muted)}
+.fig .ac{fill:var(--accent);fill-opacity:.25;stroke:var(--accent);stroke-width:1.2}
+.fig .ob{fill:var(--gold);fill-opacity:.25;stroke:var(--gold);stroke-width:1.2}
+.fig .dot{fill:var(--ink)}
+.fig text{font-family:var(--math);font-size:15px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.fig text.lb{font-size:14px;font-weight:500;font-style:italic;fill:var(--muted)}
+.fig .rd{fill:var(--bad);fill-opacity:.22;stroke:var(--bad);stroke-width:1.2}
+.fig .mu{fill:var(--line);stroke:var(--muted);stroke-width:1}
+.fig .s-ac,.fig .s-ob,.fig .s-rd{fill:none;stroke-width:4;stroke-linecap:round}
+.fig .s-ac{stroke:var(--accent)}
+.fig .s-ob{stroke:var(--gold)}
+.fig .s-rd{stroke:var(--bad)}
+.fig .dash{stroke-dasharray:6 5}
+.fig text.v{font-size:12.5px;font-weight:600;fill:var(--muted)}
+.fig text.tx{font-family:var(--body);font-size:12.5px;font-weight:500;fill:var(--muted)}
+.fig.sm{padding:2px 0 8px}
+.fig.sm svg{max-width:260px}
+div.card.fig{padding:20px}
+.pt .xt{margin:3px 0 0 6px}
+.fig .cl{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round}
+.fig .cc{fill:none;stroke:var(--gold);stroke-width:2}
+.fig .rt{fill:none;stroke:var(--ink);stroke-width:1.2}
+.fig .cd{fill:var(--gold);stroke:var(--ink);stroke-width:1.2}
+.fig text.cn{fill:var(--gold);font-size:15px}
+.cgrid{align-items:stretch}
+.cgrid .fig h3{margin:0 0 6px}
+.cgrid .fig svg{max-width:300px}
+.fig .gd{stroke:var(--muted);stroke-width:.8;stroke-opacity:.6}
+.fig .pole{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.fig .gr{stroke:var(--muted);stroke-width:2}
+.fig .wt{stroke:var(--accent);stroke-width:2;stroke-dasharray:8 5}
+.fig .bt{fill:var(--muted)}
+.fig .tf{fill:var(--accent);fill-opacity:.14}
+.fig .tf2{fill:var(--gold);fill-opacity:.16}
+.fig .ic{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.fig .ed{stroke:var(--muted);stroke-width:1.4}
+.fig text.gt{fill:var(--gold);font-weight:600}
+.fig text.nm{font-family:var(--body);font-size:13.5px;font-weight:600;fill:var(--ink)}
+.fig text.el{font-family:var(--body);font-size:11.5px;font-weight:500;fill:var(--accent)}
+.fig figcaption .xt{margin-left:6px}
+.fig .lg{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round}
+.fig .lr{fill:none;stroke:var(--bad);stroke-width:2.4;stroke-linecap:round}
+.fig text.ta{fill:var(--accent);font-weight:600}
+.fig text.to{fill:var(--gold);font-weight:600}
+.fig text.tb{fill:var(--bad);font-weight:600}
+.fig .ax{stroke:var(--ink);stroke-width:1.3}
+.fig .ah{fill:var(--ink)}
+.fig .cv,.fig .cv2{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fig .cv2{stroke:var(--gold)}
+.fig .cv.wide{stroke-width:5;stroke-opacity:.55}
+.fig .adot{fill:var(--accent)}
+.fig .gdot{fill:var(--gold)}
+.fig .rdot{fill:var(--bad)}
+.fig text.eq{font-size:13px;font-weight:600}
+.fig text.q{font-size:17px;fill:var(--bad)}
+.pair+.table-card,.mgrid+.table-card,.trap+.table-card,.table-card+.table-card{margin-top:14px}
+.fig text.halo{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.fig .hd{fill:var(--card);stroke:var(--ink);stroke-width:3.2;stroke-linejoin:round}
+.fig .hf{fill:var(--card)}
+.fig .hd2{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.fig .tfr{fill:var(--bad);fill-opacity:.2}
+.m .pw,h3 .pw,.fig svg .pw{font-size:1.35em;line-height:0}
+.sec:not(#practice) sup{font-size:.76em;line-height:0;position:relative;vertical-align:baseline;top:-.5em;white-space:nowrap}
+.sec:not(#practice) sub{font-size:.76em;line-height:0;position:relative;vertical-align:baseline;top:.3em;bottom:auto;white-space:nowrap}
+.m .rt{font-family:var(--body)}
 </style>
 <!-- offline --><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#F5F8F4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0E1411" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="পড়াশোনা"><script src="../../offline.js" defer></script><script src="../../listen.js" defer></script><!-- /offline -->
 </head>
@@ -165,160 +287,185 @@ h3{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.35;ma
   <header class="top">
     <p class="kicker">NTRCA গণিত · নোট</p>
     <h1>লগারিদম</h1>
-    <p class="lede">লগের সংজ্ঞা থেকে শিকল সূত্র পর্যন্ত — সব সূত্র, কোন প্রশ্নে কোন কৌশল, ৩৩টি সমাধান করা অনুশীলনী আর পরীক্ষায় যেসব ভুল হয়।</p>
-    <p class="meta"><span>সূত্র <b>৮</b></span><span>কৌশল <b>৪</b></span><span>অনুশীলনী <b>৩৩</b></span><span>বিষয় <b>গণিত</b></span></p>
+    <p class="lede">শিক্ষক নিবন্ধনের ৩৩টি প্রশ্নপত্রের ৩২টিতেই লগ থেকে প্রশ্ন এসেছে; সবচেয়ে বেশি √-ওয়ালা লগ আর x বের করা। প্রতিটি নিয়মের পাশে সবুজ ট্যাগ মানে সেখান থেকে বিগত শিক্ষক নিবন্ধন বা বিসিএসে প্রশ্ন এসেছে; শেষে সেই প্রশ্নগুলো সমাধানসহ, তারপর ৩৩টি অনুশীলনী।</p>
+    <p class="meta"><span>অংশ <b>৫</b></span><span>বিগত প্রশ্ন <b>৩৬</b></span><span>অনুশীলনী <b>৩৩</b></span><span>বিষয় <b>গণিত</b></span></p>
   </header>
 
   <nav class="bar" aria-label="অংশ"><div class="bar-row"><!-- home-link --><style>.home-link{display:inline-flex;align-items:center;gap:6px;padding:5px 14px 5px 11px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;text-decoration:none;color:var(--accent,#14624A);background:var(--accent-soft,#E4EFE7);border:1px solid var(--accent,#14624A);border-color:color-mix(in srgb,var(--accent,#14624A) 35%,transparent);transition:background .15s,color .15s}.home-link:hover{background:var(--accent,#14624A);color:var(--card,#fff);border-color:var(--accent,#14624A)}.home-link:focus-visible{outline:2px solid var(--accent,#14624A);outline-offset:2px}.home-link svg{width:15px;height:15px;flex:none}.home-sep{width:1px;height:22px;background:var(--line,#D9E3DB);margin-inline:2px}</style><a class="home-link" href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>হোম</span></a><span class="home-sep" aria-hidden="true"></span><!-- /home-link -->
       <div class="bar-scroll">
-        <a class="chip" href="#concept">ধারণা</a>
+        <a class="chip" href="#concept">ধারণা ও শর্ত</a>
+        <a class="chip" href="#value">লগের মান</a>
+        <a class="chip" href="#surd">মূল থাকলে</a>
+        <a class="chip" href="#findx">x বের করা</a>
         <a class="chip" href="#formulas">সূত্র</a>
-        <a class="chip" href="#methods">কৌশল</a>
+        <a class="chip" href="#past">বিগত প্রশ্ন <span class="chip-n">৩৬</span></a>
         <a class="chip" href="#practice">অনুশীলনী <span class="chip-n">৩৩</span></a>
         <a class="chip" href="#mistakes">ভুল এড়াও</a>
       </div>
       <button class="mode" id="mode" type="button" aria-pressed="false">অনুশীলন মোড</button>
     </div></nav>
 
-  <!-- ১. মূল ধারণা -->
+  <!-- নোট: ১–৫ -->
   <section class="sec" id="concept">
     <header class="sec-head">
       <p class="eyebrow">অংশ ১</p>
-      <h2>মূল ধারণা</h2>
-      <p class="sec-sub">লগ হলো ঘাতের উল্টো প্রশ্ন: “ভিত্তির কত ঘাত দিলে সংখ্যাটি হয়?”</p>
+      <h2>লগ কী, আর কখন থাকে</h2>
+      <p class="sec-sub">লগ আসলে একটা প্রশ্ন: ভিত্তিকে কত ঘাত দিলে সংখ্যাটা হয়?</p>
     </header>
     <div class="card hero">
-      <p class="hero-f m">a<sup>x</sup> = N<span class="if">হলে</span>x = log<sub>a</sub> N</p>
-      <ul class="legend">
-        <li><b class="m">a</b>ভিত্তি</li>
-        <li><b class="m">N</b>সংখ্যা</li>
-        <li><b class="m">x</b>ঘাত</li>
-      </ul>
-      <p class="hero-ex">উদাহরণ: <span class="m">2<sup>3</sup> = 8</span> হলে <span class="m">log<sub>2</sub> 8 = 3</span></p>
+      <p class="hero-f m">a<sup>x</sup> = N <span class="if">হলে</span> x = <span class="nw">log<sub>a</sub> N</span></p>
+      <ul class="legend"><li><b class="m">a</b>ভিত্তি</li><li><b class="m">N</b>সংখ্যা</li><li><b class="m">x</b>ঘাত, এটাই লগের মান</li></ul>
+      <p class="hero-ex"><span class="nw">2<sup>3</sup> = 8</span>, তাই <span class="nw">log<sub>2</sub> 8</span> = 3। শিক্ষক নিবন্ধনের ৩৩টি প্রশ্নপত্রের ৩২টিতেই লগ থেকে প্রশ্ন এসেছে, তাই এই পাতাটা ছাড়া যাবে না।</p>
     </div>
-    <div class="pair">
-      <div class="card">
-        <h3>শর্ত</h3>
-        <p class="m big">a &gt; 0, &nbsp;a ≠ 1, &nbsp;N &gt; 0</p>
-        <p class="note">ঋণাত্মক সংখ্যা বা শূন্যের লগ হয় না।</p>
-      </div>
-      <div class="card">
-        <h3>বিশেষ মান</h3>
-        <p class="m big">log<sub>a</sub> a = 1</p>
-        <p class="m big">log<sub>a</sub> 1 = 0</p>
-      </div>
-    </div>
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>লগকে ঘাতে ফেরাও</span></h3>
+    <p class="sh-sub">সব লগের প্রশ্নের প্রথম কাজ এটাই। একটা চক্কর মনে রাখলেই হয়।</p>
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 340 196" style="max-width:340px" role="img" aria-label="log, ভিত্তি 2, সংখ্যা 8, মান 3: 2 থেকে শুরু করে 3-এ যাও, সেখান থেকে 8-এ। 2-এর ঘাত 3 হলো 8"><text x="78" y="100" style="font-size:30px">log</text><text class="ta" x="113" y="113" style="font-size:22px">2</text><text x="150" y="100" style="font-size:30px">8</text><text x="195" y="100" style="font-size:30px">=</text><text class="to" x="242" y="100" style="font-size:30px">3</text><path class="cv" d="M113,130 C116,166 238,166 242,130"/><path class="adot" d="M242.5,121 l-6.5,11 h12 z"/><path class="cv2" d="M242,76 C238,40 154,40 150.5,70"/><path class="gdot" d="M150,80 l-6,-11 h12 z"/><text class="nm" x="178" y="178">১. 2-কে ঘাত 3 দাও</text><text class="nm" x="196" y="26">২. পাবে 8</text></svg><figcaption>নিচের ছোট সংখ্যা থেকে শুরু, ডানে গিয়ে আবার মাঝে।</figcaption></figure><div class="card"><h3>চক্করটা পড়ো</h3><ol class="steps"><li>শুরু ভিত্তি 2 থেকে।</li><li>= এর ওপারের 3 হলো ঘাত।</li><li>মাঝের 8 হলো ফল।</li></ol><p class="work m box"><span><span class="nw">log<sub>2</sub> 8</span> = 3</span><span>2<sup>3</sup> = 8</span></p><p class="tip"><b>মনে রাখো:</b> ভিত্তি দুই জায়গাতেই নিচে থাকে। লগে 2 নিচে লেখা, ঘাতেও 2 নিচে।</p><p class="note"><span class="nw">a<sup>x</sup> = n</span> থেকে লগে লেখার প্রশ্নগুলো আছে <a href="সূচক ও করণী.html#log">সূচক ও করণী</a> নোটে।</p></div></div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>তিনটা তৈরি মান</span></h3>
+    <p class="sh-sub">এগুলো মুখস্থ করতে হয় না, প্রশ্নটা মনে মনে করলেই উত্তর বেরোয়।</p>
+<div class="card table-card"><table class="pt kt"><thead><tr><th>লগ</th><th>প্রশ্নটা</th><th>মান</th></tr></thead><tbody><tr><td><span class="nw">log<sub>a</sub> a</span></td><td><span class="nw">a-কে কত ঘাত</span> <span class="nw">দিলে a?</span></td><td><b><span class="nw">1</span></b></td></tr><tr><td><span class="nw">log<sub>a</sub> 1</span></td><td><span class="nw">a-কে কত ঘাত</span> <span class="nw">দিলে 1?</span></td><td><b><span class="nw">0</span></b></td></tr><tr><td><span class="nw">log<sub>a</sub> a<sup>n</sup></span></td><td><span class="nw">a-কে কত ঘাত</span> <span class="nw">দিলে a<sup>n</sup>?</span></td><td><b><span class="nw">n</span></b></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">শেষেরটা সবচেয়ে কাজের। সংখ্যাকে ভিত্তির ঘাতে লিখতে পারলেই লগ শেষ।</p></div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>লগ কখন থাকে</span></h3>
+    <p class="sh-sub">ভিত্তি ধনাত্মক আর 1 নয়, সংখ্যাও ধনাত্মক।</p>
+    <div class="pair"><div class="card"><h3>ভিত্তির শর্ত</h3><p class="cue">কোন শর্তে <span class="nw">log<sub>a</sub> a</span> = 1?</p><ol class="steps"><li>ভিত্তি 1 হলে চলে না: 1-এর যেকোনো ঘাত 1, অন্য কিছু কখনো হয় না।</li><li>ভিত্তি ঋণাত্মক বা 0 হলেও চলে না: √(−2)-এর মতো জিনিস এসে পড়ে।</li><li>দুটো শর্তই একসঙ্গে লাগে।</li></ol><p class="work m box"><span>a &gt; 0, a ≠ 1</span></p><p class="ftags"><span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৭তম নিবন্ধন</span></p></div><div class="card"><h3>সংখ্যার শর্ত</h3><p class="cue">ln x/(x − 1) থাকতে কী শর্ত লাগে?</p><ol class="steps"><li>ধনাত্মক ভিত্তির ঘাত সব সময় ধনাত্মক। তাই 0 বা ঋণাত্মক সংখ্যার লগ নেই: x &gt; 0।</li><li>হর 0 হতে পারে না: x ≠ 1।</li></ol><p class="work m box"><span>x &gt; 0 এবং x ≠ 1</span></p><p class="note">দুটোই মানতে হবে, তাই “এবং”। “অথবা” নয়।</p><p class="ftags"><span class="xt">১৬তম নিবন্ধন</span></p></div></div>
+<div class="card trap" style="margin-top:14px"><h3>ফাঁদ: শর্তের প্রশ্নে</h3><div class="trap-row"><div><p class="m bad">a ≠ 1</p><p class="note">একা যথেষ্ট নয়। a = −2 হলেও এটা মানে, কিন্তু ভিত্তি হয় না। একইভাবে একা a &gt; 0-ও অপশনে ছিল।<span class="xt">১৪তম নিবন্ধন</span></p></div><div><p class="m bad">a &gt; 1, a ≠ 0</p><p class="note">বেশি কড়া। a = 1/2 ভিত্তি হতে পারে, অথচ এখানে বাদ পড়ে।<span class="xt">১৭তম নিবন্ধন</span></p></div><div><p class="m bad">x ≥ 0 এবং x ≠ 1</p><p class="note">x = 0 ঢুকে পড়েছে। 0-র লগ নেই।<span class="xt">১৬তম নিবন্ধন</span></p></div><div><p class="m bad">x &gt; 0 অথবা x ≠ 1</p><p class="note">“অথবা” হলে x = 1-ও চলে, কারণ 1 &gt; 0। তখন হর 0।<span class="xt">১৬তম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
   </section>
 
-  <!-- ২. সূত্র -->
-  <section class="sec" id="formulas">
+  <section class="sec" id="value">
     <header class="sec-head">
       <p class="eyebrow">অংশ ২</p>
-      <h2>সব সূত্র</h2>
-      <p class="sec-sub">প্রথম তিনটি সূত্রে সব লগের ভিত্তি একই থাকতে হবে।</p>
+      <h2>লগের মান</h2>
+      <p class="sec-sub">সংখ্যাটাকে ভিত্তির ঘাতে লেখো, ঘাতটাই উত্তর।</p>
     </header>
-    <div class="fgrid">
-      <div class="card f">
-        <p class="f-tag">গুণ → যোগ</p>
-        <p class="f-eq m">log (m × n) = log m + log n</p>
-      </div>
-      <div class="card f">
-        <p class="f-tag">ভাগ → বিয়োগ</p>
-        <p class="f-eq m">log (m ÷ n) = log m − log n</p>
-      </div>
-      <div class="card f">
-        <p class="f-tag">ঘাত → গুণ</p>
-        <p class="f-eq m">log (m<sup>n</sup>) = n × log m</p>
-      </div>
-      <div class="card f">
-        <p class="f-tag">ভিত্তি পরিবর্তন</p>
-        <p class="f-eq m">log<sub>a</sub> b = <span class="frac"><span>log<sub>c</sub> b</span><span>log<sub>c</sub> a</span></span></p>
-        <p class="tip"><b>মনে রাখো:</b> সংখ্যা উপরে, ভিত্তি নিচে, নতুন ভিত্তি (c) দুটোতেই বসে।</p>
-      </div>
-      <div class="card f">
-        <p class="f-tag">উল্টো রূপ</p>
-        <p class="f-eq m">log<sub>a</sub> b × log<sub>b</sub> a = 1</p>
-        <p class="f-note">অর্থাৎ <span class="m">log<sub>a</sub> b = 1 ÷ log<sub>b</sub> a</span></p>
-      </div>
-      <div class="card f">
-        <p class="f-tag">শিকল সূত্র</p>
-        <p class="f-eq m">log<sub>a</sub> b × log<sub>b</sub> c = log<sub>a</sub> c</p>
-        <p class="f-note">মাঝের b কেটে যায়।</p>
-      </div>
+    <div class="card hero">
+      <p class="hero-f m"><span class="nw">log<sub>a</sub> a<sup>n</sup></span> = n</p>
+      <p class="hero-ex">ভিত্তি আর ভেতরের ভিত্তি মিলে গেলে লগ উধাও, থাকে শুধু ঘাত। সরাসরি মান চেয়েছে ৩৩টি নিবন্ধন প্রশ্নপত্রের ৮টিতে।</p>
     </div>
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>সংখ্যাকে ভিত্তির ঘাতে লেখো</span></h3>
+    <p class="sh-sub">ভিত্তিটা দেখো, তারপর সংখ্যাটা ওই ভিত্তির কত ঘাত গোনো।</p>
+    <div class="pair"><div class="card"><h3>কথায় লেখা থাকলে</h3><p class="cue">32 এর 2 ভিত্তিক লগারিদম কত?</p><ol class="steps"><li>“ভিত্তিক” শব্দের ঠিক আগের সংখ্যাটা ভিত্তি, এখানে 2।</li><li>32 হলো সংখ্যা। মানে <span class="nw">log<sub>2</sub> 32</span>।</li><li>2-কে গুণ করে যাও: 2, 4, 8, 16, 32। পাঁচবার।</li></ol><p class="work m box"><span>32 = 2<sup>5</sup>, তাই 5</span></p><p class="ftags"><span class="xt">১২তম নিবন্ধন</span><span class="xt">১৫তম নিবন্ধন</span></p></div><div class="card table-card"><table class="pt kt"><thead><tr><th>প্রশ্ন</th><th>ঘাতে লেখো</th><th>মান</th></tr></thead><tbody><tr><td><span class="nw">log<sub>2</sub> 8</span><span class="xt">১৪তম নিবন্ধন</span></td><td><span class="nw">8 = 2<sup>3</sup></span></td><td><b><span class="nw">3</span></b></td></tr><tr><td><span class="nw">log<sub>3</sub> 27</span><span class="xt">৯ম নিবন্ধন</span></td><td><span class="nw">27 = 3<sup>3</sup></span></td><td><b><span class="nw">3</span></b></td></tr><tr><td><span class="nw">log<sub>2</sub> 32</span><span class="xt">১২তম নিবন্ধন</span><span class="xt">১৫তম নিবন্ধন</span></td><td><span class="nw">32 = 2<sup>5</sup></span></td><td><b><span class="nw">5</span></b></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">2-এর ঘাত মনে রাখার কৌশল: 64-এর শুরুতে 6, তাই 2<sup>6</sup>। বাকিগুলো এর আগে-পরে।</p></div>
+</div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>সংখ্যা 1-এর কম হলে মাইনাস</span></h3>
+    <p class="sh-sub">ভগ্নাংশ বা দশমিক দেখলেই উত্তরে মাইনাস আসবে। আগে চিহ্নটা ঠিক করে নাও।</p>
+    <div class="pair"><div class="card"><h3>1/ থাকলে</h3><p class="cue"><span class="nw">log<sub>2</sub> (1/32)</span> = কত?</p><ol class="steps"><li>আগে 1/ ভুলে যাও: <span class="nw">log<sub>2</sub> 32</span> = 5।</li><li>1/ মানে উল্টানো, তাই ঘাতে মাইনাস: 1/32 = 2<sup>−5</sup>।</li></ol><p class="work m box"><span>−5</span></p><p class="note">একইভাবে 64 = 2<sup>6</sup>, তাই <span class="nw">log<sub>2</sub> (1/64)</span> = −6।</p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span><span class="xt">১৩তম নিবন্ধন</span></p></div><div class="card"><h3>দশমিক থাকলে</h3><p class="cue"><span class="nw">log<sub>10</sub> (0.001)</span> = কত?</p><ol class="steps"><li>0.001 = 1/1000 = 10<sup>−3</sup>।</li><li>ভিত্তি 10, ঘাত −3।</li></ol><p class="work m box"><span>−3</span></p><p class="tip"><b>শর্টকাট:</b> দশমিকের পরে কয় ঘর গোনো, সামনে মাইনাস দাও। 0.001-এ তিন ঘর।</p><p class="ftags"><span class="xt">১৬তম নিবন্ধন</span></p></div></div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>সংখ্যা ভিত্তির পুরো ঘাত না হলে</span></h3>
+    <p class="sh-sub">তখন উত্তর ভগ্নাংশ। দুটোকেই একই ছোট সংখ্যার ঘাতে লেখো।</p>
+    <div class="pair"><div class="card"><h3>নিয়মে করা</h3><p class="cue"><span class="nw">log<sub>4</sub> 2</span> = কত?</p><ol class="steps"><li>মানটা x ধরো: 4<sup>x</sup> = 2।</li><li>দুই পাশ 2-এর ঘাতে: 2<sup>2x</sup> = 2<sup>1</sup>।</li><li>2x = 1।</li></ol><p class="work m box"><span>x = 1/2</span></p><p class="note">যাচাই: 4<sup>1/2</sup> = √4 = 2 ✓</p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span></p></div><div class="card"><h3>শর্টকাট: ভিত্তি নিচে</h3><ol class="steps"><li>সংখ্যার ঘাত ওপরে লেখো।</li><li>ভিত্তির ঘাত নিচে লেখো।</li></ol><p class="work m box"><span><span class="nw">log<sub>4</sub> 2</span>: 2<sup>1</sup> আর 2<sup>2</sup>, তাই 1/2</span><span><span class="nw">log<sub>9</sub> 27</span>: 3<sup>3</sup> আর 3<sup>2</sup>, তাই 3/2</span><span><span class="nw">log<sub>8</sub> 16</span>: 2<sup>4</sup> আর 2<sup>3</sup>, তাই 4/3</span></p><p class="tip"><b>মনে রাখো:</b> লগে ভিত্তি নিচে লেখা থাকে, ভাগেও নিচে বসে।</p><p class="note">সংখ্যা ভিত্তির চেয়ে ছোট হলে উত্তর 1-এর কম, বড় হলে 1-এর বেশি।</p></div></div>
+<div class="card trap" style="margin-top:14px"><h3>ফাঁদ: লগের মানে</h3><div class="trap-row"><div><p class="m bad">9</p><p class="note"><span class="nw">log<sub>3</sub> 27</span>: সোজা <span class="nw">27 ÷ 3</span> করা হয়েছে। <span class="nw">log<sub>2</sub> 8-এর</span> বেলায় একই ভুলে 4 আসে, সেটাও অপশনে ছিল।<span class="xt">৯ম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span></p></div><div><p class="m bad">6</p><p class="note"><span class="nw">log<sub>2</sub> (1/64)</span>: মাইনাস বাদ পড়েছে। <span class="nw">log<sub>10</sub> (0.001)</span>-এ একইভাবে 3 ছিল।<span class="xt">১৩তম নিবন্ধন</span><span class="xt">১৬তম নিবন্ধন</span></p></div><div><p class="m bad">−1/5</p><p class="note"><span class="nw">log<sub>2</sub> (1/32)</span>: ভেতরে ভগ্নাংশ দেখে উত্তরও ভগ্নাংশ করা হয়েছে। ঘাত পুরো −5।<span class="xt">১০ম নিবন্ধন</span></p></div><div><p class="m bad">2</p><p class="note"><span class="nw">log<sub>4</sub> 2</span>: ভিত্তি আর সংখ্যা উল্টে <span class="nw">log<sub>2</sub> 4</span> বের করা হয়েছে।<span class="xt">১০ম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
   </section>
 
-  <!-- ৩. কৌশল -->
-  <section class="sec" id="methods">
+  <section class="sec" id="surd">
     <header class="sec-head">
       <p class="eyebrow">অংশ ৩</p>
-      <h2>কৌশল</h2>
-      <p class="sec-sub">কোন ধরনের প্রশ্নে কোন পথে এগোতে হবে।</p>
+      <h2>মূল থাকলে</h2>
+      <p class="sec-sub">√ হয় ভিত্তিতে থাকে, নয় সংখ্যায়। দুটোর কৌশল আলাদা।</p>
     </header>
-    <h3>কখন কোন পদ্ধতি?</h3>
-    <div class="card choose">
-      <div>
-        <p class="choose-h">x পদ্ধতি</p>
-        <p>সংখ্যা ও ভিত্তি একই মৌলিক সংখ্যার ঘাত হলে — যেমন ৪ ও ৮, ৯ ও ২৭, ২৫ ও ১২৫।</p>
-      </div>
-      <div>
-        <p class="choose-h">সূত্র পদ্ধতি</p>
-        <p>লগের গুণফল থাকলে (শিকল মেলে কিনা দেখো), বা সংখ্যা ও ভিত্তি ঘাতের সম্পর্কে না থাকলে।</p>
-      </div>
+    <div class="card hero">
+      <p class="hero-f m">√a = a<sup>1/2</sup>, <span class="rt">∛</span>a = a<sup>1/3</sup></p>
+      <p class="hero-ex">লগের সবচেয়ে বেশি প্রশ্ন এই অংশ থেকে: ৩৩টি নিবন্ধন প্রশ্নপত্রের ১৪টিতে এসেছে।</p>
     </div>
-    <div class="mgrid">
-      <article class="card method">
-        <h3>লগ থেকে ঘাতে ফেরা</h3>
-        <p class="m big">log<sub>a</sub> x = n হলে x = a<sup>n</sup></p>
-        <p class="tip"><b>মনে রাখো:</b> ভিত্তি সবসময় ভিত্তিই থাকে, লগের মান হলো ঘাত।</p>
-        <p class="work m">
-          <span>log<sub>3</sub> x = 4</span>
-          <span>x = 3<sup>4</sup> = 81<em class="warn">4<sup>2</sup> নয়!</em></span>
-        </p>
-      </article>
-      <article class="card method">
-        <h3>x পদ্ধতি: ভগ্নাংশ উত্তর</h3>
-        <ol class="steps">
-          <li>লগটিকে x ধরে ঘাতের রূপে লেখো।</li>
-          <li>দুই পাশকে একই ভিত্তির ঘাতে লেখো।</li>
-          <li>উত্তর = সংখ্যার ঘাত ÷ ভিত্তির ঘাত।</li>
-        </ol>
-        <p class="work m">
-          <span>log<sub>9</sub> 3 = x → 9<sup>x</sup> = 3</span>
-          <span>(3<sup>2</sup>)<sup>x</sup> = 3<sup>1</sup> → 2x = 1</span>
-          <span>x = 1/2</span>
-        </p>
-        <p class="note">সংখ্যা ভিত্তির চেয়ে ছোট হলে উত্তর ১-এর চেয়ে ছোট (ভগ্নাংশ) হয়। যেমন <span class="m">log<sub>8</sub> 2 = 1/3</span>, কারণ <span class="m">8<sup>1/3</sup> = 2</span>।</p>
-      </article>
-      <article class="card method">
-        <h3>সহগ থাকলে</h3>
-        <ol class="steps">
-          <li>লগের সামনে সংখ্যা থাকলে আগে সেটাকে ঘাত বানিয়ে ভেতরে ঢোকাও।</li>
-          <li>তারপর যোগ হলে গুণ, বিয়োগ হলে ভাগ করে একটি লগে আনো।</li>
-        </ol>
-        <p class="work m">
-          <span>2 log<sub>3</sub> 6 − log<sub>3</sub> 4</span>
-          <span>= log<sub>3</sub> 36 − log<sub>3</sub> 4</span>
-          <span>= log<sub>3</sub> (36 ÷ 4)</span>
-          <span>= log<sub>3</sub> 9 = 2</span>
-        </p>
-      </article>
-      <article class="card method">
-        <h3>শিকল মেলানো</h3>
-        <p>লগের গুণফল দেখলে সরাসরি হিসাব না করে আগে শিকল মেলাও — মাঝের সংখ্যাগুলো কেটে গিয়ে একটি লগ থাকে।</p>
-        <p class="work m">
-          <span>log<sub>2</sub> 3 × log<sub>3</sub> 4 × log<sub>4</sub> 8</span>
-          <span>= log<sub>2</sub> 8 = 3</span>
-        </p>
-        <p class="note">এখানে ৩ ও ৪ কেটে যায়।</p>
-      </article>
-    </div>
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>ভিত্তিতে √ থাকলে দ্বিগুণ</span></h3>
+    <p class="sh-sub">একটা 2 বানাতে দুটো √2 লাগে। তাই ঘাত দ্বিগুণ হয়ে যায়।</p>
+    <div class="pair"><div class="card"><h3>কেন দ্বিগুণ</h3><p class="cue"><span class="nw">log<sub>√2</sub> 16</span> = কত?</p><ol class="steps"><li>16 = 2<sup>4</sup>, মানে চারটা 2-এর গুণ।</li><li>প্রতিটা 2 হলো <span class="nw">√2 × √2</span>।</li><li>তাই √2 লাগে মোট 4 × 2 = 8টা।</li></ol><p class="work m box"><span>8</span></p><p class="ftags"><span class="xt">৮ম নিবন্ধন</span><span class="xt">১৬তম নিবন্ধন</span></p></div><div class="card"><h3>শর্টকাট</h3><p class="cue"><span class="nw">log<sub>√3</sub> 81</span> = কত?</p><ol class="steps"><li>√ ভুলে গিয়ে লগ নাও: <span class="nw">log<sub>3</sub> 81</span> = 4।</li><li>দ্বিগুণ করো।</li></ol><p class="work m box"><span>4 × 2 = 8</span></p><p class="tip"><b>মনে রাখো:</b> ভিত্তিতে √ মানে উত্তর দ্বিগুণ।</p><p class="ftags"><span class="xt">১১তম নিবন্ধন</span></p></div></div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>ভিত্তি 2√5 হলে আগে বর্গ করো</span></h3>
+    <p class="sh-sub">√-ওয়ালা ভিত্তিকে বর্গ করলে √ চলে যায়, একটা পুরো সংখ্যা পাওয়া যায়।</p>
+    <div class="pair"><div class="card"><h3>সংখ্যা 400</h3><p class="cue"><span class="nw">log<sub>2√5</sub> 400</span> = কত?</p><ol class="steps"><li>ভিত্তির বর্গ: (2√5)<sup>2</sup> = <span class="nw">4 × 5 = 20</span>।</li><li>400 = 20<sup>2</sup>, মানে আবার বর্গ।</li><li>বর্গের বর্গ মানে ঘাত 4।</li></ol><p class="work m box"><span>4</span></p><p class="note">তিনবার এসেছে, সংখ্যা হুবহু এক।</p><p class="ftags"><span class="xt">৮ম নিবন্ধন</span><span class="xt">৯ম নিবন্ধন</span><span class="xt">১৭তম নিবন্ধন</span></p></div><div class="card"><h3>সংখ্যা 20</h3><p class="cue"><span class="nw">log<sub>2√5</sub> 20</span> = কত?</p><ol class="steps"><li>ভিত্তির বর্গ: (2√5)<sup>2</sup> = 20।</li><li>একবার বর্গ করেই 20 হয়ে গেল।</li></ol><p class="work m box"><span>2</span></p><p class="tip"><b>শর্টকাট:</b> ভিত্তি 2√5 দেখলে মনে করো 20। তারপর দেখো সংখ্যাটা 20-এর কত ঘাত, সেটার দ্বিগুণ।</p><p class="ftags"><span class="xt">১৩তম নিবন্ধন</span></p></div></div>
+<div class="card trap" style="margin-top:14px"><h3>ফাঁদ: ভিত্তির √-এ</h3><div class="trap-row"><div><p class="m bad">4</p><p class="note"><span class="nw">log<sub>√2</sub> 16</span>: √ চোখে পড়েনি, <span class="nw">log<sub>2</sub> 16</span> বের করা হয়েছে। <span class="nw">log<sub>√3</sub> 81-তেও</span> 4 অপশনে ছিল।<span class="xt">৮ম নিবন্ধন</span><span class="xt">১৬তম নিবন্ধন</span><span class="xt">১১তম নিবন্ধন</span></p></div><div><p class="m bad">2</p><p class="note"><span class="nw">log<sub>2√5</sub> 400</span>: 400 = 20<sup>2</sup> দেখে থামা। 20 নিজেই ভিত্তির বর্গ, তাই দ্বিগুণ।<span class="xt">১৭তম নিবন্ধন</span></p></div></div><p class="note">দুটোই আসল অপশন।</p></div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>সংখ্যায় √ থাকলে টুকরো করো</span></h3>
+    <p class="sh-sub">প্রতিটা টুকরোর ঘাত লেখো, তারপর যোগ। গুণফলের ঘাত যোগ হয়।</p>
+    <div class="pair"><div class="card"><h3>5√5</h3><p class="cue">5√5 এর 5 ভিত্তিক লগ কত?</p><ol class="steps"><li>5 মানে 5<sup>1</sup>, √5 মানে 5<sup>1/2</sup>।</li><li>গুণ, তাই ঘাত যোগ: 1 + 1/2।</li></ol><p class="work m box"><span>3/2</span></p><p class="tip"><b>শর্টকাট:</b> ভিত্তি a, সংখ্যা a√a হলে উত্তর সব সময় 3/2। 5√5 আর 3√3 দুটোই এসেছে।</p><p class="ftags"><span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৫তম নিবন্ধন</span></p></div><div class="card"><h3>দুটো মূলের গুণ</h3><p class="cue"><span class="nw">log<sub>5</sub> (√5 · ∛5)</span> = কত?</p><ol class="steps"><li>√5-এর ঘাত 1/2, ∛5-এর ঘাত 1/3।</li><li>যোগ: 3/6 + 2/6।</li></ol><p class="work m box"><span>5/6</span></p><p class="note">মূলের ভেতর মূল হলে ঘাত গুণ হতো। এখানে পাশাপাশি গুণ, তাই যোগ।</p><p class="ftags"><span class="xt">১০ম নিবন্ধন</span><span class="xt">১৩তম নিবন্ধন</span></p></div></div>
+<div class="card table-card"><table class="pt kt"><thead><tr><th>সংখ্যা</th><th>টুকরোর ঘাত</th><th>লগ</th></tr></thead><tbody><tr><td><span class="nw">∛5</span><span class="xt">৯ম নিবন্ধন</span></td><td><span class="nw">1/3</span></td><td><b><span class="nw">1/3</span></b></td></tr><tr><td><span class="nw">5√5</span><span class="xt">১৪তম নিবন্ধন</span></td><td><span class="nw">1 + 1/2</span></td><td><b><span class="nw">3/2</span></b></td></tr><tr><td><span class="nw">3√3</span><span class="xt">১৫তম নিবন্ধন</span></td><td><span class="nw">1 + 1/2</span></td><td><b><span class="nw">3/2</span></b></td></tr><tr><td><span class="nw">25√5</span><span class="xt">১৪তম নিবন্ধন</span></td><td><span class="nw">2 + 1/2</span></td><td><b><span class="nw">5/2</span></b></td></tr><tr><td><span class="nw">√5 · ∛5</span><span class="xt">১০ম নিবন্ধন</span><span class="xt">১৩তম নিবন্ধন</span></td><td><span class="nw">1/2 + 1/3</span></td><td><b><span class="nw">5/6</span></b></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">3√3-এ ভিত্তি 3, বাকিগুলোয় 5। 25 = 5<sup>2</sup>, তাই তার ঘাত 2।</p></div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৪</span> <span>দুটো লগের যোগ</span></h3>
+    <p class="sh-sub">আলাদা আলাদা বের করে যোগ করো। ভিত্তি আলাদা, তাই এক লগে আনা যায় না।</p>
+    <div class="pair"><div class="card"><h3>√3 আর 4</h3><p class="cue"><span class="nw">log<sub>√3</sub> 3</span> + <span class="nw">log<sub>4</sub> 2</span> = কত?</p><ol class="steps"><li>√3-কে বর্গ করলে 3, তাই প্রথমটা 2।</li><li>4-এর বর্গমূল 2, তাই দ্বিতীয়টা 1/2।</li></ol><p class="work m box"><span>2 + 1/2 = 5/2</span></p><p class="ftags"><span class="xt">১৭তম নিবন্ধন</span></p></div><div class="card"><h3>49 আর √7</h3><p class="cue"><span class="nw">log<sub>49</sub> 7</span> + <span class="nw">log<sub>√7</sub> 7</span> = কত?</p><ol class="steps"><li>49-এর বর্গমূল 7, তাই প্রথমটা 1/2।</li><li>√7-কে বর্গ করলে 7, তাই দ্বিতীয়টা 2।</li></ol><p class="work m box"><span>1/2 + 2 = 5/2</span></p><p class="tip"><b>মনে রাখো:</b> ভিত্তি সংখ্যাটার বর্গমূল হলে 2, বর্গ হলে 1/2। দুই প্রশ্নেই একটা করে আছে, তাই উত্তর একই।</p><p class="ftags"><span class="xt">১৮তম নিবন্ধন</span></p></div></div>
+<div class="card trap" style="margin-top:14px"><h3>ফাঁদ: সংখ্যার √-এ</h3><div class="trap-row"><div><p class="m bad">2/3</p><p class="note">5√5 আর 3√3: 3/2 উল্টে গেছে। সংখ্যা ভিত্তির চেয়ে বড়, তাই উত্তর 1-এর বেশি হবে।<span class="xt">১৪তম নিবন্ধন</span><span class="xt">১৫তম নিবন্ধন</span></p></div><div><p class="m bad">1/2</p><p class="note">25√5: শুধু √5 ধরা হয়েছে, 25-এর 2 বাদ। <span class="nw">log<sub>5</sub> ∛5-এও</span> 1/2 ছিল, সেখানে ∛-কে √ ধরা হয়েছে।<span class="xt">১৪তম নিবন্ধন</span><span class="xt">৯ম নিবন্ধন</span></p></div><div><p class="m bad">1/6</p><p class="note">√5 · ∛5: ঘাত যোগ না করে গুণ করা হয়েছে।<span class="xt">১০ম নিবন্ধন</span></p></div><div><p class="m bad">1</p><p class="note"><span class="nw">log<sub>49</sub> 7</span> + <span class="nw">log<sub>√7</sub> 7</span>: 1/2 আর 2 যোগের বদলে গুণ করা হয়েছে।<span class="xt">১৮তম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
   </section>
 
-  <!-- ৪. অনুশীলনী -->
-  <section class="sec" id="practice">
+  <section class="sec" id="findx">
     <header class="sec-head">
       <p class="eyebrow">অংশ ৪</p>
+      <h2>x বের করা</h2>
+      <p class="sec-sub">আগে দেখো x কোথায়: সংখ্যার জায়গায়, না ভিত্তির জায়গায়।</p>
+    </header>
+    <div class="card hero">
+      <p class="hero-f m"><span class="nw">log<sub>a</sub> x</span> = n <span class="if">হলে</span> x = a<sup>n</sup></p>
+      <p class="hero-ex">চক্করটা ঘুরিয়ে লগকে ঘাতে আনলেই অর্ধেক কাজ শেষ। ৩৩টি নিবন্ধন প্রশ্নপত্রের ১১টিতে এসেছে, সঙ্গে ৪২, ৪৪, ৪৬, ৪৭ আর ৫০তম বিসিএস।</p>
+    </div>
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>x সংখ্যার জায়গায়</span></h3>
+    <p class="sh-sub">সবচেয়ে সোজা। ভিত্তিকে ডানের ঘাত দাও, যা আসে সেটাই x।</p>
+    <div class="mgrid"><article class="card method"><h3>ভিত্তি 10</h3><p class="cue"><span class="nw">log<sub>10</sub> x</span> = −2 হলে x কত?</p><ol class="steps"><li>x = 10<sup>−2</sup> = 1/100।</li><li>দশমিকের পরে ঠিক দুই ঘর।</li></ol><p class="work m"><span>x = 0.01</span></p><p class="note">−1 হলে এক ঘর: 0.1। ৪৪তম বিসিএসে এটা এসেছে।</p><p class="ftags"><span class="xt">১৬তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span><span class="xt">৪৪তম বিসিএস</span></p></article><article class="card method"><h3>ভিত্তি 2√2</h3><p class="cue"><span class="nw">log<sub>2√2</sub> x</span> = 4 হলে x কত?</p><ol class="steps"><li>x = (2√2)<sup>4</sup>।</li><li>আগে বর্গ: <span class="nw">4 × 2 = 8</span>।</li><li>আবার বর্গ: 8<sup>2</sup> = 64।</li></ol><p class="work m"><span>x = 64</span></p><p class="ftags"><span class="xt">১৮তম নিবন্ধন</span></p></article><article class="card method"><h3>ডানে মিশ্র ভগ্নাংশ</h3><p class="cue"><span class="nw">log<sub>√8</sub> x</span> = 3⅓ হলে x কত?</p><ol class="steps"><li>3⅓ = 10/3।</li><li>8 = 2<sup>3</sup>, তাই √8 = 2<sup>3/2</sup>।</li><li>ঘাতের ঘাতে গুণ: <span class="nw">3/2 × 10/3 = 5</span>।</li></ol><p class="work m"><span>x = 2<sup>5</sup> = 32</span></p><p class="ftags"><span class="xt">৪৬তম বিসিএস</span></p></article><article class="card method"><h3>ঘাত আর ভিত্তি গুলিয়ো না</h3><p class="cue"><span class="nw">log<sub>3</sub> x</span> = 4 হলে x কত?</p><ol class="steps"><li>ভিত্তি 3 নিচেই থাকে, ঘাত 4।</li><li><span class="nw">3 × 3 × 3 × 3 = 81</span>।</li></ol><p class="work m"><span>x = 3<sup>4</sup> = 81</span></p><p class="note">4<sup>3</sup> = 64 নয়। এটা অনুশীলনীর ৪ নম্বর।</p></article></div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>x ভিত্তির জায়গায়</span></h3>
+    <p class="sh-sub">তখন x-এর ঘাত জানা, সংখ্যাও জানা। দুই পাশে মূল নাও।</p>
+    <div class="pair"><div class="card"><h3>সবচেয়ে বেশি আসা প্রশ্ন</h3><p class="cue"><span class="nw">log<sub>x</sub> 324</span> = 4 হলে x কত?</p><ol class="steps"><li>ঘাতে ফেরাও: x<sup>4</sup> = 324।</li><li>ঘাত 4 মানে দুবার বর্গমূল। প্রথমবার: √324 = 18।</li><li>দ্বিতীয়বার: <span class="nw">√18 = √(9 × 2) = 3√2</span>।</li></ol><p class="work m box"><span>x = 3√2</span></p><p class="tip"><b>মনে রাখো:</b> 324 = 18<sup>2</sup>। এই প্রশ্ন পাঁচবার এসেছে, উত্তর প্রতিবার 3√2।</p><p class="ftags"><span class="xt">৮ম নিবন্ধন</span><span class="xt">১১তম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span><span class="xt">৪৭তম বিসিএস</span><span class="xt">৫০তম বিসিএস</span></p></div><div class="card"><h3>উত্তরে মূল</h3><p class="cue"><span class="nw">log<sub>x</sub> 5</span> = 2 হলে x কত?</p><ol class="steps"><li>x<sup>2</sup> = 5।</li><li>ভিত্তি ধনাত্মক, তাই শুধু যোগ চিহ্নেরটা।</li></ol><p class="work m box"><span>x = √5</span></p><p class="note">সাধারণ সমীকরণে x<sup>2</sup> = 5 হলে ±√5 হয়। লগের ভিত্তিতে মাইনাস চলে না।</p><p class="ftags"><span class="xt">১১তম নিবন্ধন</span></p></div></div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>ডানে মাইনাস, ভেতরে 1/</span></h3>
+    <p class="sh-sub">দুটোই উল্টানোর চিহ্ন। একসঙ্গে দুটোই মুছে দাও।</p>
+    <div class="pair"><div class="card"><h3>1/16</h3><p class="cue"><span class="nw">log<sub>x</sub> (1/16)</span> = −2 হলে x কত?</p><ol class="steps"><li>x<sup>−2</sup> = 1/16, মানে 1/x<sup>2</sup> = 1/16।</li><li>দুই পাশ উল্টাও: x<sup>2</sup> = 16।</li></ol><p class="work m box"><span>x = 4</span></p><p class="ftags"><span class="xt">১২তম নিবন্ধন</span><span class="xt">১৭তম নিবন্ধন</span></p></div><div class="card"><h3>1/9</h3><p class="cue"><span class="nw">log<sub>x</sub> (1/9)</span> = −2 হলে x কত?</p><ol class="steps"><li>মাইনাস আর 1/ মুছে দাও: <span class="nw">log<sub>x</sub> 9</span> = 2।</li><li>x<sup>2</sup> = 9।</li></ol><p class="work m box"><span>x = 3</span></p><p class="tip"><b>শর্টকাট:</b> ডানে −2 থাকলে নিচের সংখ্যার বর্গমূলই উত্তর। 16 থেকে 4, 9 থেকে 3।</p><p class="ftags"><span class="xt">৭ম নিবন্ধন</span><span class="xt">৪২তম বিসিএস</span></p></div></div>
+<div class="card trap" style="margin-top:14px"><h3>ফাঁদ: x ভিত্তিতে থাকলে</h3><div class="trap-row"><div><p class="m bad">±3</p><p class="note"><span class="nw">log<sub>x</sub> (1/9)</span> = −2: ভিত্তি ঋণাত্মক হয় না, তাই শুধু 3। <span class="nw">log<sub>x</sub> 5</span> = <span class="nw">2-এ</span> ±√5-ও ছিল।<span class="xt">৭ম নিবন্ধন</span><span class="xt">১১তম নিবন্ধন</span></p></div><div><p class="m bad">25</p><p class="note"><span class="nw">log<sub>x</sub> 5</span> = 2: <span class="nw">x<sup>2</sup> = 5</span>-এর বদলে <span class="nw">x = 5<sup>2</sup></span> লেখা হয়েছে। চক্করটা উল্টো ঘুরেছে।<span class="xt">১১তম নিবন্ধন</span></p></div><div><p class="m bad">2√3</p><p class="note"><span class="nw">log<sub>x</sub> 324</span> = 4: √18 ভাঙতে ভুল। 2√3 হলো √12।<span class="xt">১১তম নিবন্ধন</span><span class="xt">১৪তম নিবন্ধন</span><span class="xt">৫০তম বিসিএস</span></p></div><div><p class="m bad">1/3</p><p class="note"><span class="nw">log<sub>x</sub> (1/9)</span> = −2: মাইনাস বাদ পড়েছে। 1/3 হলে (1/3)<sup>−2</sup> = 9 হয়ে যায়।<span class="xt">৪২তম বিসিএস</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৪</span> <span>একটু বড় প্রশ্ন</span></h3>
+    <p class="sh-sub">দেখতে কঠিন, কিন্তু একই দুটো কাজ: লগ একা করো, তারপর ঘাতে ফেরাও।</p>
+    <div class="pair"><div class="card"><h3>সামনে 1/5 থাকলে</h3><p class="cue">(1/5) <span class="nw">log<sub>x</sub> (2187√3)</span> = 1 হলে x কত?</p><ol class="steps"><li>5 দিয়ে গুণ: <span class="nw">log<sub>x</sub> (2187√3)</span> = 5, মানে x<sup>5</sup> = 2187√3।</li><li>2187 = 3<sup>7</sup>, তাই ডানে ঘাত 7 + 1/2 = 15/2।</li><li>5 দিয়ে ভাগ: <span class="nw">15/2 ÷ 5 = 3/2</span>।</li></ol><p class="work m box"><span>x = 3<sup>3/2</sup> = 3√3</span></p><p class="note">3-এর ঘাত: 3, 9, 27, 81, 243, 729, 2187। সাত নম্বরে 2187।</p><p class="ftags"><span class="xt">১৫তম নিবন্ধন</span></p></div><div class="card"><h3>লগের বর্গ</h3><p class="cue">(<span class="nw">log<sub>10</sub> x</span>)<sup>2</sup> = <span class="nw">log<sub>10</sub> x<sup>2</sup></span> হলে x কত?</p><ol class="steps"><li>ডানের ঘাত 2 সামনে আসে: 2 <span class="nw">log<sub>10</sub> x</span>।</li><li><span class="nw">log<sub>10</sub> x</span> = y ধরলে y<sup>2</sup> = 2y।</li><li>y = 0 বা y = 2, তাই x = 10<sup>0</sup> বা 10<sup>2</sup>।</li></ol><p class="work m box"><span>x = 1, 100</span></p><p class="tip"><b>শর্টকাট:</b> x = 10 বসাও: 1 আর 2, মেলে না। 0-র লগ নেই। 10 আর 0 ছাড়া অপশন থাকে একটাই।</p><p class="ftags"><span class="xt">১৮তম নিবন্ধন</span></p></div></div>
+<div class="card trap" style="margin-top:14px"><h3>ফাঁদ: ঘাতে ফেরাতে গিয়ে</h3><div class="trap-row"><div><p class="m bad">0.001</p><p class="note"><span class="nw">log<sub>10</sub> x</span> = −2: এক ঘর বেশি। −2 মানে দুই ঘর, 0.01।<span class="xt">১৬তম নিবন্ধন</span><span class="xt">১৮তম নিবন্ধন</span></p></div><div><p class="m bad">0.01</p><p class="note"><span class="nw">log<sub>10</sub> x</span> = −1: আবার এক ঘর বেশি। −1 মানে 0.1।<span class="xt">৪৪তম বিসিএস</span></p></div><div><p class="m bad">32</p><p class="note"><span class="nw">log<sub>2√2</sub> x</span> = 4: 2<sup>4</sup> = 16 ঠিক, কিন্তু (√2)<sup>4</sup> হলো 4, 2 নয়। <span class="nw">16 × 4 = 64</span>।<span class="xt">১৮তম নিবন্ধন</span></p></div><div><p class="m bad">1, 10</p><p class="note">লগের বর্গ: 10 বসালে বাঁয়ে 1, ডানে 2। মেলে না।<span class="xt">১৮তম নিবন্ধন</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+  </section>
+
+  <section class="sec" id="formulas">
+    <header class="sec-head">
+      <p class="eyebrow">অংশ ৫</p>
+      <h2>যোগ-বিয়োগ ও সূত্র</h2>
+      <p class="sec-sub">সূচকের নিয়মগুলোই, শুধু লগের ভাষায়।</p>
+    </header>
+    <div class="card hero">
+      <p class="hero-f m">log (m × n) = log m + log n</p>
+      <p class="hero-ex">লগ মানে ঘাত, আর গুণে ঘাত যোগ হয়। তাই গুণের লগ মানে লগের যোগ। ৩৩টি নিবন্ধন প্রশ্নপত্রের ৩টিতে এসেছে, সঙ্গে ৪১, ৪৩, ৪৪ আর ৪৫তম বিসিএস।</p>
+    </div>
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>তিনটা মূল সূত্র</span></h3>
+    <p class="sh-sub">সূচকে যা, লগেও তা। ছোট সংখ্যা বসিয়ে মিলিয়ে নাও।</p>
+<div class="card table-card"><table class="pt kt"><thead><tr><th>কাজ</th><th>সূত্র</th><th>মিলিয়ে দেখো</th></tr></thead><tbody><tr><td>গুণ হয় যোগ</td><td><span class="nw">log (m × n)</span> <span class="nw">= log m</span> <span class="nw">+ log n</span></td><td><span class="nw"><span class="nw">log<sub>2</sub> 32</span></span> <span class="nw">= 5,</span> <span class="nw">আর 4 × 8:</span> <span class="nw">2 + 3 = 5 ✓</span></td></tr><tr><td>ভাগ হয় বিয়োগ</td><td><span class="nw">log (m ÷ n)</span> <span class="nw">= log m</span> <span class="nw">− log n</span></td><td><span class="nw"><span class="nw">log<sub>2</sub> 8</span></span> <span class="nw">= 3,</span> <span class="nw">আর 32 ÷ 4:</span> <span class="nw">5 − 2 = 3 ✓</span></td></tr><tr><td>ঘাত আসে সামনে</td><td><span class="nw">log m<sup>n</sup></span> <span class="nw">= n log m</span></td><td><span class="nw"><span class="nw">log<sub>2</sub> 64</span></span> <span class="nw">= 6,</span> <span class="nw">আর 4<sup>3</sup>:</span> <span class="nw">3 × 2 = 6 ✓</span></td></tr></tbody></table><p class="note" style="padding:0 12px 10px">তিনটাই চলে শুধু ভিত্তি একই হলে। log (m + n) ভাঙার কোনো সূত্র নেই।</p></div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>যোগ-বিয়োগের প্রশ্ন</span></h3>
+    <p class="sh-sub">সামনের সংখ্যা আগে ঘাতে ঢোকাও। তারপর যোগ হলে গুণ, বিয়োগ হলে ভাগ।</p>
+    <div class="mgrid"><article class="card method"><h3>সোজা যোগ</h3><p class="cue"><span class="nw">log<sub>2</sub> 64</span> + <span class="nw">log<sub>2</sub> 8</span> = কত?</p><ol class="steps"><li>64 = 2<sup>6</sup>, তাই 6।</li><li>8 = 2<sup>3</sup>, তাই 3।</li></ol><p class="work m"><span>6 + 3 = 9</span></p><p class="note">দুটোর মান আলাদা বেরোলে সূত্র লাগেই না।</p><p class="ftags"><span class="xt">১২তম নিবন্ধন</span><span class="xt">১৫তম নিবন্ধন</span></p></article><article class="card method"><h3>সামনে সংখ্যা</h3><p class="cue">5 log 3 − log 9 = কত?</p><ol class="steps"><li>9 = 3<sup>2</sup>, তাই log 9 = 2 log 3।</li><li>5টা log 3 থেকে 2টা গেলে 3টা।</li><li>3 আবার ঘাতে: log 3<sup>3</sup>।</li></ol><p class="work m"><span>log 27</span></p><p class="note">log 3-কে আম ভাবো, 243 ÷ 9 করতে হয় না।</p><p class="ftags"><span class="xt">১২তম নিবন্ধন</span></p></article><article class="card method"><h3>তিনটা লগ</h3><p class="cue">2 <span class="nw">log<sub>10</sub> 5</span> + <span class="nw">log<sub>10</sub> 36</span> − <span class="nw">log<sub>10</sub> 9</span> = ?</p><ol class="steps"><li>2 ঘাতে যায়: 5<sup>2</sup> = 25।</li><li>আগে ভাগ, তাহলে ছোট থাকে: 36 ÷ 9 = 4।</li><li>25 × 4 = 100 = 10<sup>2</sup>।</li></ol><p class="work m"><span>2</span></p><p class="ftags"><span class="xt">৪৪তম বিসিএস</span></p></article><article class="card method"><h3>উল্টো ভগ্নাংশ</h3><p class="cue">log (a/b) + log (b/a) = log (a + b) হলে?</p><ol class="steps"><li>বাঁয়ে যোগ মানে গুণ: <span class="nw">a/b × b/a = 1</span>।</li><li>log 1 = log (a + b)।</li></ol><p class="work m"><span>a + b = 1</span></p><p class="ftags"><span class="xt">৪৫তম বিসিএস</span></p></article></div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span>ঘাত আর লগ কাটাকাটি</span></h3>
+    <p class="sh-sub">একই ভিত্তির ঘাত আর লগ একে অন্যকে মুছে দেয়। ভেতর থেকে বাইরে এগোও।</p>
+    <div class="pair"><div class="card"><h3>ঘাতে লগ</h3><p class="cue">2<sup>log<sub>2</sub> 3 + log<sub>2</sub> 5</sup> = কত?</p><ol class="steps"><li>ঘাতে যোগ মানে লগের ভেতরে গুণ: <span class="nw">log<sub>2</sub> 15</span>।</li><li>2 আর <span class="nw">log<sub>2</sub></span> কেটে যায়, থাকে 15।</li></ol><p class="work m box"><span>15</span></p><p class="tip"><b>সূত্র:</b> a<sup>log<sub>a</sub> N</sup> = N</p><p class="ftags"><span class="xt">৪৩তম বিসিএস</span></p></div><div class="card"><h3>লগের ভেতর লগ</h3><p class="cue"><span class="nw">log<sub>2</sub> (<span class="nw">log<sub>√e</sub> e<sup>2</sup></span>)</span> = কত?</p><ol class="steps"><li>ভেতরেরটা আগে: <span class="nw">log<sub>e</sub> e<sup>2</sup></span> = 2।</li><li>ভিত্তিতে √, তাই দ্বিগুণ: 4।</li><li>বাইরে <span class="nw">log<sub>2</sub> 4</span>।</li></ol><p class="work m box"><span>2</span></p><p class="note">অংশ ৩-এর “ভিত্তিতে √ মানে দ্বিগুণ” এখানেও কাজে লাগে।</p><p class="ftags"><span class="xt">৪১তম বিসিএস</span></p></div></div>
+<div class="card trap" style="margin-top:14px"><h3>ফাঁদ: সূত্র লাগাতে গিয়ে</h3><div class="trap-row"><div><p class="m bad">72</p><p class="note"><span class="nw">log<sub>2</sub> 64</span> + <span class="nw">log<sub>2</sub> 8</span>: লগ না নিয়ে <span class="nw">64 + 8</span> যোগ করা হয়েছে।<span class="xt">১২তম নিবন্ধন</span></p></div><div><p class="m bad">100</p><p class="note">2 <span class="nw">log<sub>10</sub> 5</span> + …: 100 পর্যন্ত গিয়ে থামা। <span class="nw">log<sub>10</sub> 100</span> নেওয়া বাকি।<span class="xt">৪৪তম বিসিএস</span></p></div><div><p class="m bad">8</p><p class="note">ঘাতে <span class="nw">log<sub>2</sub> 3</span> + <span class="nw">log<sub>2</sub> 5</span>: <span class="nw">3 + 5</span> করা হয়েছে। লগের যোগ মানে ভেতরে গুণ।<span class="xt">৪৩তম বিসিএস</span></p></div><div><p class="m bad">1</p><p class="note"><span class="nw">log<sub>2</sub> (<span class="nw">log<sub>√e</sub> e<sup>2</sup></span>)</span>: √ বাদ পড়েছে। ভেতরে 2 ধরলে <span class="nw">log<sub>2</sub> 2</span> = 1 আসে।<span class="xt">৪১তম বিসিএস</span></p></div></div><p class="note">চারটাই আসল অপশন।</p></div>
+
+    <h3 class="sh"><span class="sh-n">ধাপ ৪</span> <span>ভিত্তি বদল আর শিকল</span></h3>
+    <p class="sh-sub">বিগত প্রশ্নে সরাসরি আসেনি। অনুশীলনীর ১৫ থেকে ২৫ নম্বরে কাজে লাগে।</p>
+    <div class="mgrid"><article class="card method"><h3>ভিত্তি বদল</h3><ol class="steps"><li>সংখ্যা ওপরে, ভিত্তি নিচে।</li><li>নতুন ভিত্তি c দুটোতেই একই বসে।</li></ol><p class="work m"><span><span class="nw">log<sub>a</sub> b</span> = <span class="frac"><span><span class="nw">log<sub>c</sub> b</span></span><span><span class="nw">log<sub>c</sub> a</span></span></span></span></p><p class="note"><span class="nw">log<sub>25</sub> 125</span>: ভিত্তি 5 নিলে 3 ÷ 2 = 3/2।</p></article><article class="card method"><h3>উল্টে দিলে</h3><ol class="steps"><li>ভিত্তি আর সংখ্যা জায়গা বদলালে মান উল্টে যায়।</li><li>তাই দুটোর গুণফল 1।</li></ol><p class="work m"><span><span class="nw">log<sub>a</sub> b</span> × <span class="nw">log<sub>b</sub> a</span> = 1</span></p><p class="note"><span class="nw">log<sub>2</sub> 8</span> = 3, আর <span class="nw">log<sub>8</sub> 2</span> = 1/3।</p></article><article class="card method"><h3>শিকল</h3><ol class="steps"><li>আগেরটার সংখ্যা আর পরেরটার ভিত্তি এক হলে কেটে যায়।</li><li>থাকে প্রথম ভিত্তি আর শেষ সংখ্যা।</li></ol><p class="work m"><span><span class="nw">log<sub>2</sub> 3</span> × <span class="nw">log<sub>3</sub> 4</span> × <span class="nw">log<sub>4</sub> 8</span></span><span>= <span class="nw">log<sub>2</sub> 8</span> = 3</span></p><p class="note">3 আর 4 কেটে গেছে। লগের গুণ দেখলে আগে শিকল খোঁজো।</p></article><article class="card method"><h3>কখন কোনটা</h3><ol class="steps"><li>সংখ্যা আর ভিত্তি একই সংখ্যার ঘাত হলে (4 ও 8, 9 ও 27): ঘাতের ভাগ।</li><li>লগের গুণ থাকলে: শিকল।</li><li>লগের যোগ-বিয়োগ থাকলে: এক লগে আনো।</li></ol><p class="note">কোনোটাই না মিললে ভিত্তি বদল।</p></article></div>
+  </section>
+
+  <!-- ৬. বিগত প্রশ্ন -->
+  <section class="sec" id="past">
+    <header class="sec-head">
+      <p class="eyebrow">অংশ ৬</p>
+      <h2>বিগত পরীক্ষার প্রশ্ন</h2>
+      <p class="sec-sub">সবগুলোই আসল প্রশ্ন। ৩৩টি নিবন্ধন প্রশ্নপত্রের ৩২টিতেই লগ এসেছে। একই প্রশ্ন একাধিক পরীক্ষায় এলে একটি কার্ডে সব ট্যাগ, অপশন প্রথমটার। <span class="m">a<sup>x</sup> = n</span> ধরনের আরও তিনটি প্রশ্ন আছে <a href="সূচক ও করণী.html#log">সূচক ও করণী</a> নোটে।</p>
+    </header>
+    <h3 class="group">লগের মান <span class="group-n">১–৭</span></h3>
+    <div class="exgrid"><article class="ex"><p class="ex-q"><span class="ex-n">১</span><span>log<sub>2</sub> 8 এর মান নিচের কোনটি?</span></p><p class="ex-tags"><span class="xt">১৪তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>1</span></li><li><span class="k">খ</span><span>2</span></li><li class="ok"><span class="k">গ</span><span>3</span></li><li><span class="k">ঘ</span><span>4</span></li></ol><div class="sol"><p class="work"><span>8 = 2<sup>3</sup></span><span>log<sub>2</sub> 8 = log<sub>2</sub> 2<sup>3</sup> = 3</span></p><p class="ans">উত্তর <b>গ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">২</span><span>log<sub>3</sub> 27 এর মান কত?</span></p><p class="ex-tags"><span class="xt">৯ম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>3</span></li><li><span class="k">খ</span><span>27</span></li><li><span class="k">গ</span><span>9</span></li><li><span class="k">ঘ</span><span>10</span></li></ol><div class="sol"><p class="work"><span>27 = 3<sup>3</sup></span><span>log<sub>3</sub> 27 = 3</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৩</span><span>32 এর 2 ভিত্তিক লগারিদম কত?</span></p><p class="ex-tags"><span class="xt">১২তম নিবন্ধন · স্কুল-২</span><span class="xt">১৫তম নিবন্ধন · স্কুল-২</span></p><ol class="ex-o"><li><span class="k">ক</span><span>4</span></li><li class="ok"><span class="k">খ</span><span>5</span></li><li><span class="k">গ</span><span>6</span></li><li><span class="k">ঘ</span><span>8</span></li></ol><div class="sol"><p class="work"><span>32 = 2<sup>5</sup></span><span>log<sub>2</sub> 32 = 5</span></p><p class="ans">উত্তর <b>খ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৪</span><span>log<sub>4</sub> 2 এর মান কত?</span></p><p class="ex-tags"><span class="xt">১০ম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>1/3</span></li><li><span class="k">খ</span><span>2</span></li><li class="ok"><span class="k">গ</span><span>1/2</span></li><li><span class="k">ঘ</span><span>4</span></li></ol><div class="sol"><p class="work"><span>4 = 2<sup>2</sup>, তাই 2 = 4<sup>1/2</sup></span><span>log<sub>4</sub> 2 = 1/2</span></p><p class="ans">উত্তর <b>গ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৫</span><span>log<sub>2</sub> (1/32) এর মান কত?</span></p><p class="ex-tags"><span class="xt">১০ম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>−5</span></li><li><span class="k">খ</span><span>1/25</span></li><li><span class="k">গ</span><span>1/5</span></li><li><span class="k">ঘ</span><span>−1/5</span></li></ol><div class="sol"><p class="work"><span>1/32 = 2<sup>−5</sup></span><span>log<sub>2</sub> 2<sup>−5</sup> = −5</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৬</span><span>log<sub>2</sub> (1/64) এর মান কত?</span></p><p class="ex-tags"><span class="xt">১৩তম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>−6</span></li><li><span class="k">খ</span><span>6</span></li><li><span class="k">গ</span><span>−1/6</span></li><li><span class="k">ঘ</span><span>1/6</span></li></ol><div class="sol"><p class="work"><span>1/64 = 1/2<sup>6</sup> = 2<sup>−6</sup></span><span>log<sub>2</sub> 2<sup>−6</sup> = −6</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৭</span><span>log<sub>10</sub> (0.001) = কত?</span></p><p class="ex-tags"><span class="xt">১৬তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>3</span></li><li class="ok"><span class="k">খ</span><span>−3</span></li><li><span class="k">গ</span><span>1/3</span></li><li><span class="k">ঘ</span><span>−1/3</span></li></ol><div class="sol"><p class="work"><span>0.001 = 1/1000 = 10<sup>−3</sup></span><span>log<sub>10</sub> 10<sup>−3</sup> = −3</span></p><p class="ans">উত্তর <b>খ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article></div>
+    <h3 class="group">মূল থাকলে <span class="group-n">৮–১৮</span></h3>
+    <div class="exgrid"><article class="ex"><p class="ex-q"><span class="ex-n">৮</span><span>log<sub>√2</sub> 16 = কত?</span></p><p class="ex-tags"><span class="xt">৮ম নিবন্ধন · কলেজ</span><span class="xt">১৬তম নিবন্ধন · স্কুল-২</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>8</span></li><li><span class="k">খ</span><span>6</span></li><li><span class="k">গ</span><span>9</span></li><li><span class="k">ঘ</span><span>4</span></li></ol><div class="sol"><p class="work"><span>16 = 2<sup>4</sup> = (√2)<sup>8</sup></span><span>log<sub>√2</sub> 16 = 8</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৯</span><span>log<sub>√3</sub> 81 এর মান কত?</span></p><p class="ex-tags"><span class="xt">১১তম নিবন্ধন · স্কুল-২</span></p><ol class="ex-o"><li><span class="k">ক</span><span>4</span></li><li><span class="k">খ</span><span>6</span></li><li><span class="k">গ</span><span>9</span></li><li class="ok"><span class="k">ঘ</span><span>8</span></li></ol><div class="sol"><p class="work"><span>81 = 3<sup>4</sup> = (√3)<sup>8</sup></span><span>log<sub>√3</sub> 81 = 8</span></p><p class="ans">উত্তর <b>ঘ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১০</span><span>log<sub>2√5</sub> 400 = x হলে, x এর মান কত?</span></p><p class="ex-tags"><span class="xt">৮ম নিবন্ধন · কলেজ</span><span class="xt">৯ম নিবন্ধন · কলেজ</span><span class="xt">১৭তম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span><span>400</span></li><li><span class="k">খ</span><span>10</span></li><li class="ok"><span class="k">গ</span><span>4</span></li><li><span class="k">ঘ</span><span>25</span></li></ol><div class="sol"><p class="work"><span>(2√5)<sup>2</sup> = 4 × 5 = 20</span><span>(2√5)<sup>4</sup> = 20<sup>2</sup> = 400</span><span>x = 4</span></p><p class="ans">উত্তর <b>গ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১১</span><span>log<sub>2√5</sub> 20 এর মান-</span></p><p class="ex-tags"><span class="xt">১৩তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>2</span></li><li><span class="k">খ</span><span>√5</span></li><li><span class="k">গ</span><span>2</span></li><li><span class="k">ঘ</span><span>4</span></li></ol><div class="sol"><p class="work"><span>(2√5)<sup>2</sup> = 4 × 5 = 20</span><span>log<sub>2√5</sub> 20 = 2</span></p><p class="ans">উত্তর <b>ক</b></p><p class="hint"><span class="nb">নোট:</span> Biddabari-তে ভিত্তি ‘2√6’ ছাপা হয়েছে, কিন্তু উত্তর 2 মেলে ভিত্তি 2√5 হলে; তাই 2√5 লেখা হয়েছে। ক ও গ দুটো অপশনেই ‘2’ ছাপা।</p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১২</span><span>log<sub>5</sub> ∛5 এর মান কত?</span></p><p class="ex-tags"><span class="xt">৯ম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>1/2</span></li><li class="ok"><span class="k">খ</span><span>1/3</span></li><li><span class="k">গ</span><span>5</span></li><li><span class="k">ঘ</span><span>1/5</span></li></ol><div class="sol"><p class="work"><span>∛5 = 5<sup>1/3</sup></span><span>log<sub>5</sub> 5<sup>1/3</sup> = 1/3</span></p><p class="ans">উত্তর <b>খ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১৩</span><span>5√5 এর 5 ভিত্তিক লগ কত?</span></p><p class="ex-tags"><span class="xt">১৪তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>√5</span></li><li><span class="k">খ</span><span>2/3</span></li><li class="ok"><span class="k">গ</span><span>3/2</span></li><li><span class="k">ঘ</span><span>5</span></li></ol><div class="sol"><p class="work"><span>5√5 = 5<sup>1</sup> × 5<sup>1/2</sup> = 5<sup>3/2</sup></span><span>log<sub>5</sub> (5√5) = 3/2</span></p><p class="ans">উত্তর <b>গ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১৪</span><span>3√3 এর 3 ভিত্তিক লগ কত?</span></p><p class="ex-tags"><span class="xt">১৫তম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span><span>√3</span></li><li><span class="k">খ</span><span>2/3</span></li><li><span class="k">গ</span><span>3<sup>2</sup></span></li><li class="ok"><span class="k">ঘ</span><span>3/2</span></li></ol><div class="sol"><p class="work"><span>3√3 = 3<sup>1</sup> × 3<sup>1/2</sup> = 3<sup>3/2</sup></span><span>log<sub>3</sub> (3√3) = 3/2</span></p><p class="ans">উত্তর <b>ঘ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১৫</span><span>25√5 এর 5 ভিত্তিক লগ কত?</span></p><p class="ex-tags"><span class="xt">১৪তম নিবন্ধন · স্কুল-২</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>5/2</span></li><li><span class="k">খ</span><span>1/2</span></li><li><span class="k">গ</span><span>125/2</span></li><li><span class="k">ঘ</span><span>25/√2</span></li></ol><div class="sol"><p class="work"><span>25√5 = 5<sup>2</sup> × 5<sup>1/2</sup> = 5<sup>5/2</sup></span><span>log<sub>5</sub> (25√5) = 5/2</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১৬</span><span>log<sub>5</sub> (√5 · ∛5) = কত?</span></p><p class="ex-tags"><span class="xt">১০ম নিবন্ধন · স্কুল-২</span><span class="xt">১৩তম নিবন্ধন · স্কুল-২</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>5/6</span></li><li><span class="k">খ</span><span>1/3</span></li><li><span class="k">গ</span><span>1/6</span></li><li><span class="k">ঘ</span><span>1</span></li></ol><div class="sol"><p class="work"><span>√5 · ∛5 = 5<sup>1/2</sup> × 5<sup>1/3</sup> = 5<sup>5/6</sup></span><span>log<sub>5</sub> 5<sup>5/6</sup> = 5/6</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১৭</span><span>log<sub>√3</sub> 3 + log<sub>4</sub> 2 = কত?</span></p><p class="ex-tags"><span class="xt">১৭তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>2/5</span></li><li class="ok"><span class="k">খ</span><span>5/2</span></li><li><span class="k">গ</span><span>7/4</span></li><li><span class="k">ঘ</span><span>11/2</span></li></ol><div class="sol"><p class="work"><span>(√3)<sup>2</sup> = 3 ⇒ log<sub>√3</sub> 3 = 2</span><span>4<sup>1/2</sup> = 2 ⇒ log<sub>4</sub> 2 = 1/2</span><span>যোগফল = 2 + 1/2 = 5/2</span></p><p class="ans">উত্তর <b>খ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১৮</span><span>log<sub>49</sub> 7 + log<sub>√7</sub> 7 এর মান কত?</span></p><p class="ex-tags"><span class="xt">১৮তম নিবন্ধন · স্কুল-২</span></p><ol class="ex-o"><li><span class="k">ক</span><span>1/2</span></li><li><span class="k">খ</span><span>1</span></li><li><span class="k">গ</span><span>2</span></li><li class="ok"><span class="k">ঘ</span><span>5/2</span></li></ol><div class="sol"><p class="work"><span>49<sup>1/2</sup> = 7 ⇒ log<sub>49</sub> 7 = 1/2</span><span>(√7)<sup>2</sup> = 7 ⇒ log<sub>√7</sub> 7 = 2</span><span>যোগফল = 1/2 + 2 = 5/2</span></p><p class="ans">উত্তর <b>ঘ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article></div>
+    <h3 class="group">x বের করা <span class="group-n">১৯–২৮</span></h3>
+    <div class="exgrid"><article class="ex"><p class="ex-q"><span class="ex-n">১৯</span><span>log<sub>x</sub> 324 = 4 হলে, x এর মান কত?</span></p><p class="ex-tags"><span class="xt">৮ম নিবন্ধন · স্কুল</span><span class="xt">১১তম নিবন্ধন · কলেজ</span><span class="xt">১৪তম নিবন্ধন · স্কুল-২</span><span class="xt">৪৭তম বিসিএস</span><span class="xt">৫০তম বিসিএস</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>3√2</span></li><li><span class="k">খ</span><span>√3</span></li><li><span class="k">গ</span><span>√2</span></li><li><span class="k">ঘ</span><span>√32</span></li></ol><div class="sol"><p class="work"><span>x<sup>4</sup> = 324</span><span>324 = 18<sup>2</sup> ⇒ x<sup>2</sup> = 18 (ভিত্তি x ধনাত্মক)</span><span>x = √18 = 3√2</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">২০</span><span>log<sub>x</sub> 5 = 2 হলে, x = কত?</span></p><p class="ex-tags"><span class="xt">১১তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>√5</span></li><li><span class="k">খ</span><span>25</span></li><li><span class="k">গ</span><span>−√5</span></li><li><span class="k">ঘ</span><span>±√5</span></li></ol><div class="sol"><p class="work"><span>log<sub>x</sub> 5 = 2 ⇒ x<sup>2</sup> = 5</span><span>লগের ভিত্তি ধনাত্মক, তাই x = √5</span></p><p class="ans">উত্তর <b>ক</b></p><p class="hint"><span class="nb">নোট:</span> Biddabari-তে উত্তর ±√5 দেওয়া, কিন্তু লগের ভিত্তি সবসময় ধনাত্মক, তাই −√5 হতে পারে না। সঠিক উত্তর √5।</p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">২১</span><span>log<sub>x</sub> (1/16) = −2 হলে, x এর মান কত?</span></p><p class="ex-tags"><span class="xt">১২তম নিবন্ধন · স্কুল</span><span class="xt">১৭তম নিবন্ধন · স্কুল-২</span></p><ol class="ex-o"><li><span class="k">ক</span><span>3</span></li><li><span class="k">খ</span><span>5</span></li><li class="ok"><span class="k">গ</span><span>4</span></li><li><span class="k">ঘ</span><span>6</span></li></ol><div class="sol"><p class="work"><span>x<sup>−2</sup> = 1/16 ⇒ x<sup>2</sup> = 16</span><span>ভিত্তি ধনাত্মক, তাই x = 4</span></p><p class="ans">উত্তর <b>গ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">২২</span><span>log<sub>x</sub> (1/9) = −2 হলে, x এর মান কত?</span></p><p class="ex-tags"><span class="xt">৭ম নিবন্ধন · স্কুল</span><span class="xt">৪২তম বিসিএস</span></p><ol class="ex-o"><li><span class="k">ক</span><span>±3</span></li><li><span class="k">খ</span><span>±1/3</span></li><li><span class="k">গ</span><span>−3</span></li><li class="ok"><span class="k">ঘ</span><span>3</span></li></ol><div class="sol"><p class="work"><span>x<sup>−2</sup> = 1/9 ⇒ x<sup>2</sup> = 9</span><span>লগের ভিত্তি ধনাত্মক ⇒ x = 3</span></p><p class="ans">উত্তর <b>ঘ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">২৩</span><span>(1/5) log<sub>x</sub> (2187√3) = 1 হলে x এর মান-</span></p><p class="ex-tags"><span class="xt">১৫তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>3√3</span></li><li><span class="k">খ</span><span>3</span></li><li><span class="k">গ</span><span>√3</span></li><li><span class="k">ঘ</span><span>1/√3</span></li></ol><div class="sol"><p class="work"><span>log<sub>x</sub> (2187√3) = 5 ⇒ x<sup>5</sup> = 2187√3</span><span>2187 = 3<sup>7</sup>, √3 = 3<sup>1/2</sup></span><span>2187√3 = 3<sup>7 + 1/2</sup> = 3<sup>15/2</sup></span><span>x = 3<sup>15/2 ÷ 5</sup> = 3<sup>3/2</sup> = 3√3</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">২৪</span><span>log<sub>10</sub> x = −2 হলে x এর মান কত হবে?</span></p><p class="ex-tags"><span class="xt">১৬তম নিবন্ধন · কলেজ</span><span class="xt">১৮তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>0.01</span></li><li><span class="k">খ</span><span>0.001</span></li><li><span class="k">গ</span><span>0.02</span></li><li><span class="k">ঘ</span><span>0.002</span></li></ol><div class="sol"><p class="work"><span>x = 10<sup>−2</sup> = 1/100 = 0.01</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">২৫</span><span>যদি log<sub>10</sub> x = −1 হয়, তাহলে নিচের কোনটি x এর মান?</span></p><p class="ex-tags"><span class="xt">৪৪তম বিসিএস</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>0.1</span></li><li><span class="k">খ</span><span>0.01</span></li><li><span class="k">গ</span><span>1/10000</span></li><li><span class="k">ঘ</span><span>0.001</span></li></ol><div class="sol"><p class="work"><span>log<sub>10</sub> x = −1 ⇒ x = 10<sup>−1</sup></span><span>x = 0.1</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">২৬</span><span>log<sub>2√2</sub> x = 4 হলে, x এর মান-</span></p><p class="ex-tags"><span class="xt">১৮তম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span><span>16</span></li><li><span class="k">খ</span><span>32</span></li><li><span class="k">গ</span><span>48</span></li><li class="ok"><span class="k">ঘ</span><span>64</span></li></ol><div class="sol"><p class="work"><span>x = (2√2)<sup>4</sup></span><span>2√2 = 2<sup>3/2</sup> ⇒ (2<sup>3/2</sup>)<sup>4</sup> = 2<sup>6</sup> = 64</span></p><p class="ans">উত্তর <b>ঘ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">২৭</span><span>log<sub>√8</sub> x = 3⅓ হলে x এর মান কত?</span></p><p class="ex-tags"><span class="xt">৪৬তম বিসিএস</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>32</span></li><li><span class="k">খ</span><span>8</span></li><li><span class="k">গ</span><span>3</span></li><li><span class="k">ঘ</span><span>√8</span></li></ol><div class="sol"><p class="work"><span>log<sub>√8</sub> x = 3⅓ = 10/3 ⇒ x = (√8)<sup>10/3</sup></span><span>√8 = 2<sup>3/2</sup> ⇒ x = 2<sup>(3/2) × (10/3)</sup> = 2<sup>5</sup></span><span>x = 32</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">২৮</span><span>(log<sub>10</sub> x)<sup>2</sup> = log<sub>10</sub> x<sup>2</sup> হলে x এর মান কত?</span></p><p class="ex-tags"><span class="xt">১৮তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>1, 0</span></li><li><span class="k">খ</span><span>1, 10</span></li><li class="ok"><span class="k">গ</span><span>1, 100</span></li><li><span class="k">ঘ</span><span>10, 100</span></li></ol><div class="sol"><p class="work"><span>log<sub>10</sub> x<sup>2</sup> = 2 log<sub>10</sub> x</span><span>তাই (log x)<sup>2</sup> = 2 log x</span><span>log x (log x − 2) = 0</span><span>log x = 0 অথবা log x = 2</span><span>x = 10<sup>0</sup> = 1 অথবা x = 10<sup>2</sup> = 100</span></p><p class="ans">উত্তর <b>গ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article></div>
+    <h3 class="group">যোগ-বিয়োগ ও সূত্র <span class="group-n">২৯–৩৪</span></h3>
+    <div class="exgrid"><article class="ex"><p class="ex-q"><span class="ex-n">২৯</span><span>log<sub>2</sub> 64 + log<sub>2</sub> 8 এর মান কত?</span></p><p class="ex-tags"><span class="xt">১২তম নিবন্ধন · কলেজ</span><span class="xt">১৫তম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>9</span></li><li><span class="k">খ</span><span>7</span></li><li><span class="k">গ</span><span>28</span></li><li><span class="k">ঘ</span><span>72</span></li></ol><div class="sol"><p class="work"><span>64 = 2<sup>6</sup> ⇒ log<sub>2</sub> 64 = 6</span><span>8 = 2<sup>3</sup> ⇒ log<sub>2</sub> 8 = 3</span><span>যোগফল = 6 + 3 = 9</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৩০</span><span>5 log 3 − log 9 = কত?</span></p><p class="ex-tags"><span class="xt">১২তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span><span>log 8</span></li><li class="ok"><span class="k">খ</span><span>log 27</span></li><li><span class="k">গ</span><span>log 5</span></li><li><span class="k">ঘ</span><span>log 10</span></li></ol><div class="sol"><p class="work"><span>5 log 3 = log 3<sup>5</sup> = log 243</span><span>log 243 − log 9 = log (243 ÷ 9)</span><span>= log 27</span></p><p class="ans">উত্তর <b>খ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৩১</span><span>2 log<sub>10</sub> 5 + log<sub>10</sub> 36 − log<sub>10</sub> 9 = ?</span></p><p class="ex-tags"><span class="xt">৪৪তম বিসিএস</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>2</span></li><li><span class="k">খ</span><span>100</span></li><li><span class="k">গ</span><span>37</span></li><li><span class="k">ঘ</span><span>4.6</span></li></ol><div class="sol"><p class="work"><span>2 log<sub>10</sub> 5 = log<sub>10</sub> 25</span><span>সব মিলে log<sub>10</sub> (25 × 36 ÷ 9)</span><span>= log<sub>10</sub> 100 = 2</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৩২</span><span>যদি log (a/b) + log (b/a) = log (a + b) হয়, তবে-</span></p><p class="ex-tags"><span class="xt">৪৫তম বিসিএস</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>a + b = 1</span></li><li><span class="k">খ</span><span>a − b = 1</span></li><li><span class="k">গ</span><span>a = b</span></li><li><span class="k">ঘ</span><span>a<sup>2</sup> − b<sup>2</sup> = 1</span></li></ol><div class="sol"><p class="work"><span>log (a/b) + log (b/a)</span><span>= log (a/b × b/a) = log 1 = 0</span><span>0 = log (a + b) ⇒ a + b = 1</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৩৩</span><span>2<sup>log<sub>2</sub> 3 + log<sub>2</sub> 5</sup> এর মান কত?</span></p><p class="ex-tags"><span class="xt">৪৩তম বিসিএস</span></p><ol class="ex-o"><li><span class="k">ক</span><span>8</span></li><li><span class="k">খ</span><span>2</span></li><li class="ok"><span class="k">গ</span><span>15</span></li><li><span class="k">ঘ</span><span>10</span></li></ol><div class="sol"><p class="work"><span>log<sub>2</sub> 3 + log<sub>2</sub> 5 = log<sub>2</sub> 15</span><span>2<sup>log<sub>2</sub> 15</sup> = 15</span></p><p class="ans">উত্তর <b>গ</b></p><p class="hint"><span class="nb">নোট:</span> Satt Academy-তে রাশিটি ‘2 log<sub>2</sub> 3 + log<sub>2</sub> 5’ ছাপা। সেভাবে মান log<sub>2</sub> 45, যা অপশনে নেই। উত্তর 15 মেলে 2-এর ঘাত হিসেবে পড়লে।</p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৩৪</span><span>log<sub>2</sub> (log<sub>√e</sub> e<sup>2</sup>) = ?</span></p><p class="ex-tags"><span class="xt">৪১তম বিসিএস</span></p><ol class="ex-o"><li><span class="k">ক</span><span>−2</span></li><li><span class="k">খ</span><span>−1</span></li><li><span class="k">গ</span><span>1</span></li><li class="ok"><span class="k">ঘ</span><span>2</span></li></ol><div class="sol"><p class="work"><span>√e = e<sup>1/2</sup>, তাই e<sup>2</sup> = (√e)<sup>4</sup></span><span>log<sub>√e</sub> e<sup>2</sup> = 4</span><span>log<sub>2</sub> 4 = 2</span></p><p class="ans">উত্তর <b>ঘ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article></div>
+    <h3 class="group">শর্ত <span class="group-n">৩৫–৩৬</span></h3>
+    <div class="exgrid"><article class="ex"><p class="ex-q"><span class="ex-n">৩৫</span><span>কোন শর্তে log<sub>a</sub> a = 1?</span></p><p class="ex-tags"><span class="xt">১৪তম নিবন্ধন · কলেজ</span><span class="xt">১৭তম নিবন্ধন · স্কুল-২</span></p><ol class="ex-o"><li><span class="k">ক</span><span>a &gt; 0</span></li><li><span class="k">খ</span><span>a ≠ 1</span></li><li class="ok"><span class="k">গ</span><span>a &gt; 0, a ≠ 1</span></li><li><span class="k">ঘ</span><span>a ≠ 0, a &gt; 2</span></li></ol><div class="sol"><p class="work"><span>a<sup>1</sup> = a, তাই log<sub>a</sub> a = 1, যদি a লগের ভিত্তি হতে পারে</span><span>ভিত্তি ধনাত্মক হতে হয়, আর 1 হওয়া যায় না (1-এর যেকোনো ঘাত 1)</span><span>শর্ত: a &gt; 0, a ≠ 1</span></p><p class="ans">উত্তর <b>গ</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৩৬</span><span>ln x/(x − 1) এর মান নির্ণয়ের ক্ষেত্রে নিচের কোন শর্তটি প্রযোজ্য?</span></p><p class="ex-tags"><span class="xt">১৬তম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span><span>x &gt; 0 এবং x ≠ 1</span></li><li><span class="k">খ</span><span>x ≥ 0 এবং x ≠ 1</span></li><li><span class="k">গ</span><span>x &gt; 0 অথবা x ≠ 1</span></li><li><span class="k">ঘ</span><span>x ≥ 0 অথবা x ≠ 1</span></li></ol><div class="sol"><p class="work"><span>ln x থাকতে হলে x &gt; 0</span><span>হর x − 1 শূন্য হতে পারে না ⇒ x ≠ 1</span><span>দুটো শর্তই একসঙ্গে লাগবে: x &gt; 0 এবং x ≠ 1</span></p><p class="ans">উত্তর <b>ক</b></p></div><button class="reveal" type="button">সমাধান দেখুন</button></article></div>
+  </section>
+
+  <!-- ৭. অনুশীলনী -->
+  <section class="sec" id="practice">
+    <header class="sec-head">
+      <p class="eyebrow">অংশ ৭</p>
       <h2>অনুশীলনী ও সমাধান</h2>
       <p class="sec-sub">প্রতিটি প্রশ্নের নিচে সমাধান আছে। উপরের “অনুশীলন মোড” চালু করলে সমাধান লুকিয়ে যাবে — আগে নিজে করে তারপর মিলিয়ে নাও।</p>
     </header>
@@ -522,7 +669,7 @@ h3{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.35;ma
   <!-- ৫. ভুল এড়াও -->
   <section class="sec" id="mistakes">
     <header class="sec-head">
-      <p class="eyebrow">অংশ ৫</p>
+      <p class="eyebrow">অংশ ৮</p>
       <h2>ভুল এড়াও</h2>
       <p class="sec-sub">পরীক্ষায় নম্বর কাটে এই জায়গাগুলোতেই।</p>
     </header>
@@ -530,17 +677,27 @@ h3{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.35;ma
       <div class="card list bad">
         <h3>যে ভুলগুলো হয়</h3>
         <ul>
-          <li>লগ থেকে ঘাতে যাওয়ার সময় ভিত্তি-ঘাত উল্টে ফেলা (<span class="m">log<sub>3</sub> x = 4 → x = 3<sup>4</sup></span>, <span class="m">4<sup>2</sup></span> নয়)</li>
+          <li>লগ থেকে ঘাতে যাওয়ার সময় ভিত্তি-ঘাত উল্টে ফেলা (<span class="m">log<sub>3</sub> x = 4 → <span class="nw">x = 3<sup>4</sup></span></span>, <span class="m">4<sup>3</sup></span> নয়)</li>
           <li>সূত্র লাগানোর আগে সহগ (n)-কে ঘাত না বানানো</li>
           <li>ভিন্ন ভিত্তির লগে সরাসরি যোগ-বিয়োগ করা</li>
           <li>মৌলিক সংখ্যা দিয়ে ভাগ করা — ভাগ হয় ঘাত দিয়ে (<span class="m">log<sub>25</sub> 125</span>-এ ৩ ÷ ২, ৫ দিয়ে নয়)</li>
           <li>ভাগের ক্রম উল্টে ফেলা — সবসময় সংখ্যার ঘাত ÷ ভিত্তির ঘাত</li>
           <li>লগের গুণফল দেখেই সরাসরি হিসাব শুরু করা — আগে শিকল মেলাও</li>
+          <li><span class="nw">log<sub>√2</sub> 16</span> = 4 লেখা — ভিত্তি √2, 2 নয়; তাই দ্বিগুণ, 8</li>
+          <li><span class="nw">log<sub>2</sub> (1/64)</span> = 6 লেখা — সংখ্যা 1-এর কম, তাই −6</li>
+          <li><span class="nw">log<sub>x</sub> (1/9)</span> = −2 হলে x = ±3 লেখা — লগের ভিত্তি ঋণাত্মক হয় না, তাই শুধু 3</li>
+          <li><span class="nw">log<sub>10</sub> x</span> = −2 হলে x = 0.001 লেখা — দশমিকের পরে দুই ঘর, তাই 0.01</li>
+          <li>log 3 + log 5 = log 8 লেখা — লগের যোগ মানে ভেতরে গুণ, তাই <span class="nw">log 15</span></li>
         </ul>
       </div>
       <div class="card list good">
         <h3>যে অভ্যাসগুলো রাখবে</h3>
         <ul>
+          <li>লগ দেখলে নিজেকে প্রশ্ন করো: ভিত্তিকে কত ঘাত দিলে সংখ্যাটা হয়?</li>
+          <li>উত্তরের আগে চিহ্ন দেখো: সংখ্যা 1/32 বা 0.001-এর মতো হলে মাইনাস</li>
+          <li>ভিত্তিতে √ থাকলে আগে বর্গ করো: <span class="nw">(2√5)<sup>2</sup> = 20</span></li>
+          <li>√ টুকরো করে ঘাত যোগ করো: 25√5 থেকে <span class="nw">2 + 1/2 = 5/2</span></li>
+          <li>x-এর প্রশ্নে 0 বা ঋণাত্মক অপশন আগে কেটে দাও: লগের ভিত্তি আর সংখ্যা দুটোই ধনাত্মক</li>
           <li>ঘাত বসিয়ে গুণ করে মিলিয়ে নাও: <span class="m">5<sup>2</sup> = 25</span> ✓, <span class="m">5<sup>5</sup> = 3125</span> ✗</li>
           <li>শেষে উত্তর যাচাই করো: <span class="m">25<sup>3/2</sup> = 5<sup>3</sup> = 125</span> ✓</li>
         </ul>

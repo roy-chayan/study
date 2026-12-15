@@ -25,7 +25,7 @@ const FILES = {
 "icons/icon-192.png": "fbba24f8de",
 "icons/icon-512.png": "debc915847",
 "icons/icon-maskable-512.png": "9f63cb53bf",
-"index.html": "28012e7f4b",
+"index.html": "e141a132dd",
 "listen.js": "429301effb",
 "manifest.webmanifest": "07b37c9c70",
 "math/NTRCA গণিত — সব সূত্র MCQ.html": "12d2c26d05",
@@ -51,16 +51,16 @@ const FILES = {
 "notes/gk/বিশ্ব পরিচিতি ও সমসাময়িক ঘটনা.html": "128b0c4858",
 "notes/gk/সংবিধান, শাসনব্যবস্থা ও সংস্কৃতি.html": "42d9c079ec",
 "notes/gk/সাধারণ বিজ্ঞান.html": "5a053910b7",
-"notes/math/অনুপাত, ল.সা.গু-গ.সা.গু ও ঐকিক নিয়ম.html": "0b7cbf459c",
-"notes/math/গড়.html": "8fec60d782",
+"notes/math/অনুপাত, ল.সা.গু-গ.সা.গু ও ঐকিক নিয়ম.html": "4a1af51eaa",
+"notes/math/গড়.html": "5a44759cda",
 "notes/math/জ্যামিতি ও বৃত্ত.html": "00412f382c",
 "notes/math/ত্রিকোণমিতি.html": "4229538615",
 "notes/math/পরিমিতি.html": "d66cd8d725",
-"notes/math/বীজগণিতের সূত্র ও উৎপাদক.html": "a728d92b24",
-"notes/math/লগারিদম.html": "67391493ae",
-"notes/math/শতকরা, লাভ-ক্ষতি ও সুদ.html": "3f665a3218",
+"notes/math/বীজগণিতের সূত্র ও উৎপাদক.html": "00ab97fc6a",
+"notes/math/লগারিদম.html": "5aa28388a9",
+"notes/math/শতকরা, লাভ-ক্ষতি ও সুদ.html": "e2874f6a93",
 "notes/math/সংখ্যা ও ভগ্নাংশ.html": "f1aad04dbc",
-"notes/math/সূচক ও করণী.html": "e43ae9f7bb",
+"notes/math/সূচক ও করণী.html": "a55ca687b8",
 "offline.js": "e747e0fd15",
 "previous/bcs-33/1 প্রিলিমিনারি.html": "65e68444cc",
 "previous/bcs-34/1 প্রিলিমিনারি.html": "44e38db768",
@@ -111,7 +111,7 @@ const FILES = {
 "previous/ntrca-8/3 কলেজ পর্যায়.html": "263ff11945",
 "previous/ntrca-9/1 স্কুল পর্যায়.html": "077d114e9f",
 "previous/ntrca-9/3 কলেজ পর্যায়.html": "d71d0e3ddf",
-"search-index.js": "9aba52befa"
+"search-index.js": "e8174c3661"
 };
 /* </files> */
 
