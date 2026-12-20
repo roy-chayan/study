@@ -25,7 +25,7 @@ const FILES = {
 "icons/icon-192.png": "fbba24f8de",
 "icons/icon-512.png": "debc915847",
 "icons/icon-maskable-512.png": "9f63cb53bf",
-"index.html": "e141a132dd",
+"index.html": "72e7a0881d",
 "listen.js": "429301effb",
 "manifest.webmanifest": "07b37c9c70",
 "math/NTRCA গণিত — সব সূত্র MCQ.html": "12d2c26d05",
@@ -59,7 +59,7 @@ const FILES = {
 "notes/math/বীজগণিতের সূত্র ও উৎপাদক.html": "00ab97fc6a",
 "notes/math/লগারিদম.html": "5aa28388a9",
 "notes/math/শতকরা, লাভ-ক্ষতি ও সুদ.html": "e2874f6a93",
-"notes/math/সংখ্যা ও ভগ্নাংশ.html": "f1aad04dbc",
+"notes/math/সংখ্যা ও ভগ্নাংশ.html": "d9c1602597",
 "notes/math/সূচক ও করণী.html": "a55ca687b8",
 "offline.js": "e747e0fd15",
 "previous/bcs-33/1 প্রিলিমিনারি.html": "65e68444cc",
@@ -111,7 +111,7 @@ const FILES = {
 "previous/ntrca-8/3 কলেজ পর্যায়.html": "263ff11945",
 "previous/ntrca-9/1 স্কুল পর্যায়.html": "077d114e9f",
 "previous/ntrca-9/3 কলেজ পর্যায়.html": "d71d0e3ddf",
-"search-index.js": "e8174c3661"
+"search-index.js": "aed033dfad"
 };
 /* </files> */
 
