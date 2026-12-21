@@ -376,7 +376,7 @@ SEARCH_SKIP = ("overview", "practice", "past")   # note sections that only repea
 SEP = "\x00"                                      # marks a cell or meaning boundary inside one line
 SHOWN_ONLY = "\x01"                               # what follows is shown in the result but is not page text to jump to
 ZERO_WIDTH = re.compile("[‌‍]")
-SEARCH_DROP = re.compile(r'<(script|style|svg|button|template)\b.*?</\1>|<span class="(?:xt|yr|ex-n)">.*?</span>'
+SEARCH_DROP = re.compile(r'<(script|style|svg|button|template)\b.*?</\1>|<span class="(?:xt|yr|ex-n|cl)">.*?</span>'
                          r'|<p class="ex-tags">.*?</p>|<article class="ex">.*?</article>'
                          r'|<header class="sec-head">.*?</header>|<thead>.*?</thead>', re.S)
 SEARCH_BLOCK = re.compile(r"</(?:tr|li|p|h[1-6]|div|dd|dt|blockquote|figcaption|caption|table|ul|ol)>|<br\s*/?>"
@@ -440,6 +440,10 @@ def write_search_index():
             # "Common mistakes" pairs become one line, "ভুল: … → ঠিক: …", so a wrong form never reads like a fact.
             body = re.sub(r'<p class="bad(?: en)?">(.*?)</p>\s*<p class="good(?: en)?">(.*?)</p>',
                           lambda m: f"<p>ভুল:{SEP} {m.group(1)}{SHOWN_ONLY} → ঠিক: {m.group(2)}</p>", body, flags=re.S)
+            # A trap-box line and its reason also become one line: "ভুল: … — কেন".
+            body = re.sub(r'<p class="(?:m|tb) bad">(.*?)</p>\s*<p class="note">(.*?)</p>',
+                          lambda m: f"<p>ভুল:{SEP} {m.group(1)}{SEP} — {m.group(2)}</p>", body, flags=re.S)
+            body = re.sub(r'<span class="bad">', f"ভুল:{SEP} ", body)
             body = re.sub(r"</t[dh]>\s*<t[dh][^>]*>|<small[^>]*>", SEP + " — ", body)
             for line in SEARCH_BLOCK.split(body):
                 raw = plain(line).strip(" —")
