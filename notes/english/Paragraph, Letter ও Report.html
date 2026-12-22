@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paragraph, Letter ও Report</title>
+<meta name="description" content="Paragraph, চিঠি আর report-এর অংশ ও নিয়ম — এক paragraph-এ এক ভাব ও তিন অংশ, topic sentence, linker, cohesion ও coherence, চিঠির ছয় অংশ, report-এর headline, স্থান ও তারিখ আর বিগত পরীক্ষার ১২টি প্রশ্ন">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600&display=swap">
+<style>
+/* Notes layout (same design as the other notes): rules as tables and cards, common mistakes,
+   then past exam questions with hidden answers. */
+:root{
+  --paper:#F5F8F4; --card:#FFFFFF; --ink:#18231C; --muted:#5B6D61;
+  --accent:#14624A; --accent-soft:#E4EFE7; --gold:#8A6212; --gold-soft:#F6EFDD;
+  --bad:#A3412E; --bad-soft:#F8EAE6;
+  --line:#D9E3DB; --shadow:0 1px 2px rgba(20,60,45,.06),0 8px 22px rgba(20,60,45,.05);
+  --display:"Noto Serif Bengali",Georgia,serif;
+  --body:"Noto Sans Bengali",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E1411; --card:#151E19; --ink:#E5EDE7; --muted:#95A89C;
+  --accent:#63C49A; --accent-soft:#18271F; --gold:#D6A94A; --gold-soft:#241F13;
+  --bad:#E58B78; --bad-soft:#2A1915;
+  --line:#26332B; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.28);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1411; --card:#151E19; --ink:#E5EDE7; --muted:#95A89C;
+  --accent:#63C49A; --accent-soft:#18271F; --gold:#D6A94A; --gold-soft:#241F13;
+  --bad:#E58B78; --bad-soft:#2A1915;
+  --line:#26332B; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.28);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+p{margin:0}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 72px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Header */
+.top{padding-block:40px 24px}
+.kicker{font-size:12px;letter-spacing:.12em;color:var(--gold);font-weight:600;margin-bottom:10px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,7vw,46px);line-height:1.2;margin:0}
+.lede{color:var(--muted);margin-top:10px;max-width:58ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+
+/* Sticky bar: one row, so it never covers the page on phones. Home stays on the
+   left and the mode button on the right; the section chips between them scroll sideways. */
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-block:1px solid var(--line);padding-block:8px}
+.bar-row{display:flex;gap:8px;align-items:center}
+.bar-row>*{flex:none}
+.bar-row>.bar-scroll{flex:1 1 auto;min-width:0;display:flex;gap:8px;overflow-x:auto;
+  padding:3px 2px;scrollbar-width:none}
+.bar-scroll::-webkit-scrollbar{display:none}
+.bar-scroll>*{flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);text-decoration:none;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip-n{color:var(--muted)}
+.mode{margin-left:auto;font-family:inherit;font-size:13px;font-weight:600;color:var(--card);
+  background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:6px 14px;cursor:pointer}
+.mode[aria-pressed="true"]{background:var(--gold-soft);color:var(--gold);border-color:var(--gold)}
+
+/* Sections */
+.sec{padding-top:44px}
+.sec-head{margin-bottom:20px}
+.eyebrow{font-size:12px;letter-spacing:.1em;color:var(--gold);font-weight:600;margin-bottom:2px}
+h2{font-family:var(--display);font-size:clamp(24px,4.5vw,30px);font-weight:700;line-height:1.3;margin:0}
+.sec-sub{color:var(--muted);margin-top:4px;max-width:62ch}
+h3{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.35;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px;align-items:start}
+.note{font-size:14.5px;color:var(--muted);margin-top:10px}
+.tip{margin-top:14px;padding:10px 14px;border-radius:8px;background:var(--gold-soft);
+  border-left:3px solid var(--gold);font-size:15px}
+.tip b{color:var(--gold)}
+.warn{margin-top:14px;padding:10px 14px;border-radius:8px;background:var(--bad-soft);
+  border-left:3px solid var(--bad);font-size:15px}
+.warn b{color:var(--bad)}
+.eq{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.5}
+
+/* Concept */
+.hero{text-align:center;background:var(--accent-soft);border-color:transparent;box-shadow:none;padding:30px 20px}
+.hero-f{font-family:var(--display);font-weight:700;font-size:clamp(21px,5vw,30px);line-height:1.45}
+.hero-f .op{color:var(--accent)}
+.hero-sub{margin-top:10px;color:var(--muted);font-size:15px}
+.f-tag{font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:.02em;margin-bottom:6px}
+.star{color:var(--gold)}
+
+/* Worked examples */
+.q{background:var(--gold-soft);border-radius:8px;padding:10px 14px;font-size:15.5px}
+.q-tag{font-size:12px;font-weight:600;color:var(--gold);margin-right:6px}
+.work{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px;font-size:15.5px}
+.work li{position:relative;padding-left:18px}
+.work li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.work .res{font-weight:600}
+.work .res b{color:var(--accent)}
+.ex-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:600;color:var(--card);background:var(--accent);border-radius:999px;padding:2px 10px}
+.types{display:grid;gap:14px}
+.methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}
+.method{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.method-h{font-weight:600;color:var(--accent);font-size:14.5px}
+.method .work{margin-top:6px}
+.formula{margin-top:12px;padding:10px 14px;border-radius:8px;border:1px dashed var(--accent);
+  background:var(--accent-soft);font-size:15px}
+.formula b{color:var(--accent)}
+
+/* Summary table */
+.sum{width:100%;border-collapse:collapse;font-size:15.5px}
+.sum th{text-align:left;font-size:12.5px;letter-spacing:.04em;color:var(--muted);font-weight:600;
+  padding:0 14px 10px;border-bottom:1px solid var(--line)}
+.sum td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.sum tr:last-child td{border-bottom:0}
+.sum td:first-child{font-weight:600;width:38%}
+.sum td:last-child{font-family:var(--display);font-weight:700;color:var(--accent)}
+.table-card{padding:16px 6px 6px}
+
+/* Exercises */
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:10px}
+.ex-q{display:flex;gap:10px;align-items:baseline;font-size:15.5px}
+.ex-n{color:var(--accent);font-weight:700;min-width:1.5em;flex:none}
+.sol{border-top:1px dashed var(--line);padding-top:4px}
+.sol .work{font-size:14.5px;color:var(--muted);margin-top:6px}
+.ans{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.ans b{font-family:var(--display);font-size:18px;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);padding:0 10px;border-radius:6px}
+.hint{font-size:13.5px;color:var(--muted);margin-top:6px}
+.hint .x{color:var(--bad);font-weight:600}
+.reveal{display:none;align-self:flex-start;font-family:inherit;font-size:13px;font-weight:600;color:var(--accent);
+  background:var(--accent-soft);border:1px dashed var(--accent);border-radius:8px;padding:5px 12px;cursor:pointer}
+.practice .ex:not(.shown) .sol{display:none}
+.practice .ex:not(.shown) .reveal{display:inline-flex}
+
+@media (max-width:420px){.card:not(.table-card){padding:16px}.sum td,.sum th{padding-inline:10px}}
+
+/* Exam tags: confirmed past-exam appearances */
+.xt{display:inline-block;font-family:var(--body);font-size:11.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);
+  border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px;white-space:nowrap;line-height:1.75;vertical-align:1px}
+.en s{color:var(--bad);text-decoration-thickness:1.5px}
+
+/* a / an word chips */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.wlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.w{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line);border-radius:10px;padding:6px 11px;background:var(--paper)}
+.w b{color:var(--accent)}
+.w small{color:var(--muted);font-size:12.5px}
+.w .xt{margin:3px 0 0}
+
+/* Rule tables: two or three columns that wrap instead of scrolling */
+.rt{width:100%;border-collapse:collapse;font-size:15px}
+.rt th{text-align:left;font-size:12.5px;letter-spacing:.04em;color:var(--muted);font-weight:600;padding:0 14px 10px;border-bottom:1px solid var(--line)}
+.rt td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.rt tr:last-child td{border-bottom:0}
+.rt td:first-child{width:42%;font-weight:500}
+.rt b{color:var(--accent)}
+.rt3 td:first-child{width:auto}
+.pp{font-family:var(--display);font-weight:700;color:var(--accent);white-space:nowrap}
+@media (max-width:560px){
+  .rt thead{display:none}
+  .rt tr{display:block;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .rt tr:last-child{border-bottom:0}
+  .rt td{display:block;padding:0;border:0;width:auto!important}
+  .rt td+td{margin-top:4px;color:var(--muted)}
+  .rt td.en{color:var(--ink)}
+}
+
+/* Preposition list */
+.find{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.find:focus{outline:2px solid var(--accent);outline-offset:1px}
+.find-n{font-size:13px;color:var(--muted);margin:-4px 0 12px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.pi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.pw{font-size:16px;font-weight:600}
+.pw b{color:var(--accent);font-family:var(--display)}
+.pm{font-size:14px;color:var(--muted)}
+.pe{font-size:14px;margin-top:4px;font-style:italic}
+.pi .xt{margin:6px 6px 0 0}
+
+/* Pairs and mistakes */
+.pc h3{font-size:17px;color:var(--accent)}
+.pc p{font-size:15px;margin-top:6px}
+.pc b{color:var(--accent)}
+.mlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.m .bad{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
+.m .good{color:var(--accent);font-weight:600;margin-top:2px}
+.m .bad::before{content:"✗ ";text-decoration:none;display:inline-block}
+.m .good::before{content:"✓ "}
+.m .why{font-size:13.5px;color:var(--muted);margin-top:4px}
+.dlist{display:grid;gap:8px;margin-top:8px}
+.dlist p{font-size:15px}
+
+/* Link to the MCQ page */
+.cta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:44px;text-decoration:none;color:inherit}
+.cta:hover{border-color:var(--accent)}
+.cta h3{color:var(--accent)}
+.cta .arrow{font-size:22px;color:var(--accent)}
+
+
+/* Transformation: three-column conversion table */
+.conv .lab td{padding:14px 14px 4px;border-bottom:0;font-size:13px;font-weight:600;color:var(--accent)}
+.conv .lab .xt{vertical-align:0}
+.conv td{width:33.3%}
+.conv td:first-child{width:33.3%;font-weight:400}
+.cl{display:none}
+@media (max-width:560px){
+  .conv .lab{padding-bottom:0;border-bottom:0}
+  .conv .lab td{padding:0}
+  .conv tr:not(.lab) td+td{margin-top:6px}
+  .conv tr:not(.lab) td{color:var(--ink)}
+  .cl{display:block;font-family:var(--body);font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.03em}
+}
+
+/* Degree pattern cards */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.deg p:not(.f-tag):not(.note):not(.dtags){display:flex;flex-direction:column;gap:0;font-size:15px;margin-top:8px}
+.dl{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.03em}
+.deg b{color:var(--accent)}
+.dtags{margin-top:8px}
+.dtags .xt{margin:4px 6px 0 0}
+
+/* Past questions */
+.group{display:flex;align-items:baseline;gap:10px;margin:30px 0 12px;font-size:18px}
+.group:first-of-type{margin-top:0}
+.group-n{font-family:var(--body);font-size:13px;font-weight:500;color:var(--muted)}
+.ex-tags{margin-top:-4px}
+.ex-tags .xt{margin:0 6px 0 0}
+.ex-o{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14.5px}
+.ex-o li{display:flex;gap:8px;align-items:baseline}
+.ex-o .k{flex:none;width:1.3em;color:var(--muted);font-weight:600}
+.ex-o li.ok{color:var(--accent);font-weight:600}
+.practice .ex:not(.shown) .ex-o li.ok{color:inherit;font-weight:inherit}
+.hint .nb{color:var(--gold);font-weight:600}
+/* Shortcut part: elimination checks, the connector map by meaning, and per-type cards */
+.sc h3{font-size:17px;color:var(--accent)}
+.sc-h{margin-top:28px}
+.sc-sub{font-size:14.5px;color:var(--muted);margin:4px 0 10px}
+.sc-sub a{color:var(--accent);font-weight:600}
+.sc-n{font-size:12.5px;color:var(--muted);margin-top:2px}
+.sc .work{margin-top:8px;font-size:15px;gap:6px}
+.sc .work b{color:var(--accent)}
+.sc .formula{font-size:14.5px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;align-items:start}
+.map td,.map td:first-child{width:25%}
+.map td:first-child{font-weight:600;color:var(--accent)}
+@media (max-width:560px){
+  .map td+td{display:grid;grid-template-columns:5.6em 1fr;gap:8px;align-items:baseline}
+  .map .cl{display:block}
+}
+/* ধাপ-style shared styles (same as the maths notes) */
+.sec:not(#practice):not(#mistakes) .card>h3{margin-bottom:10px}
+.sh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:34px 0 4px}
+.sh-n{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--card);
+  background:var(--gold);border-radius:999px;padding:1px 10px;line-height:1.7}
+.sh-sub{color:var(--muted);font-size:15px;margin:0 0 12px;max-width:66ch}
+.hero+.sh{margin-top:30px}
+.steps{list-style:bengali;margin:0;padding-left:1.5em;display:grid;gap:5px;font-size:15px}
+.cue{font-size:14px;color:var(--muted);margin:-4px 0 10px}
+.box{margin-top:12px;background:var(--paper);border-radius:8px;padding:10px 14px;font-family:var(--display);font-weight:700;font-size:15.5px}
+.box>span{display:block}
+.box small,.rt small{font-family:var(--body);font-weight:500;font-size:12.5px;color:var(--muted);margin-left:6px}
+.card .note+.note{margin-top:6px}
+.ftags{margin-top:8px}
+.ftags .xt{margin:4px 6px 0 0}
+.card+.pair,.table-card+.card,.pair+.card,.pair+.table-card,.card+.table-card{margin-top:14px}
+.sec .pair>.card{margin-top:0}
+.tri{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.nw{white-space:nowrap}
+.trap{background:var(--bad-soft);border-color:transparent;box-shadow:none;margin-top:14px}
+.trap h3{color:var(--bad)}
+.trap-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.trap-row>div{background:var(--card);border-radius:8px;padding:10px 14px}
+.trap-row .note{margin-top:4px}
+.tb{font-family:var(--display);font-weight:700}
+.tb.bad::before{content:"✗ ";color:var(--bad)}
+/* Place-of-articulation table and the 2×2 glide table */
+.pl{width:100%;border-collapse:collapse;font-size:15px;text-align:center}
+.pl th{font-size:12.5px;color:var(--muted);font-weight:600;padding:0 6px 10px;border-bottom:1px solid var(--line)}
+.pl td{padding:10px 6px;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:700}
+.pl tr:last-child td{border-bottom:0}
+.pl td:first-child,.pl th:first-child{text-align:left;padding-left:14px;font-family:var(--body);font-weight:600}
+.pl td small{display:block;font-family:var(--body);font-weight:500;font-size:13px;color:var(--muted)}
+.pl b{color:var(--accent)}
+.rt.r3 td:first-child{width:24%}
+.rt.q8 td:first-child{width:46%}
+.rt .no{color:var(--bad)}
+/* Drawings */
+.fig{margin:0}
+.fig svg{display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
+.fig text{font-family:var(--display);font-size:15px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.fig text.lb{font-family:var(--body);font-size:12.5px;font-weight:500;fill:var(--muted)}
+.fig text.st{font-family:var(--body);font-size:13.5px;font-weight:600;text-anchor:start}
+.fig text.on{fill:var(--card)}
+.rt .bad{color:var(--bad)}
+.box .op{color:var(--accent)}
+.tip+.card,.tip+.pair,.trap+.tip{margin-top:14px}
+.tip a,.note a{color:var(--accent);font-weight:600}
+.fig text.lt{font-size:72px;font-weight:600}
+.fig text.mid{text-anchor:middle}
+.fig .pt{fill:none;stroke:var(--accent);stroke-width:2}
+.steps .bad,.box .bad{color:var(--bad)}
+.fig .br{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
+.rt u{text-decoration:underline 3px var(--gold);text-underline-offset:6px;text-decoration-skip-ink:none}
+.fig .bx{fill:var(--card);stroke:var(--muted);stroke-width:1.2}
+.fig .bo{fill:var(--accent);stroke:var(--accent);stroke-width:1.2}
+.fig .bg{fill:var(--gold-soft);stroke:var(--gold);stroke-width:1.2}
+.fig .ln{fill:none;stroke:var(--muted);stroke-width:1.4}
+.fig .ar{fill:var(--muted)}
+.fig figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
+.mn{color:var(--ink);font-family:var(--display);font-weight:700;font-size:18px;line-height:1.6}
+.mn b{color:var(--accent)}
+.habits{margin-top:14px}
+.habits h3{color:var(--accent);margin-bottom:10px}
+.habits .steps{gap:8px}
+@media (max-width:420px){.pl{font-size:14px}.pl td,.pl th{padding-inline:4px}.pl td:first-child,.pl th:first-child{padding-left:10px}}
+/* This note: drawings */
+.fig tspan.hl{fill:var(--accent)}
+.fig tspan.mu{fill:var(--muted);font-weight:500}
+.fig text.e{font-family:var(--body);font-size:13.5px;font-weight:600}
+.fig text.sm{font-size:12.5px}
+.fig .cv{fill:var(--paper);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+.nw{white-space:nowrap}
+</style>
+<!-- offline --><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#F5F8F4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0E1411" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="পড়াশোনা"><script src="../../offline.js" defer></script><script src="../../listen.js" defer></script><!-- /offline -->
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="kicker">ইংরেজি · গ্রামার · নোট</p>
+    <h1>Paragraph, Letter ও Report</h1>
+    <p class="lede">Paragraph, চিঠি আর report: কোনটায় কয়টা অংশ, কোনটায় কী লাগতেই হয়। ছোট নোট, একবার পড়লেই হয়। ৩৩টি নিবন্ধন প্রশ্নপত্রের ৬টিতে এখান থেকে প্রশ্ন এসেছে, সবগুলো ৭ম থেকে ৯ম নিবন্ধনে; তাই আগে বড় নোটগুলো শেষ করো। সবুজ ট্যাগ মানে সেখান থেকে বিগত শিক্ষক নিবন্ধনে প্রশ্ন এসেছে।</p>
+    <p class="meta"><span>ধাপ <b>৭</b></span><span>বিগত প্রশ্ন <b>১২</b></span><span>বিষয় <b>ইংরেজি</b></span></p>
+  </header>
+
+  <nav class="bar" aria-label="অংশ"><div class="bar-row"><!-- home-link --><style>.home-link{display:inline-flex;align-items:center;gap:6px;padding:5px 14px 5px 11px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;text-decoration:none;color:var(--accent,#14624A);background:var(--accent-soft,#E4EFE7);border:1px solid var(--accent,#14624A);border-color:color-mix(in srgb,var(--accent,#14624A) 35%,transparent);transition:background .15s,color .15s}.home-link:hover{background:var(--accent,#14624A);color:var(--card,#fff);border-color:var(--accent,#14624A)}.home-link:focus-visible{outline:2px solid var(--accent,#14624A);outline-offset:2px}.home-link svg{width:15px;height:15px;flex:none}.home-sep{width:1px;height:22px;background:var(--line,#D9E3DB);margin-inline:2px}</style><a class="home-link" href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>হোম</span></a><span class="home-sep" aria-hidden="true"></span><!-- /home-link -->
+      <div class="bar-scroll">
+        <a class="chip" href="#check">এক নজরে</a>
+        <a class="chip" href="#para">Paragraph</a>
+        <a class="chip" href="#letter">Letter</a>
+        <a class="chip" href="#report">Report</a>
+        <a class="chip" href="#mistakes">সাধারণ ভুল</a>
+        <a class="chip" href="#practice">বিগত প্রশ্ন <span class="chip-n">১২</span></a>
+      </div>
+      <button class="mode" id="mode" type="button" aria-pressed="false">অনুশীলন মোড</button>
+    </div></nav>
+
+  <section class="sec" id="check">
+    <header class="sec-head"><p class="eyebrow">অংশ ১</p><h2>এক নজরে: প্রশ্নের একটা শব্দ দেখেই উত্তর</h2>
+      <p class="sec-sub">রচনা লিখতে হয় না। শুধু কোন লেখায় কী থাকে, সেটা জানলেই হয়।</p></header>
+    <div class="card hero"><p class="hero-f"><span class="en">para</span> ১ <span class="op">→</span> অংশ ৩ <span class="op">→</span> চিঠি ৬</p><p class="hero-sub">এই তিন সংখ্যাতেই ১২টার মধ্যে ৫টা প্রশ্ন শেষ। এই নোটের প্রশ্ন এসেছে ৩৩টি নিবন্ধন প্রশ্নপত্রের ৬টিতে, সবগুলো ৭ম, ৮ম ও ৯ম নিবন্ধনে।</p></div>
+    
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>শব্দ থেকে উত্তর</span></h3>
+    <p class="sh-sub">বাঁয়ের শব্দটা প্রশ্নে খোঁজো, ডানেরটা অপশনে।</p>
+    <div class="card table-card"><table class="rt q8"><thead><tr><th>প্রশ্নে আছে</th><th>উত্তর</th></tr></thead><tbody><tr><td><span class="en">how many paragraphs, theme</span></td><td><b><span class="en">one</span></b><span class="xt">৭ম নিবন্ধন</span></td></tr><tr><td><span class="en">parts</span> … <span class="en">paragraph</span></td><td><b><span class="en">three</span></b><span class="xt">৮ম নিবন্ধন</span></td></tr><tr><td><span class="en">parts</span> … <span class="en">letter</span></td><td><b><span class="en">six</span></b><span class="xt">৯ম নিবন্ধন</span></td></tr><tr><td><span class="en">must have</span></td><td><b><span class="en">a single idea or topic</span></b><span class="xt">৯ম নিবন্ধন</span></td></tr><tr><td><span class="en">main idea</span></td><td><b><span class="en">topic sentence</span></b><span class="xt">৮ম নিবন্ধন</span></td></tr><tr><td><span class="en">linkers</span>; <span class="en">cohesion, coherence</span></td><td><b><span class="en">Paragraph</span></b><span class="xt">৮ম নিবন্ধন</span><span class="xt">৯ম নিবন্ধন</span></td></tr><tr><td><span class="en">date and place of writing</span></td><td><b><span class="en">Report</span></b><span class="xt">৭ম নিবন্ধন</span></td></tr><tr><td><span class="en">News Report</span></td><td><b><span class="en">headline</span></b><span class="xt">৯ম নিবন্ধন</span></td></tr></tbody></table></div>
+    <p class="tip"><b>কতটা সময় দেবে:</b> ১০ম নিবন্ধন থেকে সাইটের কোনো প্রশ্নপত্রে ইংরেজি অংশে এমন প্রশ্ন পাওয়া যায়নি। তাই একবার পড়ে টেবিলটা মনে রাখলেই যথেষ্ট।</p>
+  </section>
+
+  <section class="sec" id="para">
+    <header class="sec-head"><p class="eyebrow">অংশ ২</p><h2><span class="en">Paragraph</span></h2>
+      <p class="sec-sub">একটাই অনুচ্ছেদ, একটাই মূল ভাব, তিনটা অংশ।</p></header>
+    <div class="card hero"><p class="hero-f"><span class="en">One idea</span> · <span class="en">Three parts</span></p><p class="hero-sub">এসেছে ৩৩টি নিবন্ধন প্রশ্নপত্রের ৬টিতে।</p></div>
+    
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>এক <span class="en">paragraph</span>, এক ভাব</span></h3>
+    <p class="sh-sub"><span class="en">paragraph</span> মানেই এক অনুচ্ছেদ, আর তাতে মূল কথা একটাই।</p>
+    <div class="card"><h3>একের বেশি দেখলে কাটো</h3><ol class="steps"><li><span class="en">theme</span> কয়টা? <b><span class="en">one</span></b>।<span class="xt">৭ম নিবন্ধন</span></li><li>ভেতরে <span class="en">para</span> কয়টা? <b><span class="en">one</span></b>। নিজেই তো একটা <span class="en">para</span>।<span class="xt">৭ম নিবন্ধন</span></li><li>কী থাকতেই হবে? <b><span class="en">a single idea or topic</span></b>। <span class="en"><s>topics</s></span> আর <span class="en"><s>more than one para</s></span> একের বেশি, তাই বাদ।<span class="xt">৯ম নিবন্ধন</span></li></ol><p class="box"><span><span class="en">idea</span> এক, <span class="en">para</span> এক</span></p></div>
+    
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>তিন অংশ: শুরু, মাঝ, শেষ</span></h3>
+    <p class="sh-sub"><span class="en">para</span> একটা হলেও তার ভেতরে তিন রকম বাক্য থাকে।</p>
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 340 236" role="img" aria-label="একটা paragraph-এর তিন অংশ। ওপরে topic sentence, মাঝে supporting sentences, নিচে concluding sentence। পুরোটা মিলে একটাই para"><rect class="bx" x="8" y="20" width="324" height="208" rx="10"/><text class="lb" x="170" y="10">এক paragraph = এক para</text><rect class="bo" x="24" y="34" width="292" height="42" rx="9"/><text class="e on" x="170" y="56">Topic sentence</text><text class="lb" x="170" y="90">মূল ভাব</text><rect class="bg" x="24" y="104" width="292" height="46" rx="9"/><text class="e" x="170" y="128">Supporting sentences</text><text class="lb" x="170" y="164">কারণ, উদাহরণ</text><rect class="bg" x="24" y="176" width="292" height="42" rx="9"/><text class="e" x="170" y="198">Concluding sentence</text></svg><figcaption><span class="en">para</span> একটা, অংশ তিনটা।</figcaption></figure><div class="card"><h3><span class="en">para</span> নাকি <span class="en">parts?</span></h3><ol class="steps"><li>প্রশ্নে <b><span class="en">paragraphs</span></b> থাকলে <b><span class="en">one</span></b>, <b><span class="en">parts</span></b> থাকলে <b><span class="en">three</span></b>। এক শব্দে উত্তর বদলায়।<span class="xt">৭ম নিবন্ধন</span><span class="xt">৮ম নিবন্ধন</span></li><li>‘… <span class="en">important parts in a single para’</span>: <span class="en">single para</span> দেখে 1 বেছো না। প্রশ্ন <span class="en">parts</span> নিয়ে, তাই <b>3</b>।<span class="xt">৮ম নিবন্ধন</span></li><li>মূল ভাব থাকে <b><span class="en">topic sentence</span></b>-এ।<span class="xt">৮ম নিবন্ধন</span></li><li><span class="en"><s>first sentence</s></span> কেন নয়? <span class="en">topic sentence</span> বেশির ভাগ সময় শুরুতে থাকে, তবে মাঝে বা শেষেও থাকতে পারে। জায়গা নয়, কাজ দেখে নাম।</li></ol><p class="box"><span><span class="en">main idea</span> = <span class="en">topic sentence</span></span></p></div></div>
+    <div class="card table-card"><table class="rt q8"><thead><tr><th>অংশ</th><th>উদাহরণ</th></tr></thead><tbody><tr><td><b><span class="en">Topic sentence</span></b>: মূল কথা</td><td><span class="en">Morning walk is good for health.</span></td></tr><tr><td><b><span class="en">Supporting sentences</span></b>: কারণ, উদাহরণ</td><td><b><span class="en">First</span></b>, <span class="en">it keeps our body fit.</span> <b><span class="en">Moreover</span></b>, <span class="en">it makes our mind fresh.</span></td></tr><tr><td><b><span class="en">Concluding sentence</span></b>: শেষ কথা</td><td><b><span class="en">So</span></b>, <span class="en">we should walk every morning.</span></td></tr></tbody></table></div>
+    
+    <h3 class="sh"><span class="sh-n">ধাপ ৩</span> <span><span class="en">Linker, cohesion, coherence</span></span></h3>
+    <p class="sh-sub">তিনটাই জোড়া লাগানোর কথা বলে। তিনটাতেই ভাবো <span class="en">Paragraph</span>।</p>
+    <div class="card table-card"><table class="rt q8"><thead><tr><th>শব্দ</th><th>মানে</th></tr></thead><tbody><tr><td><b><span class="en">Linker</span></b></td><td>বাক্য জোড়ার শব্দ: <span class="en">First, Moreover, However, So</span><span class="xt">৮ম নিবন্ধন</span></td></tr><tr><td><b><span class="en">Cohesion</span></b></td><td>বাক্যে বাক্যে <b>শব্দের</b> জোড়া: <span class="en">linker, pronoun</span> দিয়ে<span class="xt">৯ম নিবন্ধন</span></td></tr><tr><td><b><span class="en">Coherence</span></b></td><td>আগের কথার সঙ্গে পরের কথার <b>ভাবের</b> মিল<span class="xt">৯ম নিবন্ধন</span></td></tr></tbody></table></div>
+    <p class="tip"><span class="en">essay</span> আর <span class="en">report-</span>এও <span class="en">linker</span> লাগে। তবু প্রশ্নে <span class="en">Paragraph</span> অপশনে থাকলে সেটাই নাও: দুটো প্রশ্নেই উত্তর ছিল <span class="en">Paragraph</span>। কোন <span class="en">linker</span> কোথায় বসে, সেটা <span class="en">Transformation</span> নোটের <span class="en">Linker</span> অংশে।</p>
+  </section>
+
+  <section class="sec" id="letter">
+    <header class="sec-head"><p class="eyebrow">অংশ ৩</p><h2><span class="en">Letter</span></h2>
+      <p class="sec-sub">চিঠির ওপর থেকে নিচে পাঁচ, আর খামে এক।</p></header>
+    <div class="card hero"><p class="hero-f">ভেতরে ৫ + খামে ১ = ৬</p><p class="hero-sub">এসেছে ৩৩টি নিবন্ধন প্রশ্নপত্রের ১টিতে।</p></div>
+    
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>ছয় অংশ</span></h3>
+    <p class="sh-sub">ছবিতে ওপর থেকে নিচে একবার চোখ বোলাও, তাহলেই ক্রমটা মনে থাকবে।</p>
+    <div class="pair"><figure class="card fig"><svg viewBox="0 0 340 268" role="img" aria-label="চিঠির ছয় অংশ। ভেতরে heading, salutation, body, closing, signature। বাইরের খামে superscription"><text class="lb" x="105" y="12">চিঠি: ভেতরে</text><text class="lb" x="272" y="12">খাম: বাইরে</text><rect class="bx" x="8" y="24" width="196" height="238" rx="8"/><rect class="bg" x="100" y="34" width="94" height="30" rx="9"/><text class="e" x="147" y="50">1 Heading</text><rect class="bg" x="18" y="74" width="112" height="30" rx="9"/><text class="e" x="74" y="90">2 Salutation</text><rect class="bo" x="18" y="114" width="176" height="58" rx="9"/><text class="e on" x="106" y="144">3 Body</text><rect class="bg" x="82" y="182" width="112" height="30" rx="9"/><text class="e" x="138" y="198">4 Closing</text><rect class="bg" x="82" y="222" width="112" height="30" rx="9"/><text class="e" x="138" y="238">5 Signature</text><rect class="bx" x="212" y="92" width="122" height="92" rx="8"/><rect class="bg" x="306" y="99" width="20" height="24" rx="3"/><text class="e" x="273" y="140" style="font-size:12px">6 Superscription</text><text class="lb" x="273" y="164">প্রাপকের ঠিকানা</text></svg><figcaption>ভেতরে পাঁচ, খামে এক: মোট ছয়।</figcaption></figure><div class="card"><h3>নামগুলো চেনো</h3><ol class="steps"><li><b><span class="en">Heading</span></b>: লেখকের ঠিকানা ও তারিখ।</li><li><b><span class="en">Salutation</span></b>: সম্ভাষণ, <span class="en">Dear Rahim</span>।</li><li><b><span class="en">Body</span></b>: মূল কথা।</li><li><b><span class="en">Closing</span></b>: বিদায়, <span class="en">Yours sincerely</span>। কোনো কোনো বইয়ে নাম <span class="en">subscription</span>।</li><li><b><span class="en">Signature</span></b>: স্বাক্ষর।</li><li><b><span class="en">Superscription</span></b>: খামের ওপর প্রাপকের নাম-ঠিকানা।</li></ol><p class="box"><span><span class="en">parts in a letter</span> = <span class="en">Six</span></span></p><p class="ftags"><span class="xt">৯ম নিবন্ধন</span></p></div></div>
+    <p class="tip"><b>বাংলা প্রশ্নে সাবধান:</b> ‘পত্রের <b>প্রধান</b> অংশ কয়টি’ হলে উত্তর দুইটি (শিরোনাম, পত্রগর্ভ)। ইংরেজি প্রশ্নে সব অংশ গোনা হয়েছে, তাই <span class="en">Six</span>, আর <span class="en">Two</span> সেখানে ভুল অপশন। বাংলা চিঠির বাকি নিয়ম: <a href="../bengali/%E0%A6%AD%E0%A6%BE%E0%A6%B7%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%A4%E0%A6%BF%2C%20%E0%A6%AF%E0%A6%A4%E0%A6%BF%E0%A6%9A%E0%A6%BF%E0%A6%B9%E0%A7%8D%E0%A6%A8%20%E0%A6%93%20%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A7%8D%E0%A6%AE%E0%A6%BF%E0%A6%A4%E0%A6%BF.html#patra">ভাষারীতি নোটের পত্র অংশ</a>।</p>
+  </section>
+
+  <section class="sec" id="report">
+    <header class="sec-head"><p class="eyebrow">অংশ ৪</p><h2><span class="en">Report</span></h2>
+      <p class="sec-sub">খবরের মতো লেখা: কোথায়, কবে, কী ঘটেছে।</p></header>
+    <div class="card hero"><p class="hero-f"><span class="en">Headline + Place + Date</span></p><p class="hero-sub">এসেছে ৩৩টি নিবন্ধন প্রশ্নপত্রের ৩টিতে।</p></div>
+    
+    <h3 class="sh"><span class="sh-n">ধাপ ১</span> <span>শিরোনাম, স্থান, তারিখ</span></h3>
+    <p class="sh-sub">খবরের কাগজের একটা খবর মনে করো: ওপরে বড় শিরোনাম, তার নিচে স্থান ও তারিখ।</p>
+    <div class="card"><ol class="steps"><li>কোন লেখায় স্থান ও তারিখ লাগে? <b><span class="en">Report</span></b>। <span class="en"><s>Paragraph</s></span>, <span class="en"><s>Essay</s></span>, <span class="en"><s>Novel</s></span>: কোনোটাতেই লাগে না।<span class="xt">৭ম নিবন্ধন</span></li><li><span class="en">News Report-</span>এ খুব জরুরি কী? <b><span class="en">A short eye-catching head line</span></b>। আগে চোখে পড়ে ওটাই।<span class="xt">৯ম নিবন্ধন</span></li><li><span class="en"><s>An introduction</s></span>, <span class="en"><s>A description</s></span>, <span class="en"><s>Conclusion</s></span> অনেক লেখাতেই থাকে। <span class="en">headline-</span>ই খবরের আলাদা চিহ্ন।</li></ol><p class="box"><span><span class="en">report</span> = <span class="en">headline, place, date</span></span></p></div>
+    
+    <h3 class="sh"><span class="sh-n">ধাপ ২</span> <span>যে উত্তর নিয়ে সন্দেহ আছে</span></h3>
+    <p class="sh-sub"><span class="en">A report is usually written in</span>– প্রশ্নটার উত্তরমালা আর লেখার নিয়ম মেলে না।</p>
+    <div class="card"><ol class="steps"><li>উত্তরমালায় ঘ: <b><span class="en">implicit language</span></b>।<span class="xt">৮ম নিবন্ধন</span></li><li><span class="en">implicit</span> মানে ইঙ্গিতে বলা। অথচ <span class="en">report-</span>এ কথা থাকে সোজা ও পরিষ্কার।</li><li>সাধারণ নিয়মে <span class="en">report</span> লেখা হয় <span class="en">third person-</span>এ, <b><span class="en">indirect speech</span></b>-এ (<span class="en">He said that</span> …)। সেই হিসেবে উত্তর হওয়ার কথা ক।</li><li>নিয়মটা মনে রাখো: <span class="en">report</span> = <span class="en">third person, indirect speech</span>। ঘ শুধু এই এক প্রশ্নের উত্তরমালার কথা।</li></ol></div>
+  </section>
+
+  <section class="sec" id="mistakes">
+    <header class="sec-head"><p class="eyebrow">অংশ ৫</p><h2>সাধারণ ভুল</h2>
+      <p class="sec-sub">বিগত প্রশ্নের ভুল অপশন থেকে বাছাই করা ৭টি।</p></header>
+    <div class="mlist"><div class="m"><p class="bad en">three</p><p class="good en">one</p><p class="why"><span class="en">How many paragraphs?</span> <span class="en">para</span> গুনতে বলেছে, অংশ নয়।<span class="xt">৭ম নিবন্ধন</span></p></div><div class="m"><p class="bad en">1</p><p class="good en">3</p><p class="why"><span class="en">single para</span> দেখে 1 নয়। গুনতে বলেছে <span class="en">parts</span>।<span class="xt">৮ম নিবন্ধন</span></p></div><div class="m"><p class="bad en">first sentence</p><p class="good en">topic sentence</p><p class="why"><span class="en">topic sentence</span> সব সময় প্রথমে থাকে না।<span class="xt">৮ম নিবন্ধন</span></p></div><div class="m"><p class="bad en">topics</p><p class="good en">a single idea or topic</p><p class="why">এক <span class="en">paragraph</span>, এক ভাব। বহুবচন কাটো।<span class="xt">৯ম নিবন্ধন</span></p></div><div class="m"><p class="bad en">Two</p><p class="good en">Six</p><p class="why">দুইটি হলো বাংলা প্রশ্নের ‘প্রধান’ অংশ। ইংরেজিতে সব অংশ মিলে ছয়।<span class="xt">৯ম নিবন্ধন</span></p></div><div class="m"><p class="bad en">Essay</p><p class="good en">Report</p><p class="why">স্থান ও তারিখ লাগে <span class="en">report-</span>এ।<span class="xt">৭ম নিবন্ধন</span></p></div><div class="m"><p class="bad en">An introduction</p><p class="good en">A short eye-catching head line</p><p class="why">খবরে আগে চোখে পড়ে শিরোনাম।<span class="xt">৯ম নিবন্ধন</span></p></div></div>
+    <div class="card habits"><h3>পরীক্ষার হলে</h3><ol class="steps"><li><span class="en">How many</span> দেখলে পরের শব্দটা পড়ো: <span class="en">paragraphs</span> → <span class="en">one, parts</span> → <span class="en">three, letter-</span>এর <span class="en">parts</span> → <span class="en">six</span>।</li><li><span class="en">linker, cohesion, coherence</span> → <span class="en">Paragraph</span>।</li><li><span class="en">date, place, headline</span> → <span class="en">Report</span>।</li><li><span class="en">main idea</span> → <span class="en">topic sentence, first sentence</span> নয়।</li></ol></div>
+  </section>
+
+  <section class="sec" id="practice">
+    <header class="sec-head"><p class="eyebrow">অংশ ৬</p><h2>বিগত পরীক্ষার প্রশ্ন</h2>
+      <p class="sec-sub">সবগুলোই আসল প্রশ্ন, সাইটের বিগত প্রশ্নপত্র থেকে। “অনুশীলন মোড” চালু করলে উত্তর লুকিয়ে যাবে।</p></header>
+    <h3 class="group">Paragraph <span class="group-n">১–৮</span></h3>
+    <div class="exgrid"><article class="ex"><p class="ex-q"><span class="ex-n">১</span><span class="en">A paragraph must have ___ theme/themes.</span></p><p class="ex-tags"><span class="xt">৭ম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span>one</li><li><span class="k">খ</span>two</li><li><span class="k">গ</span>three</li><li><span class="k">ঘ</span>four</li></ol><div class="sol"><p class="ans">উত্তর <b>ক</b></p><p class="hint"><span class="en">theme</span> মানে মূল ভাব। এক <span class="en">paragraph-</span>এ মূল ভাব একটাই।</p></div><button class="reveal" type="button">উত্তর দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">২</span><span class="en">A paragraph must have-</span></p><p class="ex-tags"><span class="xt">৯ম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span>an object</li><li class="ok"><span class="k">খ</span>a single idea or topic</li><li><span class="k">গ</span>topics</li><li><span class="k">ঘ</span>more than one para</li></ol><div class="sol"><p class="ans">উত্তর <b>খ</b></p><p class="hint"><span class="en">paragraph-</span>এর আসল শর্ত একটাই <span class="en">idea</span> বা <span class="en">topic</span>।</p><p class="hint"><span class="en">topics</span> বহুবচন, তাই কাটো। <span class="en">more than one para</span> হলে সেটা <span class="en">essay-</span>র দিকে যায়।</p></div><button class="reveal" type="button">উত্তর দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৩</span><span class="en">How many paragraphs are there in a paragraph?</span></p><p class="ex-tags"><span class="xt">৭ম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li class="ok"><span class="k">ক</span>one</li><li><span class="k">খ</span>two</li><li><span class="k">গ</span>three</li><li><span class="k">ঘ</span>four</li></ol><div class="sol"><p class="ans">উত্তর <b>ক</b></p><p class="hint"><span class="en">paragraph</span> মানেই এক অনুচ্ছেদ। তাই ভেতরে <span class="en">para</span> একটাই।</p><p class="hint">অংশ (<span class="en">parts</span>) জানতে চাইলে উত্তর হতো <span class="en">three</span>।</p></div><button class="reveal" type="button">উত্তর দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৪</span><span class="en">A paragraph has ___ important parts in a single para.</span></p><p class="ex-tags"><span class="xt">৮ম নিবন্ধন · স্কুল</span></p><ol class="ex-o"><li><span class="k">ক</span>1</li><li><span class="k">খ</span>2</li><li class="ok"><span class="k">গ</span>3</li><li><span class="k">ঘ</span>4</li></ol><div class="sol"><p class="ans">উত্তর <b>গ</b></p><p class="hint">একটাই <span class="en">para</span>, তার ভেতরে তিন অংশ: <span class="en">topic sentence, supporting sentences, concluding sentence</span>।</p></div><button class="reveal" type="button">উত্তর দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৫</span><span class="en">How many parts are there in a paragraph?</span></p><p class="ex-tags"><span class="xt">৮ম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span>one</li><li><span class="k">খ</span>two</li><li class="ok"><span class="k">গ</span>three</li><li><span class="k">ঘ</span>four</li></ol><div class="sol"><p class="ans">উত্তর <b>গ</b></p><p class="hint"><span class="en">parts</span> = অংশ: শুরু, মাঝ, শেষ, মোট <span class="en">three</span>।</p><p class="hint"><span class="en">para</span> কয়টা জানতে চাইলে উত্তর হতো <span class="en">one</span>।</p></div><button class="reveal" type="button">উত্তর দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৬</span><span class="en">The main idea of a paragraph lies in its ___.</span></p><p class="ex-tags"><span class="xt">৮ম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span>first sentence</li><li class="ok"><span class="k">খ</span>topic sentence</li><li><span class="k">গ</span>body</li><li><span class="k">ঘ</span>conclusion</li></ol><div class="sol"><p class="ans">উত্তর <b>খ</b></p><p class="hint">মূল ভাব যে বাক্যে থাকে তার নামই <span class="en">topic sentence</span>।</p><p class="hint">সেটা বেশির ভাগ সময় প্রথম বাক্য, কিন্তু সব সময় নয়। তাই <span class="en">first sentence</span> নয়।</p></div><button class="reveal" type="button">উত্তর দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৭</span><span class="en">Linkers are used in–</span></p><p class="ex-tags"><span class="xt">৮ম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span>Report</li><li><span class="k">খ</span>Short story</li><li><span class="k">গ</span>Essay</li><li class="ok"><span class="k">ঘ</span>Paragraph</li></ol><div class="sol"><p class="ans">উত্তর <b>ঘ</b></p><p class="hint"><span class="en">linker</span> = বাক্য জোড়ার শব্দ: <span class="en">First, Moreover, So</span>।</p><p class="hint"><span class="en">essay</span> বা <span class="en">report-</span>এও <span class="en">linker</span> লাগে, তবে উত্তরমালায় <span class="en">Paragraph</span>। বইয়ে <span class="en">linker</span> শেখানো হয় <span class="en">paragraph</span> লেখার সঙ্গেই।</p></div><button class="reveal" type="button">উত্তর দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">৮</span><span class="en">Cohesion and coherence is essential in:</span></p><p class="ex-tags"><span class="xt">৯ম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span>Letter</li><li><span class="k">খ</span>Narration</li><li><span class="k">গ</span>Preposition</li><li class="ok"><span class="k">ঘ</span>Paragraph</li></ol><div class="sol"><p class="ans">উত্তর <b>ঘ</b></p><p class="hint"><span class="en">cohesion</span> = বাক্যে বাক্যে জোড়া, <span class="en">coherence</span> = ভাবে ভাবে মিল। দুটোই <span class="en">paragraph-</span>এর গুণ।</p><p class="hint"><span class="en">Narration</span> আর <span class="en">Preposition</span> ব্যাকরণের বিষয়, লেখার ধরন নয়।</p></div><button class="reveal" type="button">উত্তর দেখুন</button></article></div>
+    <h3 class="group">Letter <span class="group-n">৯</span></h3>
+    <div class="exgrid"><article class="ex"><p class="ex-q"><span class="ex-n">৯</span><span class="en">How many parts are there in a letter?</span></p><p class="ex-tags"><span class="xt">৯ম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span>One</li><li><span class="k">খ</span>Two</li><li><span class="k">গ</span>Four</li><li class="ok"><span class="k">ঘ</span>Six</li></ol><div class="sol"><p class="ans">উত্তর <b>ঘ</b></p><p class="hint">ছয় অংশ: <span class="en">heading, salutation, body, closing, signature, superscription</span>।</p></div><button class="reveal" type="button">উত্তর দেখুন</button></article></div>
+    <h3 class="group">Report <span class="group-n">১০–১২</span></h3>
+    <div class="exgrid"><article class="ex"><p class="ex-q"><span class="ex-n">১০</span><span class="en">In which form of writing is it needed to mention the date and place of writing?</span></p><p class="ex-tags"><span class="xt">৭ম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span>Paragraph</li><li><span class="k">খ</span>Essay</li><li class="ok"><span class="k">গ</span>Report</li><li><span class="k">ঘ</span>Novel</li></ol><div class="sol"><p class="ans">উত্তর <b>গ</b></p><p class="hint"><span class="en">report-</span>এ কোথায়, কবে লেখা তা জানাতে হয়।</p><p class="hint">চিঠিতেও স্থান ও তারিখ লাগে, কিন্তু <span class="en">Letter</span> অপশনে নেই।</p></div><button class="reveal" type="button">উত্তর দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১১</span><span class="en">Which one is very important in a ‘News Report’?</span></p><p class="ex-tags"><span class="xt">৯ম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span>An introduction</li><li class="ok"><span class="k">খ</span>A short eye-catching head line</li><li><span class="k">গ</span>A description</li><li><span class="k">ঘ</span>Conclusion</li></ol><div class="sol"><p class="ans">উত্তর <b>খ</b></p><p class="hint">খবরের কাগজে আগে চোখে পড়ে <span class="en">headline</span>। তাই সেটা ছোট আর নজরকাড়া।</p></div><button class="reveal" type="button">উত্তর দেখুন</button></article><article class="ex"><p class="ex-q"><span class="ex-n">১২</span><span class="en">A report is usually written in–</span></p><p class="ex-tags"><span class="xt">৮ম নিবন্ধন · কলেজ</span></p><ol class="ex-o"><li><span class="k">ক</span>indirect speech</li><li><span class="k">খ</span>direct speech</li><li><span class="k">গ</span>short speech</li><li class="ok"><span class="k">ঘ</span>implicit language</li></ol><div class="sol"><p class="ans">উত্তর <b>ঘ</b></p><p class="hint">উত্তরমালায় ঘ। কিন্তু এই উত্তর নিয়ে সন্দেহ আছে।</p><p class="hint"><span class="en">report</span> সাধারণত <span class="en">third person-</span>এ, <span class="en">indirect speech-</span>এ লেখা হয়। সেই নিয়মে উত্তর হওয়ার কথা ক।</p></div><button class="reveal" type="button">উত্তর দেখুন</button></article></div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('mode');
+  function set(on){
+    document.body.classList.toggle('practice', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? 'উত্তর দেখান' : 'অনুশীলন মোড';
+    if(!on){
+      var s = document.querySelectorAll('.ex.shown');
+      for(var i = 0; i < s.length; i++){ s[i].classList.remove('shown'); }
+    }
+    try{ localStorage.setItem('paragraph-notes-practice', on ? '1' : '0'); }catch(e){}
+  }
+  btn.addEventListener('click', function(){
+    set(!document.body.classList.contains('practice'));
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.reveal') : null;
+    if(b){ b.closest('.ex').classList.add('shown'); }
+  });
+  try{ if(localStorage.getItem('paragraph-notes-practice') === '1'){ set(true); } }catch(e){}
+})();
+</script>
+<!-- exam-link --><style>.exam-cta{box-sizing:border-box;max-width:min(760px,calc(100% - 32px));margin:40px auto 64px;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;border:1px solid var(--line,#D9E3DB);border-radius:12px;background:var(--card,#fff);font-family:inherit}.exam-cta p{margin:0;flex:1 1 220px;line-height:1.5;color:var(--ink,#18231C)}.exam-cta b{display:block;font-size:16px}.exam-cta span{font-size:14px;color:var(--muted,#5B6D61)}.exam-cta a{display:inline-flex;align-items:center;padding:8px 18px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;color:var(--card,#fff);background:var(--accent,#14624A)}.exam-cta a:hover{filter:brightness(1.08)}@media print{.exam-cta{display:none}}</style><div class="exam-cta"><p><b>নিজেকে যাচাই করুন</b><span>বিষয়: ইংরেজি · আসল NTRCA প্রশ্নে টাইমারসহ পরীক্ষা, NTRCA Practice-এ।</span></p><a href="../../../exams/?subject=english">পরীক্ষা দিন →</a></div><!-- /exam-link -->
+<!-- top-button --><style>.to-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;border:1px solid var(--line,#D9E3DB);background:var(--card,#fff);color:var(--accent,#14624A);box-shadow:0 2px 10px rgba(0,0,0,.14);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s,background .15s,color .15s}.to-top.show{opacity:1;visibility:visible;transform:none}.to-top:hover{background:var(--accent,#14624A);color:var(--card,#fff);border-color:var(--accent,#14624A)}.to-top:focus-visible{outline:2px solid var(--accent,#14624A);outline-offset:2px}.to-top svg{width:20px;height:20px}@media print{.to-top{display:none}}</style><button class="to-top" type="button" aria-label="উপরে যান" title="উপরে যান"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button><script>(function(){var b=document.currentScript.previousElementSibling;function f(){b.classList.toggle('show',window.scrollY>window.innerHeight*1.5)}window.addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'})})})();</script><!-- /top-button -->
+</body>
+</html>
